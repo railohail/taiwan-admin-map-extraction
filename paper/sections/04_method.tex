@@ -1,0 +1,269 @@
+% =====================================================================
+% METHOD
+% Draft v1 — grounded in the actual implementation:
+%   detector:  /home/railohail/sub2sup_plus  (RF-DETR Seg-2XLarge + StructuredJointReasoning)
+%   refiner:   /home/railohail/VLM_Extraction_Example/Extraction_v3
+% Polished 2026-07-03: architecture numbers verified against RFDETRSeg2XLargeConfig
+% (patch 12, 768px, 6 dec layers, 300 queries) and the trained checkpoints.
+% =====================================================================
+\section{Method}
+\label{sec:method}
+
+\subsection{Overview}
+\label{sec:method:overview}
+Given a map image $I$, our goal is to produce, for
+every administrative region $r$ that appears in $I$, a binary segmentation mask
+$M_r \subseteq I$, where regions are organised into a two-level hierarchy:
+counties (\emph{xian/shi}, 縣市) at level~$L_0$ and townships
+(\emph{xiang/zhen/shi/qu}, 鄉鎮市區) at level~$L_1$, with each township assigned
+to exactly one parent county. The proportional area
+$a_r = |M_r| / |I_{\text{vis}}|$ of a queried region (where $I_{\text{vis}}$ is
+the visible map extent) is then used as the score for ranking images in a
+retrieval database (Section~\ref{sec:method:ranking}).
+
+Figure~\ref{fig:pipeline} summarises the full pipeline.
+
+\begin{figure}[tbp]
+\centering
+\footnotesize
+\begin{tikzpicture}[
+  node distance=6mm,
+  box/.style={draw, rounded corners=2pt, align=center, minimum height=9mm,
+              inner xsep=3pt, font=\footnotesize},
+  det/.style={box, fill=blue!8, minimum width=20mm},
+  vlm/.style={box, fill=orange!12, minimum width=21mm},
+  io/.style={box, fill=black!5, minimum width=15mm},
+  ar/.style={-{Stealth[length=2mm]}, thick},
+]
+\node[io]  (in)   {Map\\image};
+\node[det, right=of in]      (detc) {RF-DETR\\(joint $L_0$/$L_1$)};
+\node[vlm, right=of detc]    (filt) {\textbf{1.} Filter\\detections};
+\node[vlm, right=of filt]    (ovl)  {\textbf{2.} Resolve\\overlaps};
+\node[vlm, right=of ovl]     (gap)  {\textbf{3.} Gap-fill\\(hierarchy)};
+\node[det, right=of gap]     (rdw)  {\textbf{4.} Project\\(containment)};
+\node[io,  right=of rdw]     (out)  {Region\\masks};
+
+\foreach \a/\b in {in/detc, detc/filt, filt/ovl, ovl/gap, gap/rdw, rdw/out}
+  \draw[ar] (\a) -- (\b);
+
+\begin{scope}[on background layer]
+  \node[draw, dashed, rounded corners, fill=orange!4, inner sep=3mm,
+        fit=(filt)(gap), label={[font=\scriptsize\itshape]above:%
+        vision-language reasoning over detector output (no masks emitted)}] {};
+  \node[draw, dashed, rounded corners, fill=blue!4, inner sep=3mm,
+        fit=(detc), label={[font=\scriptsize\itshape]above:pixel geometry}] {};
+\end{scope}
+\end{tikzpicture}
+
+\vspace{3mm}
+\includegraphics[width=0.94\textwidth]{figures/fig1_pipeline_overview.png}
+
+\caption{Pipeline overview, as a schematic (top) and as its actual effect on one
+held-out edition at township level (bottom, Taichung County). A fine-tuned
+detection transformer produces county ($L_0$) and township ($L_1$) instance
+masks; a vision-language model then applies three ordered refinement operations
+over rendered overlays of that output, returning only structured
+decisions---it never emits masks itself. A final deterministic projection
+enforces parent--child containment exactly. In the lower row, (a) is the input
+figure and (b) the detector's raw output, which already covers most of the map
+but leaves unclaimed seams and overlapping claims. (c) shows that filtering is
+deliberately aggressive, pruning $56$ regions to $36$ and opening visible holes;
+(d) overlap resolution restores coverage by assigning each contested component
+to a single unit; (e) gap filling closes the remaining seams and instantiates
+one district the detector never proposed, giving $57$ regions against the $60$
+of the ground truth in (f). Operations 1--3 and the projection are all evaluated
+quantitatively (Sections~\ref{sec:res:refine} and~\ref{sec:res:containment}); the
+optional VLM boundary redraw of Section~\ref{sec:method:refine:redraw} is not
+part of the evaluated configuration.}
+\label{fig:pipeline}
+\end{figure}
+
+Our system has three stages. First, a fine-tuned DETR-based detector
+(Section~\ref{sec:method:detector}) jointly produces instance masks at both
+administrative levels. Second, a vision-language model (VLM) applies three
+ordered refinement operations over these outputs
+(Section~\ref{sec:method:refine}): filtering implausible detections, resolving
+overlaps, and filling gaps using the administrative hierarchy. Third, a
+deterministic projection enforces parent--child containment exactly
+(Section~\ref{sec:method:refine:project}). The detector supplies pixel-accurate
+masks and learned regional shape priors that the VLM does not
+provide~\citep{kuckreja2024geochat}, while the VLM contributes the textual and
+geographic reasoning needed to decide which detections to trust and which unit
+owns a contested or unclaimed area. We report in
+Section~\ref{sec:res:rulebased} that this second contribution is narrower than
+it may appear: conventional heuristics reproduce the structural cleanup, and
+what remains attributable to vision-language reasoning is county-level boundary
+attribution.
+
+A defining property of administrative geography is \emph{spatial containment}: a
+township's extent must lie within its parent county, and a county's extent is
+the union of its townships. Prior hierarchical-prediction methods enforce
+consistency over a \emph{label} taxonomy (a fine class implies its coarse
+ancestor)~\citep{giunchiglia2020chmcnn,deng2014hex,redmon2017yolo9000,li2022hssn,li2023logicseg,park2025hcast},
+but to our knowledge none enforces this \emph{geometric} containment between
+predicted regions. We treat it as an explicit objective, and
+Section~\ref{sec:res:containment} shows that it cannot be left to the reasoning
+stage to preserve: because overlap resolution runs independently at the two
+levels, refinement measurably \emph{degrades} containment relative to the
+detector it refines. We therefore enforce it after refinement, as a
+deterministic projection of each county onto the union of its townships
+(Section~\ref{sec:method:refine:project}), which makes the constraint exact by
+construction rather than merely encouraged by a prompt.
+
+\subsection{Hierarchical Detection Backbone}
+\label{sec:method:detector}
+
+\paragraph{Architecture.}
+The detector is built on RF-DETR~\citep{rfdetr2025}, a DETR-family
+detection--segmentation transformer~\citep{carion2020detr} in the segmentation
+``2XLarge'' configuration. The backbone is a windowed DINOv2 encoder
+(patch size $12$); inputs are resized to
+$768\times768$. A deformable-attention transformer decoder with $6$
+layers and $300$ object queries~\citep{zhu2021deformable} feeds a dynamic mask
+head that produces one instance mask per query, in the manner of unified
+query-based segmentation~\citep{cheng2022mask2former,li2023maskdino}. The
+classification head predicts over the union of both levels,
+$C = C_{L_0} + C_{L_1}$, with $C_{L_0}=22$ counties and $C_{L_1}=368$
+townships.
+
+The label space additionally carries one negative ``noise'' county class. This
+is a deliberate design decision rather than an implementation detail: map
+figures contain sea, legends, inset panels, and off-map background that belong
+to no administrative unit, and without an explicit sink for them the detector is
+forced to assign every salient region to some real county. Giving the model a
+class it can assign such regions to lets it decline rather than over-commit, and
+the class is discarded at inference. All counts and results in this paper refer
+to the $22$ real administrative counties.
+
+\paragraph{Joint county--township prediction.}
+The detector predicts both administrative levels jointly over the combined label
+space rather than training a separate model per level: each of the $300$ object
+queries is classified over $C$ classes and decoded to a box and an instance
+mask, so a single forward pass yields both county- and township-level masks. We
+deliberately keep the detector standard and do \emph{not} impose hierarchical
+structure inside it; the structural consistency between levels (containment,
+overlap resolution, gap-filling) is instead enforced downstream, in the VLM
+refinement stage (Section~\ref{sec:method:refine}). We experimented with
+detector-level structural objectives that couple the two levels but observed
+no improvement over the plain joint detector (Appendix~\ref{app:structured}),
+and therefore adopt the latter.
+
+\paragraph{Training.}
+The detector is trained with the standard set-prediction losses of
+RF-DETR---an IoU-aware classification loss, $L_1$ and GIoU box
+losses~\citep{carion2020detr,zhu2021deformable}, and point-sampled mask
+cross-entropy and Dice losses~\citep{cheng2022mask2former}---over the joint label
+space.
+We fine-tune from the publicly released RF-DETR segmentation weights, using
+AdamW with a base learning rate of $1\times10^{-4}$ (a
+higher $1.5\times10^{-4}$ for the encoder), a ViT layer-wise learning-rate decay
+of $0.8$, weight decay $1\times10^{-4}$, batch size $4$ with gradient
+accumulation $4$ (effective batch $16$), gradient clipping at $0.1$, and an
+exponential-moving-average teacher (decay $0.993$). Training proceeds in two
+phases: $15$ epochs on the colour maps, followed by $3$ fine-tuning epochs on
+the merged colour+variant set (Section~\ref{sec:dataset:aug}) with a
+reinitialised detection head. We report the EMA weights of the variant
+fine-tuned model throughout.
+
+\subsection{VLM Hierarchical Refinement}
+\label{sec:method:refine}
+The detector's raw output is a set of per-region masks that are individually
+plausible but jointly inconsistent: names occasionally contradict the printed
+map text, neighbouring masks overlap, parts of the visible map are left
+unclaimed, and townships spill outside their parent counties. We address the
+first three with a VLM applied in three ordered operations, and the fourth with
+a deterministic projection that closes the pipeline. The reasoning backend is a
+configurable component---we
+evaluate four models and select on evidence in
+Section~\ref{sec:res:backend}, adopting Claude Fable 5.1---and in every
+operation the VLM receives the map together with rendered overlays of the current
+prediction state under a strict-JSON response contract, returning only structured
+decisions, which our code applies deterministically. Decoding is deterministic
+where the model exposes that control (temperature $0$); the current-generation
+reasoning models we evaluate do not accept sampling parameters. The VLM never
+emits masks directly---consistent with the evidence that VLMs do not produce
+precise pixel-level segmentation~\citep{kuckreja2024geochat,rahmanzadehgervi2024blind},
+and with our own measurements in Section~\ref{sec:res:refine}---and
+instead reasons over masks the detector produced.
+
+\paragraph{(1) Detection filtering.}
+The detector's boxes are drawn over the map (counties and townships in distinct
+colours, each labelled with index, name, and confidence) and accompanied by a
+JSON detection table. The VLM is asked to flag, conservatively, detections
+whose predicted name contradicts the place-name text visible in or around the
+box, that sit on sea or off-map background, or that name a different unit than
+the label inside the box; it returns a list of indices to remove with a
+text-grounded reason. Surviving township masks are then aggregated into their
+parent counties using a township$\to$county lookup from the official
+shapefile attribute table, yielding per-county union masks.
+
+\paragraph{(2) Overlap resolution.}
+We compute connected components of pixels claimed by two or more masks. Each
+component, together with its candidate owners, is rendered (the map, a
+translucent colour-coded mask overlay, and a panel isolating the contested
+regions) and passed to the VLM, which assigns each contested component to
+exactly one candidate using visible text labels and Taiwanese administrative
+geography. Decisions are applied by subtracting the component from every
+non-chosen mask, producing mutually disjoint masks. This is run independently at
+the county and township levels.
+
+\paragraph{(3) Hierarchical gap filling.}
+We estimate the visible map extent $I_{\text{vis}}$ (non-background pixels via
+brightness, chroma, and edge context) and find connected components of
+$I_{\text{vis}}$ that no mask claims. At the county level, each gap's candidate
+owners are the neighbouring counties whose dilated masks touch it; the VLM
+chooses an owner or \emph{rejects} the gap with a typed reason
+(\texttt{ocean}, \texttt{inset\_map}, \texttt{off\_map}, \texttt{legend},
+\texttt{other}), which prevents non-administrative regions from being absorbed.
+The township-level gap filler additionally exploits the hierarchy: for each gap
+it identifies the containing county and \emph{expands} the candidate set with
+\emph{every} township of that county from the shapefile---including townships the
+detector never proposed. The VLM may therefore instantiate a brand-new township
+mask when a printed label clearly identifies a township that was missed by the
+detector, using the parent county to bound the set of admissible names. This
+top-down, hierarchy-conditioned recovery of missed regions is a direct
+consequence of treating the county--township structure as a first-class signal.
+
+\paragraph{(4) Containment enforcement by projection.}
+\label{sec:method:refine:project}
+The three operations above are applied independently at the county and township
+levels, and nothing in them couples the two. As Section~\ref{sec:res:containment}
+shows, this is not benign: overlap resolution only removes pixels, and removes
+different ones at each level, so a county can shrink while the townships inside
+it do not---leaving township area outside its parent. Measured containment is
+consequently worse after refinement than before it. We therefore close
+the pipeline with a deterministic projection that enforces the constraint
+exactly, replacing each county mask by its union with the townships assigned to
+it:
+\[
+  C_c \leftarrow C_c \cup \textstyle\bigcup \{\, T_r : \mathrm{parent}(r) = c \,\}.
+\]
+The projection is exact by construction, costs no inference, leaves township
+masks untouched, and---because it can only add correctly-attributed area to a county---does not trade against county accuracy.
+
+\paragraph{Optional: VLM boundary redrawing.}
+\label{sec:method:refine:redraw}
+We also implemented a VLM-based alternative, in which each county boundary is
+redrawn under a hard containment constraint. It is not part of the evaluated
+configuration, and we describe it here for completeness. For one county at a time we crop the
+map around its current (seed) mask and present the VLM with four views: the
+clean crop, the seed overlay, the constituent township sub-pieces each in a
+distinct colour, and a Canny-edge reference. The VLM returns a dense polygon
+(normalised to a $1024\times1024$ crop frame) anchored to visible evidence
+(coastlines, rivers, colour blocks, label fences) under an explicit hard
+constraint: \emph{the refined polygon must contain every township sub-piece}.
+The returned polygon is rasterised and guarded---clipped to a dilation of the
+seed (radius $30$\,px) and to $I_{\text{vis}}$, and rejected in favour of the
+seed if its area exceeds $1.6\times$ the seed area or its IoU with the seed
+falls below $0.40$---so that the VLM can correct the boundary by tens of pixels
+without hallucinating wholesale. Masks are post-processed by morphological
+closing and hole filling.
+
+\subsection{Area-Proportional Ranking}
+\label{sec:method:ranking}
+For a query region $r$ (e.g.\ a county such as Taipei), each database image is
+scored by the proportional visible area $a_r = |M_r| / |I_{\text{vis}}|$ of that
+region's final mask, and images are returned in decreasing order of $a_r$. This
+ranks images by how much of the queried location actually appears in the map,
+rather than by the place names in its metadata. Section~\ref{sec:res:retrieval}
+evaluates this ranking against an oracle metadata baseline.

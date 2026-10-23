@@ -1,0 +1,154 @@
+% =====================================================================
+% CONCLUSION & FUTURE WORK — IJGIS style (recap → utility → numbered future
+% directions). Polished 2026-07-03; numbers reconciled with final results.
+% =====================================================================
+\section{Conclusion and Future Work}
+\label{sec:conclusion}
+
+We presented a pipeline for fine-grained, hierarchical extraction of
+administrative regions from map images, together with a large
+hierarchically-annotated Taiwanese map dataset on which it is trained and
+evaluated. The pipeline pairs a fine-tuned DETR-based segmenter, which produces
+county- and township-level masks, with a vision-language model that performs
+hierarchical reasoning over the detector's outputs---filtering detections that
+contradict the visible map text, resolving overlaps, and filling gaps using the
+administrative hierarchy---followed by a deterministic projection that enforces
+geometric parent--child containment exactly. In doing so, the work extends the GIS-based map-image deep-learning
+paradigm of \citet{hu2022enriching} from coarse, single-label classification of
+clean maps to hierarchical, pixel-level region extraction.
+
+Our experiments show that the approach generalises across \emph{cartographic
+style}: evaluated on base map editions it never saw during training---drawn from a
+corpus spanning roughly three decades of stylistic change---the detector recovers
+regions at a mean IoU of $0.72$ (county) and $0.66$ (township). Across four
+frontier VLMs---the current flagship of three providers plus one
+previous-generation control---prompting a general model to outline regions
+directly yields $0.15$--$0.43$ county IoU. The spread is wide, and model generation matters as much as vendor: the newer of two generations of one provider doubles the older. Yet in every case the result falls well short of the fine-tuned detector's $0.74$, and more than four times below it at the township level. A
+learned, domain-specific detector is therefore not optional for this task.
+
+The contribution of the VLM \emph{refinement} is narrower than we initially
+supposed, and locating it required a control that the first version of this work
+lacked. Refinement raises county IoU from $0.736$ to $0.796$ and county recall from $0.794$ to $0.857$, both with confidence intervals excluding zero. But a
+rule-based control---the identical geometric pipeline and the identical
+shapefile hierarchy, with conventional heuristics substituted for the model's
+decisions---reproduces the reduction in spurious regions completely (indeed
+slightly better at the township level) while reproducing none of the county
+boundary gain, reaching only $0.732$ county IoU. The gain attributable
+specifically to vision-language reasoning is therefore the county-level boundary
+attribution, $+0.065$ IoU over the rule-based control; the structural cleanup we
+had attributed to reasoning is obtainable deterministically and for free. At the
+township level the VLM and the rule-based control are statistically
+indistinguishable on every metric we measure.
+
+Hierarchical containment required a similar correction. Measured against the
+detector rather than in isolation, the refinement \emph{degrades} containment
+(from $99.8\%$ to $98.3\%$ of township area inside the parent county), and the
+loss is attributable entirely to resolving overlaps independently at the two
+levels. Enforcing containment instead as an explicit hierarchical projection
+makes it exact at no cost to any metric. The lesson generalises beyond this pipeline: a
+structural constraint that is merely encouraged through prompting is not thereby
+enforced, and whether it holds must be measured against the unrefined baseline,
+not reported as an absolute percentage.
+
+The extracted region masks have direct utility for geographic information
+systems. The proportional area of a queried region within a map yields a
+content-based signal for indexing and ranking map images---enabling discovery of
+region-specific cartographic content that place-name metadata cannot
+capture---and, more broadly, supports enriching the metadata of map collections
+in geoportals and digital libraries with structured, hierarchical spatial
+information.
+
+This work has limitations that frame its scope and motivate future work. Most
+importantly, \emph{the system does not yet transfer to published figures in
+general}. On $80$ georeferenced figures from the literature
+(Section~\ref{sec:res:real}) detector county IoU falls from $0.74$ to $0.44$.
+The loss is specific: single-county figures score $0.69$, while figures that
+fill several counties with one colour and omit the lines between them score
+$0.04$, because the detector reads the merged silhouette as one county. The
+same counties that are recovered alone ($0.68$) are lost in combination
+($0.08$): recognition of the parts does not compose. The VLM
+refinement removes half of the resulting spurious regions but cannot restore a
+boundary the detector never produced. A domain gap of this kind is consistent
+with that reported for shapefile-trained models by \citet{hu2022enriching}, whose
+method we outperform on the same figures but do not escape. The retrieval
+evaluation of Section~\ref{sec:res:retrieval} remains in-domain, and we have not
+measured how much of its ranking advantage survives this shift.
+
+Second, \emph{the generalisation claim concerns rendering, not geometry}. The
+edition-level split holds out cartographic style, but all $22$ county and $368$
+township shapes appear in both splits, so a model could satisfy this benchmark
+by memorising the shape of Taiwan. This is the same failure mode we attribute to
+VLMs when we cite their reliance on memorised priors~\citep{baranwal2026barebones},
+and the asymmetry should be read as a limit on our claim rather than as a
+distinction between the approaches. Testing geometric generalisation requires
+held-out administrative shapes, which in practice means a second country.
+
+Third, \emph{there is no reserved test partition}. A single held-out split serves
+throughout, and the refinement backend is chosen on the same images that produce
+the reported numbers. We bound the resulting optimism by showing the leading
+backends to be statistically indistinguishable
+(Section~\ref{sec:res:backend}), but the correct fix is a reserved test set.
+
+Fourth, \emph{the evaluation subsets are small} ($n=98$ and $n=95$), which is why
+we report confidence intervals rather than point comparisons throughout; several
+differences of interest are not resolvable at this sample size. The township
+subset is further constrained by one baseline's API failure rate rather than by
+the task.
+
+Fifth, \emph{the refinement costs inference and latency}, at $4.45$ VLM calls per image against a ceiling of five, and its benefit is level-dependent: at the township level the conservative
+filtering stage prunes correctly detected regions that the later stages do not
+fully recover, at a cost of $0.013$ IoU and $0.018$ recall relative to the
+detector alone. Given that a rule-based control matches the VLM everywhere except
+county boundary attribution, this cost is only justified when county-level
+accuracy is what matters.
+
+Sixth, \emph{our same-class comparison uses an unadapted foundation model}.
+Section~\ref{sec:res:sam3} shows that SAM3~\citep{carion2025sam3} proposals,
+even with an oracle namer, reach only $0.338$ county IoU, and that the
+limitation lies in the proposals rather than the naming. But SAM3 is evaluated
+off the shelf: a
+\emph{domain-adapted} variant, fine-tuned on administrative maps in the manner of
+MapSAM~\citep{xia2025mapsam,xia2025mapsam2}, would be a stronger competitor and
+we have not trained one. We likewise do not evaluate referring-segmentation
+models \citep{lai2024lisa,rasheed2024glamm,ren2024pixellm} or open-weight VLMs, although a closely related map pipeline has been shown to run unchanged with one~\citep{wu2026georeferencing}.
+The detector is also trained on Taiwanese administrative shapes, so applying the
+pipeline elsewhere requires retraining it, though the rest of the pipeline is
+unchanged.
+
+Seventh, \emph{we tested two prompting protocols, not all of them}. For the
+strongest model, set-of-marks selection over a numbered grid is statistically
+indistinguishable from polygon coordinates ($0.42$ against $0.44$ county IoU,
+Section~\ref{sec:res:som}), and the best achievable score under the selection
+protocol at the grid resolution we used is $0.58$, below the unrefined detector.
+We did not test few-shot exemplars or chain-of-thought variants, and a protocol
+we have not thought of could do better than either of ours.
+
+Finally, containment is enforced as a post-hoc projection rather than learned by
+the detector; in a preliminary experiment (Appendix~\ref{app:structured}),
+detector-level structural objectives did not improve over the plain joint
+detector, so we leave learned containment to future work.
+
+We see several directions for future work. \emph{First}, and most pressing, is
+to close the gap measured in Section~\ref{sec:res:real}, and that section says
+how: not with more maps of the kind we have, but with the compositions they
+lack. Generating connected groups of adjacent counties as study areas, merging
+them under a single fill with the internal lines suppressed, and colouring by
+layers that cut across administrative units would put the failing case into the
+training distribution at no annotation cost, since the labels still come from
+the shapefile. The $80$ published figures then serve as a fixed test of whether
+it works. This pursues, with a specific target, the direction
+\citet{hu2022enriching} identified of making generated maps more closely resemble
+real-world maps. \emph{Second}, the retrieval evaluation of
+Section~\ref{sec:res:retrieval} should be repeated on published figures, so that
+the ranking advantage is measured across the domain gap and not only within our
+cartographic domain. \emph{Third}, we are
+constructing a parallel dataset for another country (the United States), which
+would both demonstrate extensibility and, by holding out administrative shapes
+rather than only renderings, test the geometric generalisation this paper cannot.
+\emph{Finally}, the containment that the VLM currently enforces post-hoc could be
+moved into the detector as a learned objective enforced by construction, drawing
+on logic-constrained prediction~\citep{giunchiglia2020chmcnn,li2023logicseg}---a
+direction our preliminary detector-level experiments did not yet make pay off. By
+pursuing these directions, we aim to turn structurally consistent, hierarchical
+map-region extraction into a practical tool for searching and reusing the large
+volumes of map imagery held in cartographic archives and digital libraries.

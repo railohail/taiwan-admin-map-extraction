@@ -1,0 +1,62 @@
+\section{Experiments}
+\label{sec:experiments}
+
+\subsection{Evaluation Protocol}
+\label{sec:exp:protocol}
+In-domain evaluation uses the held-out split of Section~\ref{sec:dataset}:
+$476$ images from $28$ editions disjoint from training. The paper has no
+separately reserved test partition. The refinement backend is therefore chosen
+on the images that produce the headline numbers; we show the leading backends
+to be statistically indistinguishable, which bounds the resulting optimism
+without removing it. The only tuned hyperparameters, those of the rule-based
+control, are tuned on held-out editions disjoint from the evaluation subset.
+Out-of-domain evaluation uses the published figures of
+Section~\ref{sec:res:real}, on which nothing is tuned.
+
+Predicted masks are compared with ground truth at both levels. For each
+ground-truth region we compute IoU with the predicted mask of the same unit, a
+missed region scoring zero, and report the per-image mean. Recall and precision
+are taken at $\mathrm{IoU}\geq0.5$. False positives are predicted units absent
+from the ground truth, per image. Top-1 accuracy asks whether the largest
+predicted region is the largest true one. \emph{Containment violation} is the
+fraction of each predicted township's area outside its predicted parent county;
+it needs no ground truth and measures internal consistency, not correctness.
+Further protocol details are in Supplement~\ref{app:protocol}.
+
+\paragraph{Statistical treatment.}
+The matched subsets are small and several differences of interest are below
+$0.02$ IoU, so every comparison carries a paired bootstrap interval ($10{,}000$
+resamples, $95\%$) and differences whose interval contains zero are reported as
+indistinguishable. The images are not independent: the $98$-image subset
+derives from $25$ editions, and $78$ of its images are windowed crops of five
+sheets. We therefore re-verified every interval with an edition-level cluster
+bootstrap~\citep{field2007bootstrapping}. Point estimates are unchanged, the
+intervals widen, and $2$ of $36$ verdicts change, neither of them one we rely on (Supplement~\ref{app:cluster}). Image-level intervals are quoted in the
+text. For the published figures we resample sources.
+
+\subsection{Methods Compared}
+\label{sec:exp:methods}
+\begin{itemize}
+  \item \textbf{VLM-only.} A model given the map and the candidate names,
+  prompted to return a polygon per visible region. We evaluate the flagship of
+  three providers, Gemini~3.1~Pro, GPT-5.6~Sol, and Claude~Fable~5.1, and one
+  previous-generation model, Claude~Opus~4.8, under an identical prompt and
+  scorer. Choosing the strongest available models favours this baseline.
+  \item \textbf{Detector-only.} The fine-tuned detector with no refinement.
+  \item \textbf{Detector + rules.} The detector followed by deterministic
+  post-processing in place of the VLM: confidence, background, and
+  area-consistency filtering; overlap arbitration by confidence, centroid, or
+  watershed; gap filling to the shapefile-adjacent neighbour with the largest
+  contact. It runs the same geometric scaffolding and reads the same shapefile,
+  so any remaining difference isolates the VLM's reasoning
+  (Supplement~\ref{app:rulebased}).
+  \item \textbf{Full pipeline.} The detector, the three VLM operations, and the
+  projection. Rows labelled ``Detector + VLM'' report the configuration before
+  the projection, so that its effect is isolated in
+  Table~\ref{tab:containment}.
+\end{itemize}
+The methods are compared on a common subset set by the cost of VLM inference:
+$98$ images at the county level and $95$ at the township level, the latter
+smaller because any image on which one model's API call failed is excluded from
+every row (Supplement~\ref{app:protocol}). The pipeline issues $4.45$ VLM calls
+per image against a ceiling of five.

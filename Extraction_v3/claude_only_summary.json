@@ -1,0 +1,15 @@
+{
+  "method": "claude_only_county",
+  "model": "claude-opus-4-8",
+  "n_images": 100,
+  "n_api_errors": 0,
+  "county": {
+    "macro_mean_iou": 0.07581046324946727,
+    "macro_iou_std": 0.10544338071780333,
+    "micro_mean_iou": 0.06577213482757888,
+    "recall@iou": 0.02716666666666667,
+    "precision@iou": 0.030645161290322576,
+    "top1_accuracy": 0.69,
+    "avg_false_positives_per_image": 0.13
+  }
+}

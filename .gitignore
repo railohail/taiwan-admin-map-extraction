@@ -1,0 +1,49 @@
+# Whitelist: only the user's own pipeline (Extraction_v3) and paper source are tracked.
+/*
+!/.gitignore
+!/README.md
+!/Extraction_v3/
+!/paper/
+
+# Secrets
+.env
+.env*
+keys/
+
+# Python / LaTeX build artefacts
+__pycache__/
+*.pyc
+*.aux
+*.bbl
+*.blg
+*.log
+*.out
+*.bak
+*.synctex.gz
+!/Extraction_v3/logs/
+
+# Large or regenerable outputs (weights go to Hugging Face, not git)
+*.pth
+*.pt
+*.safetensors
+*.ckpt
+*.tif
+*.tiff
+Extraction_v3/results_v3/
+Extraction_v3/archive_fable5_2026-10/
+Extraction_v3/hu_baseline/
+Extraction_v3/gpt_only_viz/
+Extraction_v3/retrieval_pilot/
+
+# Copyrighted published figures: keep GT/predictions, not the images
+Extraction_v3/real_figures/images/
+
+# Candidate figures and slides not needed to build the paper
+paper/figure_candidates/
+paper/slides/
+Extraction_v3/real_figures/sheets/
+Extraction_v3/real_figures/qa/
+
+# Built PDFs (rebuild from source)
+paper/**/*.pdf
+paper/*.pdf

@@ -1,0 +1,45 @@
+{
+  "config": {
+    "n_images": 25,
+    "n_failed": 0,
+    "iou_thr": 0.5,
+    "checkpoint": "/home/railohail/sub2sup_plus/output_seg2xl_joint_full_taiwan_plus_finetune/checkpoint_best_ema.pth",
+    "image_list_source": "gemini_only_per_image.csv"
+  },
+  "stages": {
+    "filter": {
+      "county_mean_iou": 0.7621213316985643,
+      "township_mean_iou": 0.5273532939916167,
+      "county_recall": 0.8153333333333334,
+      "township_recall": 0.5997660301973485,
+      "county_precision": 0.98,
+      "township_precision": 0.9856825396825397,
+      "county_fp_per_img": 0.0,
+      "township_fp_per_img": 0.04
+    },
+    "overlap": {
+      "county_mean_iou": 0.8024896234043772,
+      "township_mean_iou": 0.7026276989961149,
+      "county_recall": 0.8613333333333334,
+      "township_recall": 0.8142733814989355,
+      "county_precision": 0.9786666666666666,
+      "township_precision": 0.9531224379620888,
+      "county_fp_per_img": 0.04,
+      "township_fp_per_img": 0.04
+    },
+    "final": {
+      "county_mean_iou": 0.8024896234043772,
+      "township_mean_iou": 0.7115905396416826,
+      "county_recall": 0.8613333333333334,
+      "township_recall": 0.8225260842221945,
+      "county_precision": 0.9786666666666666,
+      "township_precision": 0.9425881159884574,
+      "county_fp_per_img": 0.04,
+      "township_fp_per_img": 0.04
+    }
+  },
+  "containment_violation": {
+    "pre_mean": 0.00015947322393127222,
+    "final_mean": 0.015557568306687773
+  }
+}

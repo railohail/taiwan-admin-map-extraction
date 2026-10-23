@@ -1,0 +1,78 @@
+\section{Method}
+\label{sec:method}
+
+\subsection{Overview}
+\label{sec:method:overview}
+Given a map image $I$, we produce a binary mask $M_r$ for every administrative
+region $r$ that appears in it, at two levels: counties ($L_0$) and townships
+($L_1$), each township having one parent county. The proportional area
+$a_r = |M_r| / |I_{\text{vis}}|$ of a region within the visible map extent is
+the score by which images are ranked for a queried region.
+Figure~\ref{fig:pipeline} summarises the pipeline: a detector supplies pixel
+geometry, a VLM makes three kinds of decision over that geometry without
+emitting masks itself, and a deterministic projection enforces containment.
+
+%%BLOCK:fig:pipeline%%
+
+\subsection{Hierarchical Detection Backbone}
+\label{sec:method:detector}
+The detector is RF-DETR~\citep{rfdetr2025} in its segmentation configuration: a
+DINOv2 encoder, a deformable-attention decoder with $300$ object
+queries~\citep{zhu2021deformable}, and a mask head producing one instance mask
+per query. A single classification head predicts over both levels jointly,
+$22$ counties plus $368$ townships, so one forward pass yields both sets of
+masks. The label space also carries one negative class for sea, legends,
+insets, and off-map background; without such a sink the detector must assign
+every salient region to some county. It is discarded at inference.
+
+We keep the detector standard and impose no hierarchical structure inside it.
+A variant with detector-level structural objectives coupling the two levels did
+not improve on it (Supplement~\ref{app:structured}). The detector is fine-tuned
+from the released RF-DETR weights, first on the colour maps and then on the
+merged colour and style-variant set; hyperparameters are in
+Supplement~\ref{app:detector}.
+
+\subsection{VLM Refinement}
+\label{sec:method:refine}
+The detector's masks are individually plausible and jointly inconsistent: names
+occasionally contradict printed text, neighbouring masks overlap, parts of the
+map are unclaimed, and townships spill outside their counties. A VLM addresses
+the first three in ordered operations. In each it receives the map with
+rendered overlays of the current state and returns structured decisions under a
+strict JSON contract, which our code applies deterministically. The backend is
+configurable; we adopt Claude Fable~5.1 (Section~\ref{sec:res:refine}).
+
+\paragraph{(1) Filtering.}
+Detections are drawn over the map with index, name, and confidence. The VLM
+flags, conservatively, those whose name contradicts the place-name text in or
+around the box or that sit on sea or off-map background. Surviving township
+masks are aggregated into their parent counties through the shapefile lookup.
+
+\paragraph{(2) Overlap resolution.}
+Each connected component of pixels claimed by two or more masks is rendered
+with its candidate owners, and the VLM assigns it to exactly one, using visible
+labels and administrative geography. The component is subtracted from the
+others. This runs independently at the county and township levels.
+
+\paragraph{(3) Hierarchical gap filling.}
+Connected components of the visible map that no mask claims are offered to the
+VLM with their neighbouring units as candidates. It chooses an owner or rejects
+the gap with a typed reason (ocean, inset map, off-map, legend). At the
+township level the candidate set is expanded with \emph{every} township of the
+containing county from the shapefile, including ones the detector never
+proposed, so a missed township can be instantiated when a printed label
+identifies it.
+
+\paragraph{(4) Containment by projection.}
+\label{sec:method:refine:project}
+Nothing in the three operations couples the two levels, and
+Section~\ref{sec:res:containment} shows the consequence: containment is worse
+after refinement than before. We therefore close the pipeline by replacing each
+county mask with its union with the townships assigned to it,
+\[
+  C_c \leftarrow C_c \cup \textstyle\bigcup \{\, T_r : \mathrm{parent}(r) = c \,\}.
+\]
+The projection is exact by construction, costs no inference, and leaves
+township masks untouched. A VLM-based alternative that redraws each county
+boundary under a containment constraint was implemented and is superseded by
+it (Supplement~\ref{sec:method:refine:redraw}).

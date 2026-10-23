@@ -1,0 +1,3 @@
+image,n_gt,n_pred,mean_iou,recall,precision,fp,top1
+hier_10001-1_modified_noise_clean.png,7,4,0.12809128652260499,0.0,0.0,0,1
+hier_10004_101_1_modified_noise_clean.png,5,2,0.05050490270176141,0.0,0.0,0,0

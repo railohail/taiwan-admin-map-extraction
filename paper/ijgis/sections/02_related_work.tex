@@ -1,0 +1,61 @@
+\section{Related Work}
+\label{sec:related}
+
+\paragraph{Information extraction from map images.}
+One family of methods recovers text: historical-map pipelines detect and
+recognise place names~\citep{weinman2019historical}, and mapKurator extracts and
+georeferences labels from large collections~\citep{kim2023mapkurator}. These
+recover toponyms, not the extent of administrative regions, and assume legible,
+unoccluded text. A second family reads image content.
+\citet{evans2017livemaps} fine-tune a CNN to infer the geographic viewpoint of
+web maps from manually curated data. \citet{hu2022enriching} remove the
+labelling bottleneck with GIS-based data augmentation: shapefiles are rendered
+under varied projections and transformations into a labelled training set, and
+a CNN classifies the coarse area a map depicts, with binarisation directing
+attention to shape. This is the paradigm we build on and the method we compare
+against in Section~\ref{sec:res:real}. It yields one label per image and, as
+its authors note, does not address the legends, annotations, and partial views
+of real figures. Work on retrieving scientific figures by content
+\citep{siegel2016figureseer,karishma2023aclfig,wu2024scimmir,huang2024detection}
+is dominated by charts; none indexes map figures by the regions they depict.
+
+\paragraph{Foundation-model segmentation of maps.}
+\label{sec:related:mapsam}
+The Segment Anything family established promptable, class-agnostic
+segmentation~\citep{kirillov2023sam,ravi2024sam2}, extended by SAM3 to concept
+prompts~\citep{carion2025sam3}. MapSAM and MapSAM2 adapt these models to
+historical maps and extract railways, vineyards, and building blocks from few
+examples~\citep{xia2025mapsam,xia2025mapsam2}. They segment cartographic
+\emph{features} whose appearance is locally distinctive, from a small open set
+of classes, with no constraint between regions. Administrative units are a
+closed hierarchical label space in which identity is fixed by shape and
+position, not texture, and the units must tile the map and nest. Proposing
+regions with such a model and naming them afterwards is the most natural
+competing design; we bound it in Section~\ref{sec:res:refine}.
+
+\paragraph{Detection transformers and hierarchical prediction.}
+Our detector belongs to the DETR
+family~\citep{carion2020detr,zhu2021deformable,cheng2022mask2former,li2023maskdino};
+we adopt RF-DETR~\citep{rfdetr2025}. These architectures predict each instance
+independently. A separate literature enforces consistency over a \emph{label}
+hierarchy, by construction~\citep{giunchiglia2020chmcnn}, through
+label-relation graphs~\citep{deng2014hex,redmon2017yolo9000}, or across
+segmentation levels~\citep{li2022hssn,li2023logicseg,park2025hcast,shin2020dhcr}.
+All of it constrains the labels assigned to objects. None constrains the
+\emph{geometry} of predicted regions, in particular that a child region's
+pixels lie within its parent's, which is the defining property of
+administrative containment.
+
+\paragraph{Vision-language models and hybrid pipelines.}
+\label{sec:related:refseg}
+Our claim that VLMs do not produce precise segmentation needs a qualification.
+Mask-capable multimodal models
+exist~\citep{lai2024lisa,rasheed2024glamm,ren2024pixellm,marnoto2025aerialgres}.
+The claim applies to the general-purpose commercial VLMs we evaluate, which
+have no mask decoder and express geometry as text coordinates. The mask-capable
+architectures ground open-vocabulary descriptions of visually distinctive
+objects and impose no containment; adapting one to $368$ near-indistinguishable
+classes is an alternative we have not tested. A recent line of work uses a
+language model to reason over a detector's
+outputs~\citep{yang2024vla,zeng2025symbolicdet}, on natural images and generic categories. \citet{wu2026georeferencing} bring it to map images for georeferencing: a U-Net extracts street geometry and a zero-shot VLM only reads the street names at the points it finds, an open-weight model working as well. We share that division of labour, and apply it to the segmentation of administrative regions; unlike this work, we measure what the reasoning contributes against a rule-based control
+running the identical geometric pipeline.

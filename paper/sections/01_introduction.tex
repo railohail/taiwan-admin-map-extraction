@@ -1,0 +1,209 @@
+% =====================================================================
+% INTRODUCTION  — IJGIS house style (long, motivation-first, builds on
+% Hu et al. 2022, ends with explicit contributions + paper organization).
+% =====================================================================
+\section{Introduction}
+\label{sec:intro}
+
+Map images accumulate in large collections: national mapping agency archives,
+geoportals, digital libraries, and the figure sets of scientific publications.
+A user interested in a particular place---say, the maps that depict
+Taipei---would like to retrieve those that actually show it, and ideally to see
+first the ones in which it is most prominent. Such content-based discovery is
+valuable for cartographic archives, for map metadata enrichment, and for the
+construction of region-specific evidence bases.
+
+In practice, map images are searched only \emph{indirectly}, through whatever
+text happens to accompany them: a sheet title, a catalogue record, a caption, or
+the surrounding document. A map depicting Taipei is findable only if that text
+names Taipei. This is the same limitation that affects map-image search on the
+open Web: typing a place name returns images whose \emph{captions or host pages}
+contain the keyword, not images whose \emph{content} depicts the
+place~\citep{hu2022enriching}. Such metadata is a coarse and noisy proxy for map
+content. A sheet titled for one county also depicts its neighbours, and no
+amount of accuracy in the title will surface it for those places; and even where
+the metadata is correct, it cannot distinguish a map in which the queried region
+fills the page from one in which it appears at the margin---it records
+\emph{whether} a place is shown, never \emph{how much}. The result is poorly
+ordered, low-precision retrieval for any user seeking region-specific
+cartographic content.
+
+Addressing this gap requires extracting geographic information directly from the
+\emph{content} of a map image, rather than relying on associated text. Recent
+advances in deep learning have made such image-based extraction feasible.
+\citet{hu2022enriching} showed that a convolutional network, trained on map
+images automatically rendered from shapefiles through GIS-based data
+augmentation, can recognise the coarse geographic area a map depicts---one of
+the seven continents, or one of the fifty U.S.\ states---and thereby enrich the
+map's metadata with a spatial extent and place name. Their approach is
+attractive precisely because the training data are generated from widely
+available vector data, removing the need for manual labelling, and because
+binarising the input forces the model to attend to the \emph{shape} of a region
+rather than its colour or cartographic style.
+
+Yet recognising \emph{which} coarse area a clean, single-region map depicts is
+only the first step toward content-based search of map collections, and it
+leaves three gaps that our work targets. First, the unit of interest is often
+\emph{fine-grained and hierarchical}: a user may query a county, a
+township, or a district, and these units are nested (a township belongs to a
+county). Second, the desired output is not a single class label but the
+\emph{spatial extent} of each region in the image---a pixel-level mask---since
+it is the region's proportional area that indicates how prominently a location
+appears. Third, a map sheet is not a single-region image: it depicts many
+administrative units at once, they tile the page, and they must be told apart
+from one another and from the sea, legends, and inset panels that share it.
+Extracting fine-grained, hierarchical regions under these conditions is
+substantially harder than coarse single-label classification.
+
+Beyond this lies a harder case still, which we treat as the onward application
+rather than the target of this paper: map figures embedded in scientific
+publications. These are cropped, partially shown, overlaid with annotations and
+thematic content, and frequently drawn at sub-township scales.
+\citet{hu2022enriching} note exactly this limitation of their generated training
+maps, which ``do not have the legend, text annotations, and county boundaries''
+present in real-world maps. We return to this gap, and to how far our results
+transfer across it, in Section~\ref{sec:conclusion}.
+
+One might hope that recent vision-language models (VLMs) such as Gemini, Claude,
+or GPT could solve this directly, given their general visual reasoning. They
+fall well short. Benchmarks built specifically around administrative and
+thematic map reading find that current models answer such queries
+unreliably: MAPWise reports weak performance on choropleth map questions across
+three countries~\citep{mukhopadhyay2025mapwise}, and MapIQ finds the same for map
+question answering more broadly~\citep{srivastava2025mapiq}. This is consistent
+with the wider evidence that VLMs are poor at geospatial understanding and
+fine-grained spatial perception~\citep{danish2025geobench,rahmanzadehgervi2024blind}.
+General-purpose commercial VLMs also do
+not natively produce pixel-level segmentation masks, emitting textual
+coordinates or boxes instead~\citep{kuckreja2024geochat}; their recognition
+collapses when a region must be identified from silhouette alone, defaulting to
+memorised priors~\citep{baranwal2026barebones}; and they degrade further on
+geographies underrepresented in their training data---a regime that includes
+Taiwanese administrative maps. (A separate class of mask-capable multimodal
+models does exist; Section~\ref{sec:related:refseg} explains why it does not
+directly apply here.) Conversely, traditional cartographic
+computer-vision pipelines (contour extraction with shapefile matching, or
+historical-map text vectorisation) assume complete, clean, unobstructed
+boundaries and extract place-name text rather than administrative
+areas~\citep{kim2023mapkurator,weinman2019historical}, making them brittle on
+cropped and annotated figures. A modern object detector or segmenter can produce
+the pixel-accurate masks that VLMs do not, but a detector applied alone yields structurally
+inconsistent output: overlapping regions, gaps, names that contradict the
+printed labels, and---critically---no guarantee that a detected township lies
+within its parent county.
+
+In this work we propose a hybrid approach that pairs a fine-tuned, hierarchy-aware
+detection--segmentation model with a VLM that reasons over the detector's
+outputs, in order to extract fine-grained administrative regions from map
+images and rank them by the proportional area of a queried region. We adopt
+and extend the GIS-based data-augmentation paradigm of
+\citet{hu2022enriching}, generating labelled training maps from official
+shapefiles and favouring boundary-preserving augmentations so the model learns
+region shape rather than cartographic style. We advance it along the three axes
+above: from coarse single labels to a two-level county/township hierarchy, from
+classification to pixel-level segmentation, and from a single cartographic style
+to robustness across map editions spanning decades of stylistic change. A
+fine-tuned DETR-based segmenter~\citep{carion2020detr,rfdetr2025} produces masks
+at both levels. A VLM then refines these outputs through a sequence of
+hierarchical operations---filtering detections that contradict the visible text,
+resolving overlaps, and filling gaps using the administrative
+hierarchy---supplying the geographic and textual reasoning that a detector alone
+lacks. A final deterministic projection enforces \emph{geometric containment}, a
+township's area lying within its parent county's, which we show the refinement
+does not otherwise preserve. The final per-region masks yield,
+for any queried location, its proportional area within the map.
+
+We develop and evaluate this pipeline on a purpose-built hierarchical Taiwanese
+administrative map dataset of 22 counties and 368 townships, drawn from map
+editions spanning roughly three decades. Our central empirical claim is that
+the approach generalises across cartographic style: evaluated on base maps
+it never saw during training, it recovers regions despite substantial shifts in
+colour, typography, and style. Map figures from the scientific literature,
+whose appearance differs markedly from our training maps, are the onward
+application, and we measure how far the present system is from it. On $80$
+georeferenced published figures it transfers to figures of a single county and
+fails on figures that merge several counties into one fill
+(Section~\ref{sec:res:real}). Closing that gap, by enriching the training
+distribution with figure-like elements such as merged fills, legends, and
+partial views, is the subject of ongoing work
+(Section~\ref{sec:conclusion}). The pipeline likewise transfers to other
+countries by retraining the detector on country-specific shapes, most valuable
+precisely for the underrepresented geographies where VLM-only approaches fail
+worst.
+
+The contributions of this paper are as follows:
+\begin{itemize}
+  \item We present a \emph{pipeline} for fine-grained, hierarchical
+  (county/township) administrative-region extraction from map images, pairing a
+  fine-tuned DETR-based segmenter with a VLM that reasons over the detector's
+  outputs (filtering, overlap resolution, and hierarchy-guided gap-filling),
+  followed by a deterministic containment projection. Pairing a trained network with a VLM has recently been applied to map images for georeferencing, where the VLM reads street names at points a CNN extracts~\citep{wu2026georeferencing}; we are not aware of prior work applying it to the segmentation of administrative regions, or measuring what the VLM contributes against a non-VLM control. The pipeline extends the GIS-based map-image
+  deep-learning paradigm of \citet{hu2022enriching} from coarse single-label
+  classification to hierarchical, pixel-level extraction. A rule-based control
+  bounds what the reasoning itself is worth: conventional post-processing
+  reproduces the reduction in spurious regions in full, and the gain specific to
+  vision-language reasoning is county-level boundary attribution ($+0.065$ IoU), not the structural cleanup we had attributed to it
+  (Section~\ref{sec:res:rulebased}).
+  \item We treat geometric \emph{containment} between hierarchical regions---a
+  township's area must lie within its county's---as an explicit objective, where
+  prior hierarchical-prediction work enforces consistency over a \emph{label}
+  taxonomy rather than over the geometry of predicted regions. We show that it
+  cannot be left implicit: because the refinement resolves overlaps
+  independently at each level, it \emph{degrades} containment relative to the
+  detector it refines. Enforcing containment instead as an explicit
+  hierarchical projection restores it exactly at no cost in accuracy (Section~\ref{sec:res:containment}).
+  \item We \emph{bound the two competing designs rather than dismissing them}.
+  A general VLM's weakness at outlining regions might be an artefact of being
+  asked to write coordinates. It is not: for the strongest model, set-of-marks
+  selection over a numbered grid scores $0.42$ county IoU against $0.44$ for
+  polygon coordinates, and the selection protocol's own ceiling---the score a
+  \emph{perfect} cell labelling would obtain---is $0.58$, still below the
+  unrefined detector (Section~\ref{sec:res:som}). Separately, a
+  promptable segmentation foundation model given an \emph{oracle} namer reaches
+  only $0.338$ county IoU, and a naming-free bound only $0.508$: the limitation
+  is that its proposals do not follow administrative boundaries, which are
+  frequently invisible as local visual edges, rather than the naming step a
+  MapSAM-style pipeline would add (Section~\ref{sec:res:sam3}).
+  \item We construct a large hierarchically-annotated Taiwanese administrative
+  map \emph{dataset} (\(\approx\)86{,}000 images, 22 counties, 368 townships)
+  built from map editions spanning roughly three decades, with two-level
+  segmentation annotations derived from official shapefiles.
+  \item We \emph{evaluate the motivating application}: ranking map figures by
+  the proportional area of a queried region. Against an oracle metadata baseline
+  granted accurate place names, ranking by the detector's extracted areas raises
+  nDCG@$10$ from $0.68$ to $0.98$; the VLM refinement neither helps nor hurts
+  here, since ranking is limited by relative area rather than boundary accuracy.
+  Enriching that metadata improves its recall but not its
+  ranking, isolating what text-based retrieval cannot do: order figures by how
+  prominently they show a place. This evaluation is in-domain---on our
+  cartographic maps rather than on academic figures---and we state its scope as
+  such (Sections~\ref{sec:res:retrieval} and~\ref{sec:conclusion}).
+  \item We \emph{measure the domain gap and compare against the method we
+  extend}. On $80$ published figures, with ground truth obtained from their
+  georeferencing and no polygon drawing, county IoU falls from $0.74$ to $0.44$,
+  and the loss traces to one cause: figures that merge several counties into a
+  single fill. The same counties are recovered when drawn alone ($0.68$) and
+  lost when drawn together ($0.08$), so the failure is one of composition, and
+  it prescribes what the training data should add. On the one question a classifier can also answer, which county a
+  map is mainly about, our pipeline is correct on $54\%$ of these figures and a
+  reimplementation of \citet{hu2022enriching} on $28\%$
+  (Section~\ref{sec:res:real}).
+  \item We show that the pipeline \emph{generalises across cartographic style}:
+  evaluated on base map editions never seen in training, drawn from a corpus
+  spanning roughly three decades, it recovers regions despite substantial shifts
+  in colour, typography, and style. We are explicit that this is a claim about
+  rendering and not about geometry---every county and township shape occurs in
+  both splits---and we quantify the contribution of each pipeline component
+  through ablations, against VLM-only, detector-only, and rule-based
+  post-processing baselines, reporting confidence intervals for the small
+  differences among them.
+\end{itemize}
+
+The remainder of this paper is organised as follows. Section~\ref{sec:related}
+reviews related work on map-image information extraction, hierarchical and
+structured prediction, and hybrid detector--VLM reasoning.
+Section~\ref{sec:dataset} describes the construction of our hierarchical
+Taiwanese map dataset. Section~\ref{sec:method} presents the proposed
+detector--VLM method and its containment constraints. Section~\ref{sec:experiments}
+and Section~\ref{sec:results} report experiments and results, and
+Section~\ref{sec:conclusion} concludes with limitations and future directions.

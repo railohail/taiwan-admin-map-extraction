@@ -1,0 +1,17 @@
+{
+  "level": "county",
+  "n_images": 100,
+  "threshold": 0.05,
+  "prompts": [
+    "region on a map",
+    "map",
+    "coloured area",
+    "land area"
+  ],
+  "proposals_per_image": 24.27,
+  "mean_iou_oracle_naming": 0.335709406699237,
+  "recall@iou": 0.2981666666666667,
+  "precision@iou": 0.4030952380952382,
+  "fp_per_image": 0.0,
+  "best_possible_iou": 0.5061402277057853
+}

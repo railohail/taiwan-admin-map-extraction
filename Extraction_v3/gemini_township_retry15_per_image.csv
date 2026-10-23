@@ -1,0 +1,13 @@
+image,n_gt,n_pred,mean_iou,recall,precision,fp,top1
+hier_10006-1_modified_noise_clean.png,60,1,0.0006958494267672123,0.0,0.0,0,0
+hier_10008_101_1_modified_noise_clean.png,22,1,0.02713753502110082,0.045454545454545456,1.0,0,1
+hier_10009_002_1_modified_noise_clean.png,39,1,0.0007461505535321865,0.0,0.0,0,0
+hier_combined_10004_101_1_modified_noise_clean_win0_xy_95.png,16,6,0.042178707922003,0.0,0.0,1,1
+hier_combined_10004_101_1_modified_noise_clean_win0_y_80_x_50.png,13,6,0.08326746567801088,0.0,0.0,0,0
+hier_combined_10004_101_1_modified_noise_clean_win2_xy_95.png,16,1,0.008777720370097001,0.0,0.0,0,0
+hier_combined_10005_001_1_modified_noise_clean_win0_xy_95.png,25,1,0.0009520106431237111,0.0,0.0,0,0
+hier_combined_10005_001_1_modified_noise_clean_win1_y_80_x_50.png,17,1,0.00356785729924668,0.0,0.0,0,0
+hier_combined_10005_Miaoli_County_modified_noise_clean_win0_x_80_y_50.png,23,1,0.002240110832416247,0.0,0.0,0,0
+hier_combined_10005_Miaoli_County_modified_noise_clean_win1_x_80_y_50.png,25,1,0.0004973311186724935,0.0,0.0,0,0
+hier_combined_10005_Miaoli_County_modified_noise_clean_win1_xy_95.png,40,0,0.0,0.0,nan,0,0
+hier_combined_10005_Miaoli_County_modified_noise_clean_win2_x_80_y_50.png,26,3,0.007557615737444041,0.0,0.0,0,0

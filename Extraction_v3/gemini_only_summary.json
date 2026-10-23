@@ -1,0 +1,14 @@
+{
+  "method": "gemini_only_county",
+  "model": "gemini-3.1-pro-preview",
+  "n_images": 98,
+  "n_api_errors": 2,
+  "county": {
+    "macro_mean_iou": 0.13858967881365203,
+    "micro_mean_iou": 0.10875299715375908,
+    "recall@iou": 0.14168691286038224,
+    "precision@iou": 0.5353909465020577,
+    "top1_accuracy": 0.5714285714285714,
+    "avg_false_positives_per_image": 0.02040816326530612
+  }
+}

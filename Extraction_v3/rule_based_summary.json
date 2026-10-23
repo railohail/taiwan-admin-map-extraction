@@ -1,0 +1,29 @@
+{
+  "county": {
+    "mean_iou": 0.7291128477657658,
+    "recall": 0.7799166666666666,
+    "precision": 0.9561666666666667,
+    "fp_per_img": 0.03
+  },
+  "township": {
+    "mean_iou": 0.7013064423979194,
+    "recall": 0.8138288410475308,
+    "precision": 0.9449320353967294,
+    "fp_per_img": 0.08
+  },
+  "containment_violation": 0.01474077125331625,
+  "gaps_filled": 270,
+  "gaps_rejected": 239,
+  "n_images": 100,
+  "config": {
+    "base_thr": 0.2,
+    "conf_thr": 0.3,
+    "bg_frac": 0.5,
+    "area_k": 0.0,
+    "max_gap_frac": 0.05,
+    "overlap_rule": "centroid",
+    "containment_projection": false
+  },
+  "checkpoint": "/home/railohail/sub2sup_plus/output_seg2xl_joint_full_taiwan_plus_finetune/checkpoint_best_ema.pth",
+  "images_from": "eval_plus_matched100_fixedgt_per_image.csv"
+}

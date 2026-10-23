@@ -1,0 +1,8 @@
+PARSE_ERROR: Expecting value: line 1 column 1 (char 0)
+I cannot identify specific counties from this map image with sufficient confidence to trace accurate polygons.
+
+```json
+{
+  "regions": []
+}
+```

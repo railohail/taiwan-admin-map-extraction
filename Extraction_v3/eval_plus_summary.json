@@ -1,0 +1,31 @@
+{
+  "config": {
+    "n_images": 476,
+    "threshold": 0.2,
+    "iou_thr": 0.5,
+    "topk": 3,
+    "checkpoint": "/home/railohail/sub2sup_plus/output_seg2xl_joint_full_taiwan_plus_finetune/checkpoint_best_ema.pth",
+    "dataset_dir": "/home/railohail/GIS_GEN/coco_hierarchy_full_taiwan",
+    "stage": "detector_only"
+  },
+  "county": {
+    "macro_mean_iou": 0.7202437432404463,
+    "micro_mean_iou": 0.6861995747979408,
+    "recall@iou": 0.7678237203972499,
+    "precision@iou": 0.8878368013872215,
+    "top1_accuracy": 0.9264705882352942,
+    "top3_recall": 0.9107142857142857,
+    "avg_false_positives_per_image": 0.31092436974789917,
+    "total_false_positives": 148
+  },
+  "township": {
+    "macro_mean_iou": 0.6613715219279713,
+    "micro_mean_iou": 0.6737080023791412,
+    "recall@iou": 0.762761520189291,
+    "precision@iou": 0.8612666691412177,
+    "top1_accuracy": 0.8298319327731093,
+    "top3_recall": 0.9439775910364145,
+    "avg_false_positives_per_image": 0.773109243697479,
+    "total_false_positives": 368
+  }
+}

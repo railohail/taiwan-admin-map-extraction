@@ -1,0 +1,183 @@
+% =====================================================================
+% EXPERIMENTS — evaluation protocol. Polished 2026-07-03; all numbers final.
+% =====================================================================
+\section{Experiments}
+\label{sec:experiments}
+
+\subsection{Evaluation Protocol}
+\label{sec:exp:protocol}
+We evaluate on the held-out split of our dataset
+(Section~\ref{sec:dataset}). The split is taken at the level of source map
+editions: the base maps used for evaluation are disjoint from those used for
+training, so every evaluation image is an \emph{unseen edition}. The split spans
+the full temporal range of the corpus, so the evaluation measures generalisation
+to map editions---and cartographic styles---the model never observed. The
+held-out set comprises $476$ images derived from $28$ source editions.
+
+\paragraph{Terminology and the status of this split.}
+We use one held-out split throughout and call it the \emph{held-out set}; the
+paper contains no separately reserved test partition, and we do not describe this
+split as a test set. Two consequences follow, and we state them rather than let
+them be inferred. First, the choice of refinement backend
+(Section~\ref{sec:res:backend}) is made on the same images that produce the
+headline numbers, which is selection on the evaluation set; we report in
+Section~\ref{sec:res:backend} that the candidate backends are statistically
+indistinguishable on boundary accuracy, which bounds how much that selection
+could have inflated the reported result, but it does not eliminate the concern.
+Second, the only hyperparameters we tune---those of the rule-based baseline
+(Section~\ref{sec:res:rulebased})---are tuned on a development set of held-out
+editions \emph{disjoint} from the evaluation subset, so that baseline is not
+advantaged relative to the methods it is compared against. A cleanly reserved
+test partition, with every row re-run on it, is what this design calls for; its
+absence bounds how strongly the reported numbers should be read, and we record
+it among the limitations in Section~\ref{sec:conclusion}.
+
+For each image we compare predicted region masks against the COCO ground-truth
+polygons at both administrative levels (county and township), reporting:
+\begin{itemize}
+  \item \textbf{IoU vs.\ ground truth.} For every ground-truth region we compute
+  the intersection-over-union with the predicted mask of the same administrative
+  unit (a missed region scores $0$). We report the per-image mean
+  (\emph{macro}) and the mean pooled over all regions (\emph{micro}).
+  \item \textbf{Recall@$0.5$ and Precision@$0.5$.} The fraction of ground-truth
+  regions recovered at $\mathrm{IoU}\ge 0.5$, and the fraction of predicted
+  regions that match a ground-truth region at that threshold.
+  \item \textbf{Top-class accuracy.} Whether the single largest predicted region
+  matches the largest ground-truth region (top-$1$), and the fraction of the
+  three largest ground-truth regions recovered (top-$3$ recall). This captures
+  whether the method identifies the \emph{prominent} regions in a figure---the
+  units most relevant to area-based ranking.
+  \item \textbf{False positives.} The number of predicted regions whose
+  administrative class is absent from the ground truth (over-predictions),
+  reported per image.
+  \item \textbf{Containment violation.} The fraction of each predicted
+  township's area that falls outside its predicted parent county, averaged over
+  townships. This requires no ground truth: it measures whether a prediction is
+  internally consistent with the administrative hierarchy, not whether it is
+  correct.
+\end{itemize}
+
+Two protocol details that affect how these numbers should be read are given in
+Appendix~\ref{app:protocol}: when the detector emits several instances of one
+administrative unit we score the \emph{union} of them rather than the best
+match, and Precision@$0.5$ and false-positives-per-image measure different
+failures (misplaced boundaries versus hallucinated units) and are therefore both
+reported.
+
+\paragraph{Statistical treatment.}
+The matched subsets are small ($n=98$ and $n=95$), and several comparisons of
+interest differ by less than $0.02$ IoU. We therefore accompany every such
+comparison with a paired bootstrap over images ($10{,}000$ resamples,
+percentile $95\%$ confidence interval on the difference), and report differences
+whose interval contains zero as statistically indistinguishable rather than
+describing them qualitatively. The images are not, however, independent: the
+$98$-image subset derives from $25$ source editions, and $78$ of its images are
+windowed crops of just five sheets (the $95$-image township subset spans $23$
+editions). A bootstrap over images treats sixteen crops of one sheet as sixteen
+observations and can understate the interval. We therefore re-verified every
+interval in this paper with an edition-level \emph{cluster} bootstrap, which
+resamples source editions with replacement and keeps every image of a drawn
+edition~\citep{field2007bootstrapping}. Point estimates are unchanged; the
+intervals widen; and of the $36$ paired comparisons only two change verdict
+(Appendix~\ref{app:cluster}). We report the image-level intervals in the text,
+note the two exceptions where they occur, and tabulate both intervals side by
+side in the appendix.
+
+\subsection{Methods Compared}
+\label{sec:exp:methods}
+We compare three configurations:
+\begin{itemize}
+  \item \textbf{VLM-only.} A vision-language model given the map and the list of
+  candidate region names, prompted to return a polygon for every visible region;
+  the polygons are rasterised and scored identically to the other methods. To
+  avoid attributing the behaviour of one system to VLMs in general, we evaluate
+  the current flagship model of each of the three most widely deployed frontier
+  providers at the time of evaluation---Gemini~3.1~Pro, GPT-5.6~Sol, and
+  Claude~Fable~5.1---plus a previous-generation model from one provider
+  (Claude~Opus~4.8) as a generational control. All four receive an identical
+  prompt, image, rasterisation, and scorer, at both the county and township
+  levels, so that only the model differs.
+
+  This selection is deliberately favourable to the VLM-only baseline. The claim
+  under test is that general-purpose VLMs are insufficient for pixel-level
+  administrative region extraction, so the relevant comparison is against the
+  strongest generally available models rather than an exhaustive survey: a
+  baseline built from weaker models would make the claim easier to support, not
+  harder. As Section~\ref{sec:res:refine} shows, the spread across these four
+  models is substantially smaller than their common gap to the fine-tuned
+  detector, which bounds how far model selection alone could alter the
+  conclusion.
+
+  Because a polygon-coordinate protocol may itself limit what a VLM can express,
+  we additionally evaluate a \emph{set-of-marks} variant of this baseline, in
+  which the model selects regions on a numbered grid instead of writing
+  coordinates (Section~\ref{sec:res:som}).
+  \item \textbf{Detector-only.} The fine-tuned joint RF-DETR segmenter
+  (Section~\ref{sec:method:detector}) with no VLM refinement.
+  \item \textbf{Detector + rule-based refinement.} The same detector followed by
+  conventional, deterministic post-processing in place of the VLM: confidence and
+  background filtering plus a shapefile area-consistency test, overlap
+  arbitration by detector confidence, centroid distance, or a watershed rule,
+  and gap filling to the shapefile-adjacent neighbour with the largest contact
+  area. This control is essential to the paper's claim: it runs the identical
+  geometric scaffolding and reads the identical MOI shapefile, so any remaining
+  difference isolates the VLM's \emph{reasoning} rather than the value of the
+  hierarchy lookup or the surrounding pipeline. Its hyperparameters are tuned on
+  a disjoint development set (Appendix~\ref{app:rulebased}).
+  \item \textbf{Full pipeline.} The detector followed by the VLM hierarchical
+  refinement---filtering, overlap resolution, and hierarchy-guided gap-filling
+  (Section~\ref{sec:method:refine}), and then the deterministic containment
+  projection. The optional VLM boundary redraw of
+  Section~\ref{sec:method:refine:redraw} is not part of this configuration: the
+  projection supersedes it, attaining the containment guarantee the redraw was
+  designed to impose at no inference cost
+  (Section~\ref{sec:res:containment}). Rows labelled ``full pipeline'' report
+  the configuration before the projection unless stated otherwise, so that the
+  projection's effect is isolated in Table~\ref{tab:containment}. The reasoning backend is a configurable component:
+  we run the complete pipeline under each of the four models above and select
+  on the resulting evidence (Section~\ref{sec:res:backend}), rather than
+  assuming that the strongest standalone tracer is also the strongest reasoner
+  over detector output.
+\end{itemize}
+The methods are compared on a common subset of held-out images: $98$ images at
+the county level ($460$ ground-truth region comparisons) and $95$ at the
+township level. The
+subset size is set by the cost of VLM inference;
+within each level every method is evaluated on exactly the same images, and any
+image on which a VLM API call failed is excluded from all rows at that level
+rather than scored as zero. We additionally
+trace mask quality through the refinement stages and measure hierarchical
+containment directly.
+
+\paragraph{Why the township subset is smaller, and one model's reliability.}
+The township subset is set entirely by one model's failure rate. On a first pass
+Gemini 3.1 Pro returned an API error on $15$ of $100$ township images, while
+GPT-5.6 Sol, Claude Opus 4.8, and Claude Fable 5.1 each returned none. Because the
+matched-images rule excludes an image from \emph{every} row at a level if any
+method failed on it, those failures alone determined the subset. We retried the
+$15$ under identical conditions; $12$ succeeded and $3$ failed again, giving a
+per-attempt failure rate near $15\%$ and a residual rate of $3\%$ after one
+retry, and expanding the matched township subset to $95$ images. We report this
+because a baseline's reliability is part of what a practitioner is choosing
+between, and because it, rather than any property of the task, is what
+constrains the township comparison.
+
+\paragraph{Cost of the refinement stage.}
+In the evaluated configuration the full pipeline issues $4.45$ VLM calls per image on average---$436$ calls for the $98$-image county subset. The ceiling is
+five: filtering is a single call over both levels, while overlap resolution and
+gap filling each run once at the county level and once at the township level.
+The mean falls below the ceiling because a stage that has nothing to do issues
+no call; filtering fires on every image, township overlap resolution on $92\%$, gap filling on about $90\%$ at each level, and county overlap resolution on $74\%$.
+The last is the lowest because on the remaining $25$ images the county masks are
+already disjoint, leaving no contested component to arbitrate---these sheets
+carry fewer counties than average ($3.8$ against $5.0$ in the ground truth), so
+there are correspondingly fewer chances to overlap. The containment projection is
+deterministic and adds no calls. This is the cost that limits the evaluation subset size, and it is the
+practical price of the refinement relative to running the detector alone.
+% TODO(submission): the API clients do not currently record token counts or
+% wall-clock latency. Instrument vlm_provider.py and re-run one image per model
+% to report tokens/image, USD/image, and seconds/image.
+
+The detector uses a confidence threshold of $0.2$, and predicted masks are
+cleaned with standard connected-component and minimum-area filters before
+scoring; identical cleaning is applied to every method compared.

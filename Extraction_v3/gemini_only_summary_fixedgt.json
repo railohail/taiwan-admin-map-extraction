@@ -1,0 +1,14 @@
+{
+  "method": "gemini_only_county_rescored_fixed_gt",
+  "n_images": 98,
+  "n_api_errors": 2,
+  "county": {
+    "macro_mean_iou": 0.15075569552413481,
+    "macro_iou_std": 0.17605219841143088,
+    "micro_mean_iou": 0.12128487144741622,
+    "recall@iou": 0.1540087463556851,
+    "precision@iou": 0.5353909465020577,
+    "top1_accuracy": 0.5714285714285714,
+    "avg_false_positives_per_image": 0.02040816326530612
+  }
+}

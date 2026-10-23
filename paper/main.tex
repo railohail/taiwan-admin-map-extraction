@@ -1,0 +1,133 @@
+% =====================================================================
+% DETR + VLM hierarchical refinement for administrative map-region
+% extraction (Taiwan case study). Target venue: IJGIS.
+%
+% STATUS (2026-07-03): complete draft — all sections written, all
+% quantitative results final. Remaining before submission:
+%   - qualitative comparison panels (sections/06_results.tex, sec:res:qual)
+%   - optional small real-figure evaluation (secondary)
+%   - swap documentclass/bst for the IJGIS (Taylor & Francis interact) style
+%
+% Compile with XeLaTeX or LuaLaTeX + a CJK font (body text contains
+% 縣市 / 鄉鎮市區); plain pdflatex will fail on those glyphs.
+% =====================================================================
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,fit,backgrounds}
+\usepackage{subcaption}
+\usepackage{amsmath,amssymb}
+\usepackage[round,authoryear]{natbib}  % author-year citations, IJGIS norm
+\usepackage{hyperref}
+% NOTE: inputenc must NOT be loaded under XeLaTeX/LuaLaTeX (they are natively
+% UTF-8). It is kept only for a pdflatex fallback build.
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[utf8]{inputenc}
+\else
+  % XeLaTeX/LuaLaTeX: render the CJK region names (縣市 / 鄉鎮市區). Without
+  % this the glyphs are silently dropped from the PDF -- they emit only
+  % "Missing character" warnings, so the omission is invisible unless the log
+  % is checked.
+  \usepackage{xeCJK}
+  \IfFontExistsTF{Noto Sans TC}{\setCJKmainfont{Noto Sans TC}}{%
+    \IfFontExistsTF{FandolSong-Regular.otf}{\setCJKmainfont{FandolSong-Regular.otf}}{}}
+\fi
+
+\title{Hierarchical Administrative Region Extraction from Map Images: What
+       Vision--Language Reasoning Contributes, and What It Breaks}
+% Author list per advisor (2026-09-07): first author Cho-Hsin Cheng; co-authors
+% 蔡宗翰, 廖泫銘, 張明清 -- ORDER, romanised names, and their affiliations still to
+% be confirmed by the advisor before submission. Fill the three \and blocks then.
+\author{Cho-Hsin Cheng \\
+  Department of Computer Science and Information Engineering \\
+  International Master's Program in Artificial Intelligence \\
+  National Central University, Taoyuan, Taiwan
+  % \and Tzong-Han Tsai \\ [affiliation]
+  % \and Hsiung-Ming Liao \\ [affiliation]
+  % \and Ming-Ching Chang \\ [affiliation]
+}
+\date{}
+
+\begin{document}
+\maketitle
+
+% Previous abstract (advisor-approved 2026-09-07) is kept in
+% main_abstract_2026-09-07.txt for comparison.
+\begin{abstract}
+Map images are searchable only through the text that accompanies them, which
+records \emph{whether} a place is shown, never \emph{how much}. We extract
+administrative regions---county and township---directly from map content,
+pairing a fine-tuned detection transformer with a vision--language model (VLM)
+that reasons over its output, trained on $\approx$86{,}000 images generated from
+$141$ map editions. In-domain the pipeline works: county IoU rises from $0.74$ to $0.80$, and ranking by extracted area beats an oracle place-name baseline
+($0.98$ vs.\ $0.68$ nDCG@$10$). Its controls transfer further. A rule-based
+baseline reproduces the entire reduction in spurious regions, leaving only
+county boundary attribution ($+0.065$ IoU) attributable to vision--language
+reasoning. Refinement silently degrades hierarchical containment, from
+$99.8\%$ to $98.3\%$; a deterministic projection restores it exactly. Direct
+VLM extraction is weak ($0.15$--$0.43$ county IoU), and a selection protocol does not rescue it: its own ceiling still trails the detector. A segmentation foundation model
+with an oracle namer reaches $0.338$: its proposals do not follow
+administrative boundaries. On $80$ georeferenced published figures the detector
+transfers to maps of one county ($0.69$) but not to maps that merge several
+under one fill ($0.04$): counties recognised alone are not recognised in
+combination, which specifies what generated training data must add.
+\end{abstract}
+
+\vspace{1em}
+\noindent\textbf{Keywords:} map image retrieval; administrative regions;
+hierarchical segmentation; vision-language models; detection transformers;
+GIS-based data augmentation
+
+% ---------------------------------------------------------------
+\input{sections/01_introduction}
+
+% ---------------------------------------------------------------
+\input{sections/02_related_work}
+
+% ---------------------------------------------------------------
+\input{sections/03_dataset}
+
+% ---------------------------------------------------------------
+\input{sections/04_method}
+
+% ---------------------------------------------------------------
+\input{sections/05_experiments}
+
+% ---------------------------------------------------------------
+\input{sections/06_results}
+
+% ---------------------------------------------------------------
+\input{sections/07_conclusion}
+
+% ---------------------------------------------------------------
+\section*{Data and code availability}
+\label{sec:availability}
+The administrative boundary vectors are the official Ministry of the Interior
+(MOI) county and township shapefiles for Taiwan, redistributed under the
+Taiwan Open Government Data License; the base map editions are MOI cartographic
+products subject to the same license. The generated dataset, the trained
+detector checkpoint, the refinement prompts and JSON schemas, and the evaluation
+and analysis scripts will be released at
+\texttt{[repository URL]} on acceptance.
+% TODO(submission): confirm the MOI licence terms for redistribution of the base
+% map rasters specifically, and insert the archived repository DOI.
+
+\section*{Disclosure statement}
+No potential conflict of interest was reported by the authors.
+% TODO(submission): confirm with all co-authors before submitting.
+
+\section*{Acknowledgements}
+% TODO(submission): funding sources and acknowledgements (Academia Sinica GIS
+% Center geo-multimodal project grant number).
+
+\bibliographystyle{apalike}  % author-year; swap for the IJGIS/T&F .bst at submission
+\bibliography{references}
+
+% ---------------------------------------------------------------
+\appendix
+\input{sections/08_appendix}
+
+\end{document}

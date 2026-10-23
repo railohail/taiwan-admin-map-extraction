@@ -1,0 +1,14 @@
+{
+  "method": "gpt_only_county_rescored_fixed_gt",
+  "n_images": 100,
+  "n_api_errors": 0,
+  "county": {
+    "macro_mean_iou": 0.316510488394127,
+    "macro_iou_std": 0.2649810072761988,
+    "micro_mean_iou": 0.27296905597284715,
+    "recall@iou": 0.3471190476190477,
+    "precision@iou": 0.503652413346291,
+    "top1_accuracy": 0.66,
+    "avg_false_positives_per_image": 0.74
+  }
+}

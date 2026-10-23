@@ -1,0 +1,106 @@
+{
+  "collection": "matched98",
+  "n_images": 98,
+  "n_base_editions": 25,
+  "k": 10,
+  "min_relevant": 3,
+  "queries": [
+    "新竹縣",
+    "桃園市",
+    "新北市",
+    "臺北市",
+    "宜蘭縣",
+    "基隆市",
+    "苗栗縣",
+    "臺中市",
+    "花蓮縣",
+    "新竹市",
+    "南投縣",
+    "彰化縣",
+    "雲林縣",
+    "高雄市",
+    "嘉義縣",
+    "臺東縣",
+    "嘉義市",
+    "臺南市"
+  ],
+  "results": {
+    "keyword (title)": {
+      "queries": 18,
+      "nDCG@10": 0.5096027617086081,
+      "spearman": 0.491129367656767,
+      "MAP": 0.4621409037845427
+    },
+    "keyword (mentions)": {
+      "queries": 18,
+      "nDCG@10": 0.6754425565978759,
+      "spearman": 0.7131033098872555,
+      "MAP": 0.6598008392034396
+    },
+    "VLM-only": {
+      "queries": 18,
+      "nDCG@10": 0.8684960426723254,
+      "spearman": 0.752445905195973,
+      "MAP": 0.7540508997070291
+    },
+    "detector-only": {
+      "queries": 18,
+      "nDCG@10": 0.980588851721527,
+      "spearman": 0.8847831905935146,
+      "MAP": 0.8527583399615364
+    },
+    "pipeline (ours)": {
+      "queries": 18,
+      "nDCG@10": 0.9612948853205473,
+      "spearman": 0.8484373333158916,
+      "MAP": 0.8201862969910401
+    }
+  },
+  "comparisons": {
+    "keyword (title) vs keyword (mentions)": {
+      "diff": -0.1658397948892678,
+      "ci95": [
+        -0.3136494427805729,
+        -0.031006164109315237
+      ],
+      "significant": true,
+      "n_queries": 18
+    },
+    "VLM-only vs keyword (mentions)": {
+      "diff": 0.1930534860744495,
+      "ci95": [
+        0.10492446776973643,
+        0.2813024767593611
+      ],
+      "significant": true,
+      "n_queries": 18
+    },
+    "detector-only vs keyword (mentions)": {
+      "diff": 0.3051462951236511,
+      "ci95": [
+        0.19531087136346237,
+        0.4361704584418429
+      ],
+      "significant": true,
+      "n_queries": 18
+    },
+    "pipeline (ours) vs keyword (mentions)": {
+      "diff": 0.2858523287226714,
+      "ci95": [
+        0.19755018751944892,
+        0.38281282924659626
+      ],
+      "significant": true,
+      "n_queries": 18
+    },
+    "pipeline vs detector-only": {
+      "diff": -0.01929396640097969,
+      "ci95": [
+        -0.10107445069271868,
+        0.04059268335652268
+      ],
+      "significant": false,
+      "n_queries": 18
+    }
+  }
+}

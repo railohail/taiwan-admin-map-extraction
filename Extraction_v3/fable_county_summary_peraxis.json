@@ -1,0 +1,26 @@
+{
+  "method": "claude_only_county",
+  "model": "claude-opus-4-8",
+  "coord_decoding": "auto (ground-truth-free per-response detection)",
+  "coord_mode_counts": {
+    "pp": 90,
+    "np": 2,
+    "nn": 5,
+    "pn": 3
+  },
+  "n_images": 100,
+  "n_missing_or_api_error": 0,
+  "n_unparsable": 0,
+  "county": {
+    "macro_mean_iou": 0.43386449589838216,
+    "macro_iou_std": 0.21591605270057704,
+    "micro_mean_iou": 0.38970282452774385,
+    "recall@iou": 0.48284523809523805,
+    "precision@iou": 0.6273095238095238,
+    "top1_accuracy": 0.86,
+    "avg_false_positives_per_image": 0.15
+  },
+  "superseded_normalised_grid_decoding": {
+    "macro_mean_iou": 0.13831642508287006
+  }
+}

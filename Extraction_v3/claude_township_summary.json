@@ -1,0 +1,15 @@
+{
+  "method": "claude_only_township",
+  "model": "claude-opus-4-8",
+  "n_images": 100,
+  "n_api_errors": 0,
+  "township": {
+    "macro_mean_iou": 0.009742915688411178,
+    "macro_iou_std": 0.02281644311864867,
+    "micro_mean_iou": 0.006965065719846513,
+    "recall@iou": 0.0044444444444444444,
+    "precision@iou": 0.02364864864864865,
+    "top1_accuracy": 0.26,
+    "avg_false_positives_per_image": 2.58
+  }
+}

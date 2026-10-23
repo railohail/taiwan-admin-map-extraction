@@ -1,0 +1,78 @@
+\section{Introduction}
+\label{sec:intro}
+
+Map images accumulate in national mapping archives, geoportals, digital
+libraries, and the figures of scientific publications. They are searched only
+indirectly, through whatever text accompanies them: a sheet title, a catalogue
+record, a caption. A map depicting Taipei is findable only if that text names
+Taipei~\citep{hu2022enriching}. Such metadata is a coarse proxy for content. A
+sheet titled for one county also depicts its neighbours, and even accurate
+metadata cannot distinguish a map in which a region fills the page from one in
+which it appears at the margin: it records \emph{whether} a place is shown,
+never \emph{how much}.
+
+Closing this gap requires extracting geographic information from the content of
+the image. \citet{hu2022enriching} showed that a convolutional network trained
+on map images rendered automatically from shapefiles can recognise the coarse
+area a map depicts, a continent or a U.S.\ state, without manual labelling.
+That result leaves three gaps. The unit of interest is often
+\emph{fine-grained and hierarchical}: a county, or a township nested within it.
+The desired output is the \emph{spatial extent} of each region, since
+proportional area is what indicates prominence. And a map sheet depicts many
+units at once, which tile the page and must be told apart from one another and
+from sea, legends, and insets.
+
+Neither of the obvious tools suffices alone. General vision-language models
+(VLMs) answer administrative map queries
+unreliably~\citep{mukhopadhyay2025mapwise,srivastava2025mapiq}, emit text
+coordinates and not masks~\citep{kuckreja2024geochat}, and fall back on
+memorised priors when a region must be identified from its
+silhouette~\citep{baranwal2026barebones}. A detection--segmentation transformer
+produces pixel-accurate masks, but its output is structurally inconsistent:
+overlapping regions, gaps, names that contradict printed labels, and no
+guarantee that a township lies within its parent county.
+
+We pair the two. A DETR-based segmenter~\citep{carion2020detr,rfdetr2025},
+fine-tuned on maps generated from official shapefiles in the manner of
+\citet{hu2022enriching}, produces county and township masks. A VLM then reasons
+over that output in three operations, filtering detections that contradict
+visible text, resolving overlaps, and filling gaps using the administrative
+hierarchy, and a deterministic projection enforces geometric containment of
+each township in its county. We develop the pipeline on a hierarchical dataset
+of Taiwan's $22$ counties and $368$ townships built from $141$ map editions
+spanning three decades.
+
+The paper's emphasis is on what controlled evaluation shows about such a
+pipeline, including where it fails. Its contributions are:
+\begin{itemize}
+  \item \emph{A pipeline and dataset} for hierarchical, pixel-level
+  administrative-region extraction from map images, extending the GIS-based
+  paradigm of \citet{hu2022enriching} from single-label classification to
+  two-level segmentation. On map editions never seen in training the detector
+  reaches $0.72$ county IoU, where four frontier VLMs prompted directly reach $0.15$--$0.43$ (Sections~\ref{sec:res:detector} and~\ref{sec:res:refine}).
+  \item \emph{An attribution of what the reasoning stage is worth.} A
+  rule-based control that shares the pipeline's geometry and shapefile
+  knowledge reproduces the entire reduction in spurious regions. What remains
+  specific to vision-language reasoning is county boundary attribution, $+0.065$ IoU (Section~\ref{sec:res:rulebased}).
+  \item \emph{Geometric containment as an explicit constraint.} Prior
+  hierarchical prediction enforces consistency over a label taxonomy, not over
+  the geometry of predicted regions. We show that the refinement
+  \emph{degrades} containment relative to the detector it refines, and that a
+  deterministic projection restores it exactly at no cost
+  (Section~\ref{sec:res:containment}).
+  \item \emph{A measured domain gap with a specific cause.} On $80$ published
+  figures, with ground truth obtained from their georeferencing and no polygon
+  drawing, county IoU falls from $0.74$ to $0.44$. The same counties are
+  recovered when drawn alone ($0.68$) and lost when drawn together ($0.08$):
+  the failure is one of composition, and it prescribes what generated training
+  data should add. On the one question a classifier can also answer, which
+  county a map is mainly about, our pipeline is correct on $54\%$ of these
+  figures and a reimplementation of \citet{hu2022enriching} on $28\%$
+  (Section~\ref{sec:res:real}).
+\end{itemize}
+We also evaluate the motivating application in-domain: ranking maps by
+extracted area beats an oracle place-name baseline, $0.98$ against $0.68$
+nDCG@$10$ (Section~\ref{sec:res:retrieval}). Supporting experiments that bound
+two competing designs, a set-of-marks prompting protocol and a promptable
+segmentation foundation model, are summarised in the text and reported in full
+in the Supplement.

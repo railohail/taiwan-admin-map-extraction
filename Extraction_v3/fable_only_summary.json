@@ -1,0 +1,15 @@
+{
+  "method": "claude_only_county",
+  "model": "claude-fable-5-1",
+  "n_images": 100,
+  "n_api_errors": 0,
+  "county": {
+    "macro_mean_iou": 0.42643469191747413,
+    "macro_iou_std": 0.21736413519734643,
+    "micro_mean_iou": 0.38308952211606995,
+    "recall@iou": 0.4685119047619048,
+    "precision@iou": 0.6094761904761905,
+    "top1_accuracy": 0.87,
+    "avg_false_positives_per_image": 0.14
+  }
+}

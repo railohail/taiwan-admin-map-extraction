@@ -1,0 +1,15 @@
+{
+  "method": "gemini_only_township",
+  "model": "gemini-3.1-pro-preview",
+  "n_images": 85,
+  "n_api_errors": 15,
+  "township": {
+    "macro_mean_iou": 0.01746617645048662,
+    "macro_iou_std": 0.03480583202641689,
+    "micro_mean_iou": 0.010513623519606486,
+    "recall@iou": 0.009855912061794415,
+    "precision@iou": 0.06372549019607843,
+    "top1_accuracy": 0.2235294117647059,
+    "avg_false_positives_per_image": 0.08235294117647059
+  }
+}

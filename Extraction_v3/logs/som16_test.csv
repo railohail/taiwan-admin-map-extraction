@@ -1,0 +1,5 @@
+image,n_gt,n_pred,n_cells,mean_iou,recall,precision,fp,top1,grid_ceiling_iou
+hier_10004_101_1_modified_noise_clean.png,5,6,242,0.5705768778808353,0.6,0.5,1,1,0.7328719129480629
+hier_10004_Hsinchu_County_modified_noise_clean.png,8,6,167,0.36217706501047103,0.375,0.5,0,1,0.6643730314406127
+hier_10005_001_1_modified_noise_clean.png,4,3,172,0.21366486218777703,0.25,0.3333333333333333,0,1,0.6095443693585283
+hier_10005_Miaoli_County_modified_noise_clean.png,6,3,161,0.3341507522772555,0.5,1.0,0,1,0.5291207252851112

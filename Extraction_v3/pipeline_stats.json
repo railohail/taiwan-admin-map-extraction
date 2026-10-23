@@ -1,0 +1,25 @@
+{
+  "n_images": 98,
+  "vlm_calls_per_image_mean": 4.448979591836735,
+  "vlm_calls_total": 436,
+  "filter_removed_total": 377,
+  "filter_detections_total": 4271,
+  "county_gap_reasons": {
+    "ocean": 64,
+    "(accepted)": 4,
+    "legend": 45,
+    "inset_map": 37,
+    "other": 5
+  },
+  "township_gap_reasons": {
+    "(accepted)": 272,
+    "legend": 11,
+    "other": 6,
+    "inset_map": 18,
+    "ocean": 5
+  },
+  "new_townships_total": 26,
+  "new_townships_mean": 0.2653061224489796,
+  "parse_failures": {},
+  "batch_root": "/home/railohail/VLM_Extraction_Example/Extraction_v3/results_v3/batch_pipeline_fable"
+}

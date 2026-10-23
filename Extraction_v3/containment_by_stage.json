@@ -1,0 +1,36 @@
+{
+  "n_images": 98,
+  "detector_only": 0.0021866570743715188,
+  "stages": {
+    "filter": {
+      "violation": 0.0003047023859816449,
+      "delta_vs_prev": -0.0018819546883898739,
+      "ci95": [
+        -0.004417119516251508,
+        6.39127720978539e-05
+      ],
+      "significant": false,
+      "prev": "detector-only"
+    },
+    "overlap": {
+      "violation": 0.017007150728204107,
+      "delta_vs_prev": 0.01670244834222246,
+      "ci95": [
+        0.010460130519014833,
+        0.024037305587868752
+      ],
+      "significant": true,
+      "prev": "filter"
+    },
+    "gapfill": {
+      "violation": 0.016876217304663446,
+      "delta_vs_prev": -0.00013093342354066062,
+      "ci95": [
+        -0.002324562137421716,
+        0.001941480639077094
+      ],
+      "significant": false,
+      "prev": "overlap"
+    }
+  }
+}

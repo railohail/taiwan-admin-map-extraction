@@ -1,0 +1,439 @@
+\section{Results}
+\label{sec:results}
+
+\subsection{Generalisation to Held-Out Map Editions}
+\label{sec:res:detector}
+On the $476$ held-out images the detector recovers regions at a mean IoU of
+$0.72$ (county) and $0.66$ (township), on editions whose cartographic style it
+never saw (Table~\ref{tab:detector}). The most prominent county is identified
+in $93\%$ of images. These means average two regimes. Stratified by region size
+(Supplement~\ref{app:stratified}), counties occupying less than about $1.3\%$
+of the image are recovered at $0.04$ IoU and missed outright $90\%$ of the
+time, while every larger quintile lies between $0.80$ and $0.96$. This is
+favourable for area-based ranking, which is driven by large regions, and
+unfavourable for any claim to enumerate every small region in a map. The
+detector also over-predicts, with $0.31$ spurious counties and $0.77$ spurious
+townships per image, which is what the refinement stage targets.
+
+\begin{table}[t]
+\centering
+\caption{Detector performance on the full held-out set ($476$ images from $28$
+source editions, $\mathrm{IoU}$ threshold $0.5$), using the variant-trained
+detector (Section~\ref{sec:res:augment}). Macro = per-image mean;
+micro = pooled over all regions. The two averages diverge in opposite directions
+at the two levels: county macro exceeds micro because images containing many
+counties are the wide-extent maps on which individual counties are small and
+poorly recovered, while township micro exceeds macro because the
+township-dense images are large-scale city maps whose individual districts are
+comparatively well recovered.}
+\label{tab:detector}
+\begin{tabular}{lcc}
+\toprule
+Metric & County & Township \\
+\midrule
+Mean IoU (macro)        & 0.720 & 0.661 \\
+Mean IoU (micro)        & 0.686 & 0.674 \\
+Recall@0.5              & 0.768 & 0.763 \\
+Precision@0.5           & 0.888 & 0.861 \\
+Top-1 class accuracy    & 0.926 & 0.830 \\
+Top-3 recall            & 0.911 & 0.944 \\
+False positives / image & 0.31  & 0.77  \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Detector, Vision-Language Models, and the Full Pipeline}
+\label{sec:res:refine}
+Tables~\ref{tab:compare} and~\ref{tab:compare-twn} compare the configurations
+on identical images. The subset is a prefix of the held-out set and is easier
+than the whole, so absolute values differ from Table~\ref{tab:detector};
+comparisons within the tables are unaffected.
+
+\emph{Every VLM falls far short of the detector.} Prompted to outline regions
+directly, the four models reach $0.15$ to $0.43$ county IoU against the detector's $0.736$, and $0.02$ to $0.17$ at the township level against $0.720$. The spread among models is wide, and the newer of two generations of one provider doubles the older, so a single-model benchmark measures the model and not the class. The strongest model identifies the dominant county in $86\%$ of images while delineating it far less accurately than the detector: it recognises
+\emph{which} region is present without resolving \emph{where} its boundary
+runs.
+
+\emph{This conclusion survives its two strongest objections}, both reported in
+full in the Supplement. First, writing coordinates may handicap a VLM. It does not: for the strongest model, set-of-marks selection over a numbered grid is indistinguishable from polygon coordinates ($0.424$ against $0.435$ county IoU), and the score a \emph{perfect} cell labelling would obtain on that grid is $0.583$, still below the unrefined detector; a finer $16\times16$ grid raises that ceiling to $0.726$ but not the score ($0.419$), and fails to parse on $27\%$ of images (Supplement~\ref{sec:res:som}). Second, a promptable
+segmentation foundation model with a naming step is the natural competing
+design. SAM3 given an \emph{oracle} namer reaches $0.338$ county IoU, and a
+naming-free bound, the best single proposal per county, reaches $0.508$: its
+proposals follow colour patches and enclosed shapes, whereas an administrative
+boundary is often invisible as a local edge (Supplement~\ref{sec:res:sam3}).
+
+\emph{Refinement helps at the county level and not at the township level.}
+County IoU rises from $0.736$ to $0.796$ ($+0.060$, $95\%$ CI $[+0.039,+0.082]$) and recall from $0.794$ to $0.857$ ($+0.063$, CI $[+0.039,+0.088]$). The accompanying changes in county precision and
+false-positive rate have intervals containing zero and we do not claim them. At
+the township level refinement removes $68\%$ of spurious regions ($0.26\rightarrow0.08$ per image, CI $[-0.295,-0.074]$), but IoU falls from $0.720$ to $0.707$ ($-0.013$, CI $[-0.025,-0.004]$): the conservative filter
+prunes correct townships that later stages do not fully recover.
+
+The choice of backend does not drive these results. Re-running the pipeline
+under each model, GPT-5.6~Sol is indistinguishable from Claude~Fable~5.1 on county IoU ($0.000$, CI $[-0.010,+0.012]$), Claude~Opus~4.8 trails by $0.013$ with an interval that excludes zero under image resampling and not under edition resampling, and only Gemini~3.1~Pro trails under both ($0.033$, CI $[+0.015,+0.054]$). We adopt Claude~Fable~5.1 because it asserts significantly fewer spurious
+townships than GPT-5.6~Sol. Every backend raises county IoU and lowers township
+IoU, so the trade-off belongs to the design and not to a model
+(Supplement~\ref{sec:res:backend}).
+
+\begin{table}[t]
+\centering
+\caption{County-level comparison \emph{on the $98$-image subset}
+($\mathrm{IoU}$ threshold $0.5$). All rows use identical images, prompt,
+rasterisation, and scorer. $^\dagger$Claude Opus 4.8 is a previous-generation
+model, included as a generational control alongside the current flagship.
+$^\ddagger$Top-1 accuracy is defined against the ground truth's single largest
+region; it is reported for methods that predict a region set directly. For the
+refinement rows the quantity is not comparable, because the refinement may merge
+or split the largest predicted region relative to the detector's own output, so
+we omit it rather than report a number computed under a different definition.}
+\label{tab:compare}
+\begin{tabular}{lccccc}
+\toprule
+Method & Mean IoU & Recall@0.5 & Precision@0.5 & Top-1$^\ddagger$ & FP/img \\
+\midrule
+VLM-only (Gemini 3.1 Pro)   & 0.148 & 0.152 & 0.523 & 0.571 & 0.02 \\
+VLM-only (Claude Opus 4.8)$^\dagger$ & 0.211 & 0.191 & 0.478 & 0.684 & 0.13 \\
+VLM-only (GPT-5.6 Sol)      & 0.313 & 0.337 & 0.490 & 0.653 & 0.73 \\
+VLM-only (Claude Fable 5.1) & 0.434 & 0.482 & 0.628 & 0.857 & 0.14 \\
+\midrule
+Detector-only               & 0.736 & 0.794 & 0.953 & \textbf{0.980} & 0.06 \\
+Detector + rule-based       & 0.732 & 0.783 & 0.955 & --- & \textbf{0.03} \\
+Detector + VLM (ours)       & \textbf{0.796} & \textbf{0.857} & \textbf{0.969} & --- & \textbf{0.03} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[t]
+\centering
+\caption{Township-level comparison \emph{on the $95$-image subset} for which all
+methods returned a result. The VLM-only gap to the detector
+widens by roughly an order of magnitude relative to the county level.
+Precision is undefined for an image on which a method predicts no region and is
+averaged over the images where it is defined, which is why it remains non-zero
+for models that usually predict nothing.
+$^\ddagger$See Table~\ref{tab:compare}.}
+\label{tab:compare-twn}
+\begin{tabular}{lccccc}
+\toprule
+Method & Mean IoU & Recall@0.5 & Precision@0.5 & Top-1$^\ddagger$ & FP/img \\
+\midrule
+VLM-only (Gemini 3.1 Pro)   & 0.017 & 0.009 & 0.068 & 0.221 & 0.08 \\
+VLM-only (Claude Opus 4.8)$^\dagger$ & 0.038 & 0.023 & 0.110 & 0.263 & 2.25 \\
+VLM-only (GPT-5.6 Sol)      & 0.073 & 0.047 & 0.178 & 0.316 & 3.79 \\
+VLM-only (Claude Fable 5.1) & 0.166 & 0.123 & 0.254 & 0.632 & 0.94 \\
+\midrule
+Detector-only               & \textbf{0.720} & \textbf{0.837} & 0.938 & \textbf{0.947} & 0.26 \\
+Detector + rule-based       & 0.706 & 0.820 & \textbf{0.955} & --- & \textbf{0.04} \\
+Detector + VLM (ours)       & 0.707 & 0.819 & \textbf{0.955} & --- & 0.08 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Is the VLM Doing the Work? A Rule-Based Control}
+\label{sec:res:rulebased}
+The comparison above shows that refinement helps, not that \emph{reasoning}
+helps. The refinement combines a geometric scaffolding, a lookup into the
+shapefile hierarchy, and a VLM that decides. The control holds the first two
+fixed and replaces the third with deterministic rules.
+
+\emph{The reduction in spurious regions is not a VLM effect.} At the township
+level the rules cut false positives from $0.26$ to $0.04$ per image ($-0.221$,
+CI $[-0.326,-0.126]$), more than the VLM pipeline does, and the difference between the two is indistinguishable from zero ($+0.042$, CI $[-0.011,+0.105]$). The same holds at the county level. The structural cleanup
+is reproducible without a VLM.
+
+\emph{The county boundary accuracy is a VLM effect.} The rule-based pipeline
+reaches $0.732$ county IoU, indistinguishable from the detector's $0.736$,
+while the VLM pipeline reaches $0.796$: a gap of $+0.065$ (CI $[+0.044,+0.086]$), as large as the whole refinement effect. Deciding which
+county owns a contested component is where reasoning pays. Rules fall back on
+confidence, centroid proximity, or watershed distance, none of which can read
+the place name printed in the disputed area.
+
+At the township level the two differ by $+0.002$ IoU (CI $[-0.012,+0.014]$).
+The statement of the pipeline's value that the evidence supports is therefore
+narrow: the VLM earns its cost in county boundary attribution and nowhere else
+we can measure. For a deployment concerned only with suppressing spurious
+regions, the rule-based control is free, deterministic, and equally effective.
+
+\subsection{Hierarchical Containment}
+\label{sec:res:containment}
+After refinement, $98.3\%$ of predicted township area lies inside the predicted
+parent county. Reported alone that number misleads. The detector by itself
+violates containment on only $0.22\%$ of township area
+(Table~\ref{tab:containment}), so refinement does not improve hierarchical
+consistency: it degrades it, significantly ($+0.015$, CI $[+0.008,+0.023]$),
+and on $73$ of $98$ images.
+
+Measuring every stage localises the loss to one operation. Filtering and gap filling leave containment essentially unchanged; the entire loss occurs at overlap resolution ($+0.0167$, CI $[+0.0105,+0.0240]$). The cause is structural.
+Resolving an overlap only removes pixels, and run independently at two levels it
+removes different ones at each: a county can lose a contested strip to its
+neighbour while the townships in that strip lose nothing. Coupling the two
+decisions is not sufficient. Only $4.7\%$ of contested township components are cross-level inconsistent, and repairing all of them recovers $0.0025$ of the $0.0167$ regression. The loss comes from the asymmetric shrinkage itself, which
+is why we enforce the constraint on the masks and not on the decisions.
+
+The projection of Section~\ref{sec:method:refine:project} makes containment
+exact by construction, so the $100\%$ in Table~\ref{tab:containment} is a
+property of the operation. What is empirical is its cost, and it has none: county IoU moves from $0.796$ to $0.800$ ($+0.0041$, an increase that is significant under image resampling and not under edition resampling) and township metrics are unchanged. The dual projection, clipping each township to its county, costs township IoU ($-0.0074$, CI $[-0.0118,-0.0040]$). The
+general point is that a structural constraint encouraged through prompting is
+not thereby enforced, and whether it holds must be measured against the
+unrefined baseline.
+
+\begin{table}[t]
+\centering
+\caption{Containment violation (mean fraction of township area outside the
+parent county; lower is better) after each stage, on the $98$-image subset.
+$\Delta$ is the paired difference from the row above, with a $95\%$ bootstrap
+confidence interval. The refinement degrades containment; the projection
+restores it.}
+\label{tab:containment}
+\begin{tabular}{lccl}
+\toprule
+Configuration & Violation & Contained & $\Delta$ vs.\ previous \\
+\midrule
+Detector-only              & 0.0022 & 99.78\% & --- \\
+\quad + VLM filtering      & 0.0003 & 99.97\% & $-0.0019$ $[-0.0044,+0.0001]$ \\
+\quad + overlap resolution & 0.0170 & 98.30\% & $+0.0167$ $[+0.0105,+0.0240]$ \\
+\quad + gap filling (full pipeline) & 0.0169 & 98.31\% & $-0.0001$ $[-0.0023,+0.0019]$ \\
+\midrule
+Full pipeline + containment projection & \textbf{0.0000} & \textbf{100\%} & $-0.0169$ $[-0.0245,-0.0106]$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Does This Support the Retrieval Application?}
+\label{sec:res:retrieval}
+The motivating application is retrieval: given a county, return the maps that
+depict it, ordered by prominence. The ground-truth polygons give the true area
+of every county in every held-out image, so relevance is measured and not
+judged. Each method ranks the collection by its predicted area for the query.
+The baseline is retrieval by associated text, given \emph{oracle} metadata in
+two strengths: the single county a sheet is titled for, and every county
+covering more than $5\%$ of it. Neither can order within the set it returns.
+
+Content-based ranking beats text-based retrieval decisively
+(Table~\ref{tab:retrieval}). Against the stronger oracle the detector reaches
+$0.981$ nDCG@$10$ versus $0.675$ ($+0.305$, CI $[+0.195,+0.436]$), a margin
+that persists across the oracle's threshold and over all $476$ images
+(Supplement~\ref{sec:supp:retrieval}). Naming more counties per sheet improves
+coverage, which mean average precision rewards, but enlarges the tied sets the
+baseline cannot order, which nDCG@$10$ punishes: richer metadata buys recall
+and cannot buy ranking. Ranking is also more forgiving than segmentation. The VLM-only areas reach $0.868$ despite a county IoU of $0.43$, because ordering
+needs relative area and not a boundary. And the VLM refinement again fails to
+earn its cost: the full pipeline is indistinguishable from the detector ($-0.019$, CI $[-0.101,+0.041]$).
+
+This result is in-domain. It is run on our cartographic maps, whose items are
+windowed views of $28$ sheets, with relevance drawn from the shapefiles that
+generated the training data. It tests the ranking mechanism on exact relevance;
+it does not test the domain gap, which the next section does.
+
+\begin{table}[t]
+\centering
+\caption{Area-proportional retrieval on the $98$-image evaluation collection,
+$18$ queries, with exact ground-truth relevance. Both keyword baselines are
+oracles, told the true place names; ``mentions'' additionally names every county
+covering more than $5\%$ of the sheet.}
+\label{tab:retrieval}
+\begin{tabular}{lccc}
+\toprule
+Ranking method & nDCG@10 & Spearman & MAP \\
+\midrule
+Keyword / metadata, title (oracle)    & 0.510 & 0.491 & 0.462 \\
+Keyword / metadata, mentions (oracle) & 0.675 & 0.713 & 0.660 \\
+\midrule
+VLM-only (Claude Fable 5.1) & 0.868 & 0.752 & 0.754 \\
+Detector-only               & \textbf{0.981} & \textbf{0.885} & \textbf{0.853} \\
+Full pipeline (ours)        & 0.961 & 0.848 & 0.820 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Transfer to Published Figures, and a Shapefile-Trained Baseline}
+\label{sec:res:real}
+Everything above is in-domain: generated maps from held-out editions. The
+motivating application concerns figures drawn by other people for other
+purposes. We therefore assembled a test set of $80$ map figures from $57$
+published sources, none of them a training base map. They carry what our
+training maps lack: thematic fills, legends, insets, hatching, point overlays,
+and frequently a single study area on a blank page.
+
+\paragraph{Ground truth without drawing polygons.}
+Each figure was registered by hand to geographic coordinates. The official
+county and township shapefiles then rasterise directly into the figure's pixel
+grid, so the reference masks have the same provenance as our training labels and
+the only human step is the registration. We measured that step: the raw
+shapefile outline lies a median of $1.0$ pixel ($0.17\%$ of the image diagonal)
+from the nearest printed edge, against $8.5$ pixels for the same outline
+displaced by $5\%$ of the diagonal (Supplement~\ref{app:real}). What a shapefile
+cannot say is which units a figure \emph{draws}: a map of one county still has
+its neighbours, geographically, under the blank margin. Each unit in view is
+therefore classed as drawn, not drawn, or ambiguous from its fill coverage and
+the ink along its outline; drawn units are ground truth, clipped to the part the
+figure shows; predicting a unit that is not drawn is a false positive; ambiguous
+units count neither way. All $80$ decisions were then checked by eye. Four
+figures, faint outline-only maps, have no unambiguous county and contribute only
+to the false-positive counts.
+
+\paragraph{The gap is large, and it has one cause.}
+Table~\ref{tab:real} reports the detector, the rule-based control, and the full
+pipeline, none of them tuned on these figures. Detector county IoU falls from
+$0.736$ in-domain to $0.442$, and spurious counties rise from $0.06$ to $1.55$
+per image. The loss is not spread evenly. On the $41$ figures that show a single
+county the detector reaches $0.687$, close to its in-domain score, with legends
+and thematic colour laid over the map. On the $16$ figures that show four or
+more counties it reaches $0.041$.
+
+\paragraph{Parts that are recognised alone are not recognised in combination.}
+The obvious reading, that some counties are simply harder than others, is wrong.
+Twelve counties occur in this set both as the sole subject of a figure and as
+one of several. Averaged over those twelve, the detector scores $0.68$ IoU when
+the county stands alone and $0.08$ when it is drawn together with its
+neighbours; it recovers the county at $\mathrm{IoU}\geq0.5$ in $71\%$ of the
+solitary instances and $6\%$ of the combined ones. 雲林縣 scores $0.97$ alone and
+$0.00$ in combination, 臺南市 $0.87$ and $0.08$, 桃園市 $0.64$ and $0.06$. The
+same model, shown the same shapes, loses them when they are assembled. Region
+size explains part of this, since a county sharing a figure occupies less of it,
+but not most: combined instances that still fill at least a fifth of the image
+reach only $0.34$.
+
+The outputs show why (Figure~\ref{fig:real}). Published figures commonly fill
+several counties with one colour and omit the lines between them. The detector then treats the merged
+outline as the outline of \emph{one} county and names the county whose shape it
+most resembles, often one that is not in the figure at all. Each county is
+individually within the model's competence; the composite is a new shape that
+it has never been asked to decompose. This is absent from our training
+distribution by construction: every generated map prints its county
+boundaries, and even the silhouette variant, which fills the land in a single
+colour, retains a county outline. It is, at county scale, the shape-prior
+failure that Section~\ref{sec:related} attributes to vision-language models,
+and it would not have surfaced from held-out editions, which test each county
+in the company it was trained in.
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=\textwidth]{figures/fig5_real_figures.png}
+\caption{The same county recovered alone and lost in combination.
+\textbf{(a)}~A published figure of 桃園市 alone, with point symbols, a road
+layer and a legend: the detector recovers it at $\mathrm{IoU}=0.97$.
+\textbf{(b)}~A published figure in which 桃園市 shares one grey fill with 新北市,
+臺北市 and 基隆市 and no line separates them: the detector returns the merged
+outline as a single county and names it 嘉義市, which is not in the figure; all
+four counties score $\mathrm{IoU}=0$. Ground truth is the shapefile projected
+through each figure's registration and clipped to the drawn area; the detached
+fragment at the lower right of (b) is where the legend overlies 新北市. Source
+figures reproduced from \citet[Fig.~3]{chang2017taoyuan} (a) and
+\citet[Fig.~7]{su2019convenience} (b); overlays are ours.}
+\label{fig:real}
+\end{figure}
+
+\begin{table}[t]
+\centering
+\caption{Published figures ($80$ figures, $57$ sources). Intervals are $95\%$
+bootstrap intervals resampling \emph{sources}, since figures from one source
+resemble each other. ``Exact set'' is the share of figures for which the
+predicted set of counties equals the drawn set; ``Top-1'' is the share for which
+the largest predicted county is the largest drawn county. The pipeline uses the same backend as in-domain, Claude Fable~5.1.}
+\label{tab:real}
+\small
+\begin{tabular}{lccccc}
+\toprule
+ & Cty IoU & Cty FP/img & Exact set & Top-1 & Twn IoU \\
+\midrule
+Detector            & 0.442 & 1.55 & 0.20 & 0.49 & 0.317 \\
+\quad $95\%$ CI     & [0.32, 0.56] & [1.18, 1.94] & [0.11, 0.30] & [0.34, 0.64] & [0.22, 0.42] \\
+Detector + rules    & 0.331 & 0.83 & 0.25 & 0.42 & 0.292 \\
+Full pipeline       & 0.433 & \textbf{0.71} & \textbf{0.37} & \textbf{0.54} & 0.314 \\
+\midrule
+\multicolumn{6}{l}{\emph{Detector county IoU by number of counties drawn}} \\
+1 county ($n=41$)   & 0.687 & & & & \\
+2--3 ($n=19$)       & 0.253 & & & & \\
+4 or more ($n=16$)  & 0.041 & & & & \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Refinement cleans the output but cannot repair it.}
+The full pipeline leaves county IoU where the detector put it ($-0.009$, CI
+$[-0.029,+0.009]$) and does so in every stratum ($0.671$, $0.251$, $0.040$). It
+does remove more than half of the spurious counties ($-0.84$ per image, CI
+$[-1.21,-0.49]$) and nearly doubles the share of figures whose set of counties
+is exactly right. This is the in-domain division of labour again, with one
+difference: the county-level boundary gain of Section~\ref{sec:res:refine} does
+not carry over. The refinement stages filter and reassign masks the detector has
+already produced; when four counties arrive as one shape there is no boundary to
+reassign. The rule-based control, tuned in-domain, is actively harmful here
+($-0.112$ county IoU, CI $[-0.186,-0.043]$): its area-consistency and
+background tests discard correct detections on figures whose layout they were
+not tuned for. The remedy for the merged-silhouette failure therefore lies in
+the training data, not in the reasoning stage.
+
+\paragraph{What the training distribution is missing.}
+The finding is specific enough to say what should be generated, which
+``more data'' is not. Additional editions of the kind we already have would not
+help, because all of them print county boundaries; single-county figures already
+transfer, so volume is not the constraint. Three additions follow directly from
+the failure, and all three keep the labels exact because they are rendered from
+the same shapefiles:
+\begin{itemize}
+  \item \emph{Combinations.} Draw a connected group of adjacent counties as the
+  study area and leave the remainder blank, sampling over pairs, triples, and
+  larger regional groupings, so that each county is seen as a part of many
+  different wholes and not only in its full-sheet context.
+  \item \emph{Merged fills.} Within such a group, suppress the lines between
+  counties on a random subset of images, and vary whether township lines
+  survive, so that the model must place a boundary where none is printed.
+  \item \emph{Fills that ignore the hierarchy.} Colour by a thematic layer that
+  cuts across administrative units, such as a raster surface or a
+  township-level choropleth, so that colour stops being evidence of where a
+  county ends.
+\end{itemize}
+We have not yet trained on these, so the claim that they close the gap is a
+hypothesis; the $80$ figures above are the fixed test on which it can be
+checked.
+
+\paragraph{Against shapefile-trained classification.}
+\citet{hu2022enriching} train a classifier on silhouettes generated from
+shapefiles and test it on real maps, the design this section shares. We
+reimplemented their method for the $22$ counties, following their augmentation
+recipe to the same $9{,}450$ training images per class, and their test-time
+Triangle thresholding (Supplement~\ref{app:real}). Their method returns one label
+per image, so the comparison is on the one question both systems answer: which
+county a map is mainly about (Table~\ref{tab:hu}). All three classifiers exceed
+$99.9\%$ accuracy on their generated training images, so the scores below are
+not an under-trained baseline.
+
+\begin{table}[t]
+\centering
+\caption{Identifying the main county of a map: accuracy of the largest predicted
+county against the largest ground-truth county. The baseline is our
+reimplementation of \citet{hu2022enriching} at county scale, a finer scale than
+the continents and states they studied. ``Lenient'' accepts any county the
+figure draws, the most favourable reading for a one-label method.}
+\label{tab:hu}
+\small
+\begin{tabular}{lccccc}
+\toprule
+ & \multicolumn{4}{c}{Published figures ($n=76$)} & Generated \\
+ & All & 1 county & 2--3 & 4+ & ($n=98$) \\
+\midrule
+\citeauthor{hu2022enriching}, ResNet-50              & 0.16 & 0.24 & 0.05 & 0.06 & 0.00 \\
+\citeauthor{hu2022enriching}, ResNet-50, no rotation & 0.17 & 0.22 & 0.11 & 0.13 & 0.00 \\
+\citeauthor{hu2022enriching}, Inception-v3           & 0.28 & 0.32 & 0.26 & 0.19 & 0.11 \\
+\quad lenient                                        & 0.34 & 0.32 & 0.47 & 0.25 & 0.13 \\
+\midrule
+Detector (ours)       & 0.49 & 0.68 & 0.37 & 0.13 & \textbf{0.98} \\
+Full pipeline (ours)  & \textbf{0.54} & \textbf{0.78} & 0.37 & 0.13 & --- \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+On published figures the detector identifies the main county in $49\%$ of cases
+and the pipeline in $54\%$, against $28\%$ for the strongest classifier, and
+the margin is widest where the task matches the classifier's assumptions best:
+single-county figures, $68\%$ against $32\%$. On our generated sheet maps the
+classifier collapses, and the reason is structural, not a matter of training:
+thresholding a full-colour sheet that fills the page does not yield a
+silhouette, and the classifier assigns nearly every sheet to the same class. The
+method presumes one region on a plain ground; a detector does not. On figures
+with four or more counties both approaches fail and the difference between them
+is one or two figures. Beyond this one question the classifier has no answer to
+give: it cannot report a second county, a township, or an area.
+
+

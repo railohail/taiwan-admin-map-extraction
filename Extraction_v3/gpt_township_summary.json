@@ -1,0 +1,15 @@
+{
+  "method": "gpt_only_township",
+  "model": "gpt-5.6-sol",
+  "n_images": 100,
+  "n_api_errors": 0,
+  "township": {
+    "macro_mean_iou": 0.07293343837920294,
+    "macro_iou_std": 0.07561830950346098,
+    "micro_mean_iou": 0.06313323859477846,
+    "recall@iou": 0.04512308435208582,
+    "precision@iou": 0.16940877253767542,
+    "top1_accuracy": 0.3,
+    "avg_false_positives_per_image": 4.57
+  }
+}

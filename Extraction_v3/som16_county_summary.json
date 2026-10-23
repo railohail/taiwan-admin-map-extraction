@@ -1,0 +1,11 @@
+{
+  "model": "claude-fable-5-1",
+  "grid": 16,
+  "n_images": 73,
+  "n_errors": 27,
+  "mean_iou": 0.41827295287942917,
+  "recall@iou": 0.4466731898238748,
+  "precision@iou": 0.5274951076320938,
+  "fp_per_image": 0.2602739726027397,
+  "grid_ceiling_iou": 0.7239873484227985
+}

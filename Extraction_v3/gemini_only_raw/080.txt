@@ -1,0 +1,15 @@
+PARSE_ERROR: Expecting ',' delimiter: line 13 column 3 (char 158)
+{
+  "regions": [
+    {
+      "name": "苗栗縣",
+      "polygon": [
+        [1000, 1000],
+        [0, 1000],
+        [0, 0],
+        [1000, 0]
+      ]
+    }
+  ]
+  ]
+}

@@ -1,0 +1,164 @@
+% =====================================================================
+% RELATED WORK — IJGIS style: thematic subsections, closing "we differ"
+% paragraph (First / Second / Third / Finally).
+% =====================================================================
+\section{Related Work}
+\label{sec:related}
+
+\subsection{Content-based retrieval of scientific figures}
+\label{sec:related:figretrieval}
+The problem our application targets---finding the figures in a literature
+collection that depict a queried thing, rather than the papers whose text
+mentions it---has an established line of work that we build on.
+FigureSeer parses result figures in research papers so that their plotted
+content, not merely their captions, becomes searchable~\citep{siegel2016figureseer}.
+ACL-Fig supplies a labelled corpus for classifying scientific figures by
+type~\citep{karishma2023aclfig}, and SciMMIR benchmarks retrieval across the
+figure--text modality gap in scientific documents~\citep{wu2024scimmir}. A recent
+survey covers the pipeline from figure detection through downstream
+application~\citep{huang2024detection}.
+
+This literature is dominated by charts---line plots, bar charts, scatter
+plots---whose content is a set of data series recoverable by axis and legend
+parsing. Map figures are not of that kind: their content is a spatial extent, the
+quantity a reader queries is a place rather than a series, and relevance is
+naturally graded by \emph{how much} of the queried place a figure shows. No prior
+figure-retrieval system indexes map figures by the administrative regions they
+depict, which is the gap the region masks of this paper are intended to fill.
+
+\subsection{Information extraction from map images}
+The importance of enriching the metadata of geospatial resources for discovery
+and reuse is long recognised in the GIScience community. A first family of
+methods extracts information from \emph{existing textual} metadata or from text
+printed on maps. Historical-map processing pipelines detect and recognise
+place-name text~\citep{weinman2019historical}, and end-to-end systems such as
+mapKurator extract and georeference text labels from large map
+collections~\citep{kim2023mapkurator}. These systems recover \emph{toponyms}
+rather than the spatial extent of administrative regions, and rely on largely
+bottom-up, hand-crafted steps (connected-component analysis, gazetteer matching)
+that assume legible text and degrade under occlusion or cropping.
+
+A second family extracts information from map \emph{image content}.
+\citet{evans2017livemaps} fine-tune a CNN to infer the geographic ``viewpoint''
+of web map images, but require manually curated training data.
+\citet{hu2022enriching} remove the manual-labelling bottleneck with GIS-based
+data augmentation: candidate areas' shapefiles are rendered, under varied
+projections and transformations, into a large labelled training set, and a CNN
+learns to classify the coarse area (continent or U.S.\ state) a map depicts,
+with binarisation forcing attention to shape over style. This paradigm is the
+foundation we build on. However, it targets coarse, single-label classification
+of clean generated maps; it produces neither fine-grained nor hierarchical
+output, nor pixel-level extents, and---as the authors note---does not address the
+annotations, legends, and partial views of real figures.
+
+\subsection{Foundation-model segmentation of maps}
+\label{sec:related:mapsam}
+The closest methods to ours by problem setting adapt segmentation foundation
+models to map imagery. The Segment Anything Model (SAM) established the
+promptable-segmentation paradigm: a class-agnostic model that returns masks for
+whatever a point, box, or text prompt indicates~\citep{kirillov2023sam}; SAM2
+extends it to video through a streaming memory~\citep{ravi2024sam2}, and SAM3
+adds \emph{concept} prompts, so that a noun phrase retrieves every instance
+matching it rather than a single indicated object~\citep{carion2025sam3}.
+Building on these, MapSAM fine-tunes SAM for automated feature detection in
+historical maps, showing strong results on railway, vineyard, and building-block
+extraction from as few as ten annotated examples~\citep{xia2025mapsam}; MapSAM2
+extends the approach to SAM2 by treating map sheets as video tiles, which
+additionally handles temporal map series~\citep{xia2025mapsam2}.
+
+These share our input domain and our reliance on external cartographic sources,
+but differ in target and structure. They segment \emph{cartographic features}
+whose appearance is locally distinctive---a railway line, a vineyard hatch, a
+building footprint---from a small, open set of classes, and they place no
+constraint between the regions they return. We segment \emph{administrative
+units} from a closed, hierarchical label space of $22$ counties and $368$
+townships, where a region's identity is fixed by its shape and its position in a
+national partition rather than by local texture, and where the units must tile
+the map and nest within one another. A prompted foundation model can propose
+well-delineated regions on our maps but cannot name them, which is why we pair a
+detector with a reasoning stage; conversely, producing region proposals with a
+promptable foundation model and assigning names to them is the most natural
+competing design. We evaluate that design directly in
+Section~\ref{sec:res:sam3}, using SAM3 with an oracle namer so that the
+proposals rather than the naming are what is measured.
+
+\subsection{Object detection and segmentation transformers}
+Our detector belongs to the DETR family. DETR recast detection as direct set
+prediction with a transformer encoder--decoder and bipartite
+matching~\citep{carion2020detr}; Deformable DETR improved convergence and
+resolution~\citep{zhu2021deformable}; and query-based mask architectures such as
+Mask2Former~\citep{cheng2022mask2former} and Mask DINO~\citep{li2023maskdino}
+unified detection and segmentation. We adopt RF-DETR~\citep{rfdetr2025}, a
+segmentation-capable, efficient member of this family, as our backbone. These
+architectures provide the pixel-level masks that VLMs do not, but they predict
+each instance independently and impose no hierarchical or topological structure
+across predictions.
+
+\subsection{Hierarchical and structured prediction}
+A substantial literature enforces consistency over a \emph{label} hierarchy.
+Constraint-by-construction classifiers guarantee that predictions respect
+parent--child subclass relations~\citep{giunchiglia2020chmcnn}; label-relation
+graphs encode subsumption and exclusion as constraints~\citep{deng2014hex};
+WordTree organises detection classes into a taxonomy~\citep{redmon2017yolo9000};
+and hierarchical segmentation methods propagate ancestor/descendant consistency
+across levels~\citep{li2022hssn,li2023logicseg,park2025hcast}. In remote sensing,
+hierarchical multi-label detectors refine coarse-to-fine \emph{category}
+predictions~\citep{shin2020dhcr}. All of these enforce consistency over the
+\emph{labels} assigned to objects (a fine class implies its coarse ancestor);
+none enforces consistency over the \emph{geometry} of the predicted regions---in
+particular, that a child region's pixels lie within its parent's, the
+defining property of administrative containment.
+
+\subsection{Referring and reasoning segmentation}
+\label{sec:related:refseg}
+We claim throughout that VLMs do not produce precise pixel-level segmentation.
+Stated without qualification that claim is false, and the qualification matters.
+A class of multimodal models does emit masks: LISA attaches a segmentation
+decoder to a multimodal LLM and produces masks from implicit reasoning
+queries~\citep{lai2024lisa}; GLaMM generates pixel-grounded conversational
+responses~\citep{rasheed2024glamm}; PixelLM handles multiple targets without a
+separate segmentation backbone~\citep{ren2024pixellm}; and the setting has been
+extended to aerial imagery~\citep{marnoto2025aerialgres}.
+
+Our claim is therefore narrower, and applies to the systems we evaluate: the
+\emph{general-purpose} frontier VLMs accessible through commercial APIs
+(Section~\ref{sec:exp:methods}) have no mask decoder and must express geometry as
+text coordinates, which is what our VLM-only baseline measures. It is not a claim
+about mask-capable architectures. Those architectures are nevertheless a poor fit
+for this task as they stand: they are trained to ground open-vocabulary
+descriptions of visually distinctive objects, whereas administrative units form a
+closed set of $368$ classes that are visually near-indistinguishable from one
+another---identity comes from shape and position within a national partition, not
+appearance---and they impose no parent--child containment. Adapting one to this
+setting is a real alternative design, and we return to it as an open comparison
+in Section~\ref{sec:conclusion} rather than claiming it would fail.
+
+\subsection{Hybrid detector + LLM/VLM reasoning}
+A recent line of work uses a language or vision-language model to reason over a
+detector's outputs. Visual-Linguistic Agent treats an MLLM as a reasoner that
+refines detections using contextual relations~\citep{yang2024vla}, and
+SymbolicDet adds LLM-guided symbolic reasoning atop a
+detector~\citep{zeng2025symbolicdet}. These establish the
+``VLM-as-reasoner-over-detector'' pattern we also adopt, but operate on natural images and generic object categories. \citet{wu2026georeferencing} bring the pattern to map images: a U-Net extracts street geometry, and a zero-shot VLM only reads the street names at the intersections it finds, its geometric role deliberately restricted; the pipeline georeferences historical sheets and runs unchanged with an open-weight model. That division of labour, geometry from a trained network and text-grounded reasoning from the VLM, is the one we adopt. None of this work addresses administrative regions or hierarchical containment, or measures what the reasoning stage contributes against a control without it, and these works motivate the same complementarity
+we exploit---that detectors localise precisely while (V)LLMs supply contextual
+reasoning.
+
+\subsection{How our work differs}
+Our work is distinguished from the above in the following respects.
+\emph{First}, relative to the GIS-based map-image line we extend
+\citep{evans2017livemaps,hu2022enriching}, we move from coarse single-label
+classification to fine-grained, two-level (county/township) \emph{segmentation}
+of map images, and from style-removing binarisation to boundary-preserving
+augmentation that we pair with a refinement stage robust to annotations and
+partial views. \emph{Second}, relative to hierarchical/structured prediction
+\citep{giunchiglia2020chmcnn,deng2014hex,li2023logicseg,shin2020dhcr}, we enforce
+\emph{geometric} parent--child containment between predicted regions rather than
+consistency over a label taxonomy. \emph{Third}, relative to hybrid
+detector--(V)LLM pipelines \citep{yang2024vla,zeng2025symbolicdet}, we apply the
+pattern to map images and administrative geography, use the VLM specifically for
+hierarchy-guided operations over detector output, and measure what that reasoning
+contributes against a rule-based control running the identical geometric
+pipeline. \emph{Finally}, relative to VLM-only and traditional
+contour/text approaches \citep{kuckreja2024geochat,kim2023mapkurator}, we combine
+learned shape priors with VLM reasoning to produce structurally consistent,
+pixel-level region extents, the basis for content-based ranking of map imagery.

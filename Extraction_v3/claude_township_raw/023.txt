@@ -1,0 +1,6 @@
+PARSE_ERROR: Expecting value: line 1 column 1 (char 0)
+I'm unable to identify specific township boundaries from this map image with enough clarity to trace accurate polygons.
+
+{
+  "regions": []
+}

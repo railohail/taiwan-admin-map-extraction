@@ -1,0 +1,8 @@
+PARSE_ERROR: Expecting value: line 1 column 1 (char 0)
+I'm unable to trace reliable township polygons from this map image.
+
+```json
+{
+  "regions": []
+}
+```

@@ -1,0 +1,26 @@
+{
+  "n_images": 98,
+  "n_components": 486,
+  "n_reassigned": 23,
+  "n_unfixable": 5,
+  "violation_as_run": 0.017007150728204107,
+  "violation_coupled": 0.014550059644672299,
+  "violation_delta": {
+    "diff": -0.002457091083531808,
+    "ci95": [
+      -0.006770546074678094,
+      -0.00015355312277068385
+    ],
+    "significant": true
+  },
+  "township_iou_as_run": 0.6966990478153968,
+  "township_iou_coupled": 0.6945280085086707,
+  "township_iou_delta": {
+    "diff": -0.00217103930672613,
+    "ci95": [
+      -0.005814428150925652,
+      -0.0001491845030039436
+    ],
+    "significant": true
+  }
+}

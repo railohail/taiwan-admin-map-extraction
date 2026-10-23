@@ -1,0 +1,5662 @@
+{
+ "min_cover": 0.5,
+ "min_area_frac": 0.002,
+ "images": [
+  {
+   "image": "data_0492_32258_1.png",
+   "source": "data_0492",
+   "tif": "data_0492_32258_1_modified.tif",
+   "H": 424,
+   "W": 316,
+   "body_frac": 0.4573307260568426,
+   "n_county": 6,
+   "n_township": 49,
+   "counties": {
+    "彰化縣": 0.034,
+    "南投縣": 0.1168,
+    "雲林縣": 0.0387,
+    "臺中市": 0.0642,
+    "苗栗縣": 0.0523,
+    "嘉義縣": 0.0555
+   },
+   "how": {
+    "彰化縣": "fill",
+    "南投縣": "fill",
+    "雲林縣": "fill",
+    "臺中市": "fill",
+    "苗栗縣": "fill",
+    "嘉義縣": "fill"
+   },
+   "ignore_counties": [
+    "臺北市",
+    "嘉義市",
+    "臺東縣",
+    "花蓮縣"
+   ],
+   "undrawn_counties": [
+    "宜蘭縣",
+    "新北市",
+    "臺南市",
+    "桃園市",
+    "高雄市",
+    "新竹市",
+    "新竹縣"
+   ],
+   "n_ignore_township": 97,
+   "detail": {
+    "宜蘭縣": {
+     "area_frac": 0.021,
+     "cover": 0.038,
+     "outline": 0.0,
+     "vis_frac": 0.341,
+     "state": "undrawn"
+    },
+    "彰化縣": {
+     "area_frac": 0.035,
+     "cover": 0.955,
+     "outline": 0.821,
+     "vis_frac": 1.0,
+     "state": "drawn"
+    },
+    "南投縣": {
+     "area_frac": 0.117,
+     "cover": 1.0,
+     "outline": 1.0,
+     "vis_frac": 1.0,
+     "state": "drawn"
+    },
+    "雲林縣": {
+     "area_frac": 0.039,
+     "cover": 0.98,
+     "outline": 0.979,
+     "vis_frac": 0.989,
+     "state": "drawn"
+    },
+    "臺北市": {
+     "area_frac": 0.0,
+     "cover": 0.0,
+     "outline": null,
+     "vis_frac": 0.006,
+     "state": "ignore"
+    },
+    "新北市": {
+     "area_frac": 0.018,
+     "cover": 0.144,
+     "outline": 0.129,
+     "vis_frac": 0.294,
+     "state": "undrawn"
+    },
+    "臺中市": {
+     "area_frac": 0.064,
+     "cover": 1.0,
+     "outline": 1.0,
+     "vis_frac": 1.0,
+     "state": "drawn"
+    },
+    "臺南市": {
+     "area_frac": 0.062,
+     "cover": 0.061,
+     "outline": 0.0,
+     "vis_frac": 0.962,
+     "state": "undrawn"
+    },
+    "桃園市": {
+     "area_frac": 0.022,
+     "cover": 0.05,
+     "outline": 0.052,
+     "vis_frac": 0.62,
+     "state": "undrawn"
+    },
+    "苗栗縣": {
+     "area_frac": 0.052,
+     "cover": 1.0,
+     "outline": 1.0,
+     "vis_frac": 1.0,
+     "state": "drawn"
+    },
+    "嘉義市": {
+     "area_frac": 0.002,
+     "cover": 1.0,
+     "outline": null,
+     "vis_frac": 1.0,
+     "state": "ignore"
+    },
+    "嘉義縣": {
+     "area_frac": 0.056,
+     "cover": 1.0,
+     "outline": 1.0,
+     "vis_frac": 1.0,
+     "state": "drawn"
+    },
+    "高雄市": {
+     "area_frac": 0.049,
+     "cover": 0.075,
+     "outline": 0.092,
+     "vis_frac": 0.579,
+     "state": "undrawn"
+    },
+    "臺東縣": {
+     "area_frac": 0.049,
+     "cover": 0.365,
+     "outline": 0.521,
+     "vis_frac": 0.479,
+     "state": "ignore"
+    },
+    "花蓮縣": {
+     "area_frac": 0.12,
+     "cover": 0.167,
+     "outline": 0.351,
+     "vis_frac": 0.912,
+     "state": "ignore"
+    },
+    "新竹市": {
+     "area_frac": 0.004,
+     "cover": 0.124,
+     "outline": 0.0,
+     "vis_frac": 1.0,
+     "state": "undrawn"
+    },
+    "新竹縣": {
+     "area_frac": 0.04,
+     "cover": 0.085,
+     "outline": 0.0,
+     "vis_frac": 1.0,
+     "state": "undrawn"
+    }
+   }
+  },
+  {
+   "image": "data_0492_32258_2.png",
+   "source": "data_0492",
+   "tif": "data_0492_32258_2_modified.tif",
+   "H": 415,
+   "W": 281,
+   "body_frac": 0.5060755477425717,
+   "n_county": 6,
+   "n_township": 61,
+   "counties": {
+    "彰化縣": 0.0394,
+    "南投縣": 0.1303,
+    "雲林縣": 0.0432,
+    "臺中市": 0.0737,
+    "苗栗縣": 0.0601,
+    "嘉義縣": 0.0638
+   },
+   "how": {
+    "彰化縣": "fill",
+    "南投縣": "fill",
+    "雲林縣": "fill",
+    "臺中市": "fill",
+    "苗栗縣": "fill",
+    "嘉義縣": "fill"
+   },
+   "ignore_counties": [
+    "嘉義市",
+    "臺東縣",
+    "花蓮縣"
+   ],
+   "undrawn_counties": [
+    "宜蘭縣",
+    "新北市",
+    "臺南市",
+    "桃園市",
+    "高雄市",
+    "新竹市",
+    "新竹縣"
+   ],
+   "n_ignore_township": 81,
+   "detail": {
+    "宜蘭縣": {
+     "area_frac": 0.008,
+     "cover": 0.1,
+     "outline": 0.0,
+     "vis_frac": 0.108,
+     "state": "undrawn"
+    },
+    "彰化縣": {
+     "area_frac": 0.041,
+     "cover": 0.962,
+     "outline": 0.884,
+     "vis_frac": 1.0,
+     "state": "drawn"
+    },
+    "南投縣": {
+     "area_frac": 0.134,
+     "cover": 0.941,
+     "outline": 0.99,
+     "vis_frac": 1.0,
+     "state": "drawn"
+    },
+    "雲林縣": {
+     "area_frac": 0.045,
+     "cover": 0.931,
+     "outline": 1.0,
+     "vis_frac": 0.984,
+     "state": "drawn"
+    },
+    "新北市": {
+     "area_frac": 0.005,
+     "cover": 0.0,
+     "outline": 0.0,
+     "vis_frac": 0.073,
+     "state": "undrawn"
+    },
+    "臺中市": {
+     "area_frac": 0.074,
+     "cover": 0.997,
+     "outline": 1.0,
+     "vis_frac": 1.0,
+     "state": "drawn"
+    },
+    "臺南市": {
+     "area_frac": 0.068,
+     "cover": 0.062,
+     "outline": 0.0,
+     "vis_frac": 0.917,
+     "state": "undrawn"
+    },
+    "桃園市": {
+     "area_frac": 0.02,
+     "cover": 0.0,
+     "outline": 0.0,
+     "vis_frac": 0.503,
+     "state": "undrawn"
+    },
+    "苗栗縣": {
+     "area_frac": 0.06,
+     "cover": 0.999,
+     "outline": 1.0,
+     "vis_frac": 1.0,
+     "state": "drawn"
+    },
+    "嘉義市": {
+     "area_frac": 0.002,
+     "cover": 1.0,
+     "outline": null,
+     "vis_frac": 1.0,
+     "state": "ignore"
+    },
+    "嘉義縣": {
+     "area_frac": 0.064,
+     "cover": 0.996,
+     "outline": 1.0,
+     "vis_frac": 1.0,
+     "state": "drawn"
+    },
+    "高雄市": {
+     "area_frac": 0.056,
+     "cover": 0.085,
+     "outline": 0.084,
+     "vis_frac": 0.571,
+     "state": "undrawn"
+    },
+    "臺東縣": {
+     "area_frac": 0.054,
+     "cover": 0.386,
+     "outline": 0.561,
+     "vis_frac": 0.463,
+     "state": "ignore"
+    },
+    "花蓮縣": {
+     "area_frac": 0.101,
+     "cover": 0.183,
+     "outline": 0.45,
+     "vis_frac": 0.67,
+     "state": "ignore"
+    },
+    "新竹市": {
+     "area_frac": 0.004,
+     "cover": 0.099,
+     "outline": 0.0,
+     "vis_frac": 1.0,
+     "state": "undrawn"
+    },
+    "新竹縣": {
+     "area_frac": 0.046,
+     "cover": 0.073,
+     "outline": 0.0,
+     "vis_frac": 0.994,
+     "state": "undrawn"
+    }
+   }
+  },
+  {
+   "image": "data_0814_33043_copy.png",
+   "source": "data_0814",
+   "tif": "data_0814_33043 copy_modified.tif",
+   "H": 209,
+   "W": 425,
+   "body_frac": 0.413903743315508,
+   "n_county": 3,
+   "n_township": 24,
+   "counties": {
+    "基隆市": 0.0256,
+    "臺北市": 0.0508,
+    "桃園市": 0.1683
+   },
+   "how": {
+    "基隆市": "fill",
+    "臺北市": "fill",
+    "桃園市": "fill"
+   },
+   "ignore_counties": [
+    "新北市"
+   ],
+   "undrawn_counties": [
+    "宜蘭縣",
+    "新竹市",
+    "新竹縣"
+   ],
+   "n_ignore_township": 33,
+   "detail": {
+    "宜蘭縣": {
+     "area_frac": 0.043,
+     "cover": 0.0,
+     "outline": 0.0,
+     "vis_frac": 0.103,
+     "state": "undrawn"
+    },
+    "基隆市": {
+     "area_frac": 0.026,
+     "cover": 0.997,
+     "outline": 0.981,
+     "vis_frac": 0.991,
+     "state": "drawn"
+    },
+    "臺北市": {
+     "area_frac": 0.051,
+     "cover": 1.0,
+     "outline": 1.0,
+     "vis_frac": 1.0,
+     "state": "drawn"
+    },
+    "新北市": {
+     "area_frac": 0.349,
+     "cover": 0.435,
+     "outline": 0.361,
+     "vis_frac": 0.9,
+     "state": "ignore"
+    },
+    "桃園市": {
+     "area_frac": 0.186,
+     "cover": 0.902,
+     "outline": 0.986,
+     "vis_frac": 0.813,
+     "state": "drawn"
+    },
+    "新竹市": {
+     "area_frac": 0.007,
+     "cover": 0.0,
+     "outline": 0.0,
+     "vis_frac": 0.28,
+     "state": "undrawn"
+    },
+    "新竹縣": {
+     "area_frac": 0.061,
+     "cover": 0.06,
+     "outline": 0.0,
+     "vis_frac": 0.231,
+     "state": "undrawn"
+    }
+   }
+  },
+  {
+   "image": "data_0814_33043.png",
+   "source": "data_0814",
+   "tif": "data_0814_33043_modified.tif",
+   "H": 200,
+   "W": 421,
+   "body_frac": 0.45934679334916867,
+   "n_county": 3,
+   "n_township": 24,
+   "counties": {
+    "基隆市": 0.027,
+    "臺北市": 0.0537,
+    "桃園市": 0.1775
+   },
+   "how": {
+    "基隆市": "fill",
+    "臺北市": "fill",
+    "桃園市": "fill"
+   },
+   "ignore_counties": [
+    "新北市"
+   ],
+   "undrawn_counties": [
+    "宜蘭縣",
+    "新竹市",
+    "新竹縣"
+   ],
+   "n_ignore_township": 33,
+   "detail": {
+    "宜蘭縣": {
+     "area_frac": 0.046,
+     "cover": 0.0,
+     "outline": 0.0,
+     "vis_frac": 0.106,
+     "state": "undrawn"
+    },
+    "基隆市": {
+     "area_frac": 0.027,
+     "cover": 0.997,
+     "outline": 0.87,
+     "vis_frac": 0.991,
+     "state": "drawn"
+    },
+    "臺北市": {
+     "area_frac": 0.054,
+     "cover": 1.0,
+     "outline": null,
+     "vis_frac": 1.0,
+     "state": "drawn"
+    },
+    "新北市": {
+     "area_frac": 0.361,
+     "cover": 0.501,
+     "outline": 0.363,
+     "vis_frac": 0.878,
+     "state": "ignore"
+    },
+    "桃園市": {
+     "area_frac": 0.197,
+     "cover": 0.897,
+     "outline": 0.973,
+     "vis_frac": 0.817,
+     "state": "drawn"
+    },
+    "新竹市": {
+     "area_frac": 0.006,
+     "cover": 0.0,
+     "outline": 0.0,
+     "vis_frac": 0.232,
+     "state": "undrawn"
+    },
+    "新竹縣": {
+     "area_frac": 0.064,
+     "cover": 0.072,
+     "outline": 0.0,
+     "vis_frac": 0.23,
+     "state": "undrawn"
+    }
+   }
+  },
+  {
+   "image": "data_0819_14486_copy_2.png",
+   "source": "data_0819",
+   "tif": "data_0819_14486 copy 2_modified.tif",
+   "H": 199,
+   "W": 388,
+   "body_frac": 0.4699787597782728,
+   "n_county": 3,
+   "n_township": 24,
+   "counties": {
+    "基隆市": 0.0241,
+    "臺北市": 0.0475,
+    "桃園市": 0.1573
+   },
+   "how": {
+    "基隆市": "fill",
+    "臺北市": "fill",
+    "桃園市": "fill"
+   },
+   "ignore_counties": [
+    "宜蘭縣",
+    "新北市",
+    "新竹市",
+    "新竹縣"
+   ],
+   "undrawn_counties": [],
+   "n_ignore_township": 48,
+   "detail": {
+    "宜蘭縣": {
+     "area_frac": 0.044,
+     "cover": 0.369,
+     "outline": 0.85,
+     "vis_frac": 0.113,
+     "state": "ignore"
+    },
+    "基隆市": {
+     "area_frac": 0.024,
+     "cover": 0.997,
+     "outline": 0.886,
+     "vis_frac": 0.991,
+     "state": "drawn"
+    },
+    "臺北市": {
+     "area_frac": 0.048,
+     "cover": 0.997,
+     "outline": null,
+     "vis_frac": 1.0,
+     "state": "drawn"
+    },
+    "新北市": {
+     "area_frac": 0.337,
+     "cover": 0.509,
+     "outline": 0.493,
+     "vis_frac": 0.924,
+     "state": "ignore"
+    },
+    "桃園市": {
+     "area_frac": 0.176,
+     "cover": 0.89,
+     "outline": 0.968,
+     "vis_frac": 0.822,
+     "state": "drawn"
+    },
+    "新竹市": {
+     "area_frac": 0.006,
+     "cover": 0.462,
+     "outline": 0.564,
+     "vis_frac": 0.281,
+     "state": "ignore"
+    },
+    "新竹縣": {
+     "area_frac": 0.061,
+     "cover": 0.128,
+     "outline": 0.44,
+     "vis_frac": 0.244,
+     "state": "ignore"
+    }
+   }
+  },
+  {
+   "image": "data_0819_14486_copy_3.png",
+   "source": "data_0819",
+   "tif": "data_0819_14486 copy 3_modified.tif",
+   "H": 196,
+   "W": 401,
+   "body_frac": 0.4602397068553107,
+   "n_county": 3,
+   "n_township": 23,
+   "counties": {
+    "基隆市": 0.0238,
+    "臺北市": 0.0473,
+    "桃園市": 0.1566
+   },
+   "how": {
+    "基隆市": "fill",
+    "臺北市": "fill",
+    "桃園市": "fill"
+   },
+   "ignore_counties": [
+    "宜蘭縣",
+    "新北市",
+    "新竹市"
+   ],
+   "undrawn_counties": [
+    "新竹縣"
+   ],
+   "n_ignore_township": 42,
+   "detail": {
+    "宜蘭縣": {
+     "area_frac": 0.039,
+     "cover": 0.394,
+     "outline": 0.744,
+     "vis_frac": 0.103,
+     "state": "ignore"
+    },
+    "基隆市": {
+     "area_frac": 0.024,
+     "cover": 0.997,
+     "outline": 0.875,
+     "vis_frac": 0.991,
+     "state": "drawn"
+    },
+    "臺北市": {
+     "area_frac": 0.047,
+     "cover": 1.0,
+     "outline": null,
+     "vis_frac": 1.0,
+     "state": "drawn"
+    },
+    "新北市": {
+     "area_frac": 0.332,
+     "cover": 0.519,
+     "outline": 0.493,
+     "vis_frac": 0.918,
+     "state": "ignore"
+    },
+    "桃園市": {
+     "area_frac": 0.173,
+     "cover": 0.905,
+     "outline": 0.99,
+     "vis_frac": 0.809,
+     "state": "drawn"
+    },
+    "新竹市": {
+     "area_frac": 0.007,
+     "cover": 0.382,
+     "outline": 0.304,
+     "vis_frac": 0.332,
+     "state": "ignore"
+    },
+    "新竹縣": {
+     "area_frac": 0.057,
+     "cover": 0.131,
+     "outline": 0.161,
+     "vis_frac": 0.231,
+     "state": "undrawn"
+    }
+   }
+  },
+  {
+   "image": "data_0819_14486_copy.png",
+   "source": "data_0819",
+   "tif": "data_0819_14486 copy_modified.tif",
+   "H": 185,
+   "W": 397,
+   "body_frac": 0.5448839267479066,
+   "n_county": 4,
+   "n_township": 41,
+   "counties": {
+    "基隆市": 0.0264,
+    "臺北市": 0.0525,
+    "新北市": 0.2353,
+    "桃園市": 0.1741
+   },
+   "how": {
+    "基隆市": "fill",
+    "臺北市": "fill",
+    "新北市": "fill",
+    "桃園市": "fill"
+   },
+   "ignore_counties": [
+    "宜蘭縣",
+    "新竹市"
+   ],
+   "undrawn_counties": [
+    "新竹縣"
+   ],
+   "n_ignore_township": 16,
+   "detail": {
+    "宜蘭縣": {
+     "area_frac": 0.039,
+     "cover": 0.644,
+     "outline": 0.826,
+     "vis_frac": 0.091,
+     "state": "ignore"
+    },
+    "基隆市": {
+     "area_frac": 0.027,
+     "cover": 0.997,
+     "outline": 0.889,
+     "vis_frac": 0.991,
+     "state": "drawn"
+    },
+    "臺北市": {
+     "area_frac": 0.052,
+     "cover": 1.0,
+     "outline": null,
+     "vis_frac": 1.0,
+     "state": "drawn"
+    },
+    "新北市": {
+     "area_frac": 0.355,
+     "cover": 0.633,
+     "outline": 0.623,
+     "vis_frac": 0.883,
+     "state": "drawn"
+    },
+    "桃園市": {
+     "area_frac": 0.188,
+     "cover": 0.924,
+     "outline": 1.0,
+     "vis_frac": 0.794,
+     "state": "drawn"
+    },
+    "新竹市": {
+     "area_frac": 0.005,
+     "cover": 0.439,
+     "outline": null,
+     "vis_frac": 0.215,
+     "state": "ignore"
+    },
+    "新竹縣": {
+     "area_frac": 0.057,
+     "cover": 0.147,
+     "outline": null,
+     "vis_frac": 0.207,
+     "state": "undrawn"
+    }
+   }
+  },
+  {
+   "image": "data_0820_39475_copy_2.png",
+   "source": "data_0820",
+   "tif": "data_0820_39475 copy 2_modified.tif",
+   "H": 219,
+   "W": 380,
+   "body_frac": 0.4545181446767604,
+   "n_county": 3,
+   "n_township": 23,
+   "counties": {
+    "基隆市": 0.0225,
+    "臺北市": 0.0446,
+    "桃園市": 0.1486
+   },
+   "how": {
+    "基隆市": "fill",
+    "臺北市": "fill",
+    "桃園市": "fill"
+   },
+   "ignore_counties": [
+    "宜蘭縣",
+    "新北市",
+    "新竹市"
+   ],
+   "undrawn_counties": [
+    "新竹縣"
+   ],
+   "n_ignore_township": 40,
+   "detail": {
+    "宜蘭縣": {
+     "area_frac": 0.06,
+     "cover": 0.344,
+     "outline": 0.81,
+     "vis_frac": 0.165,
+     "state": "ignore"
+    },
+    "基隆市": {
+     "area_frac": 0.023,
+     "cover": 0.997,
+     "outline": 0.875,
+     "vis_frac": 0.991,
+     "state": "drawn"
+    },
+    "臺北市": {
+     "area_frac": 0.045,
+     "cover": 1.0,
+     "outline": null,
+     "vis_frac": 1.0,
+     "state": "drawn"
+    },
+    "新北市": {
+     "area_frac": 0.33,
+     "cover": 0.502,
+     "outline": 0.482,
+     "vis_frac": 0.967,
+     "state": "ignore"
+    },
+    "桃園市": {
+     "area_frac": 0.175,
+     "cover": 0.842,
+     "outline": 0.885,
+     "vis_frac": 0.874,
+     "state": "drawn"
+    },
+    "新竹市": {
+     "area_frac": 0.003,
+     "cover": 0.712,
+     "outline": 0.909,
+     "vis_frac": 0.13,
+     "state": "ignore"
+    },
+    "新竹縣": {
+     "area_frac": 0.076,
+     "cover": 0.114,
+     "outline": null,
+     "vis_frac": 0.327,
+     "state": "undrawn"
+    }
+   }
+  },
+  {
+   "image": "data_0820_39475_copy.png",
+   "source": "data_0820",
+   "tif": "data_0820_39475 copy_modified.tif",
+   "H": 202,
+   "W": 366,
+   "body_frac": 0.5351403992858302,
+   "n_county": 4,
+   "n_township": 41,
+   "counties": {
+    "基隆市": 0.0255,
+    "臺北市": 0.0505,
+    "新北市": 0.2158,
+    "桃園市": 0.1694
+   },
+   "how": {
+    "基隆市": "fill",
+    "臺北市": "fill",
+    "新北市": "fill",
+    "桃園市": "fill"
+   },
+   "ignore_counties": [
+    "宜蘭縣",
+    "新竹市"
+   ],
+   "undrawn_counties": [
+    "新竹縣"
+   ],
+   "n_ignore_township": 17,
+   "detail": {
+    "宜蘭縣": {
+     "area_frac": 0.043,
+     "cover": 0.742,
+     "outline": 0.874,
+     "vis_frac": 0.103,
+     "state": "ignore"
+    },
+    "基隆市": {
+     "area_frac": 0.026,
+     "cover": 0.998,
+     "outline": 0.905,
+     "vis_frac": 0.991,
+     "state": "drawn"
+    },
+    "臺北市": {
+     "area_frac": 0.051,
+     "cover": 1.0,
+     "outline": null,
+     "vis_frac": 1.0,
+     "state": "drawn"
+    },
+    "新北市": {
+     "area_frac": 0.355,
+     "cover": 0.588,
+     "outline": 0.636,
+     "vis_frac": 0.917,
+     "state": "drawn"
+    },
+    "桃園市": {
+     "area_frac": 0.185,
+     "cover": 0.912,
+     "outline": 0.981,
+     "vis_frac": 0.813,
+     "state": "drawn"
+    },
+    "新竹市": {
+     "area_frac": 0.002,
+     "cover": 0.506,
+     "outline": null,
+     "vis_frac": 0.093,
+     "state": "ignore"
+    },
+    "新竹縣": {
+     "area_frac": 0.053,
+     "cover": 0.124,
+     "outline": null,
+     "vis_frac": 0.201,
+     "state": "undrawn"
+    }
+   }
+  },
+  {
+   "image": "data_0820_39475.png",
+   "source": "data_0820",
+   "tif": "data_0820_39475_modified.tif",
+   "H": 197,
+   "W": 405,
+   "body_frac": 0.47299617722629567,
+   "n_county": 4,
+   "n_township": 41,
+   "counties": {
+    "基隆市": 0.0239,
+    "臺北市": 0.0476,
+    "新北市": 0.1857,
+    "桃園市": 0.1588
+   },
+   "how": {
+    "基隆市": "fill",
+    "臺北市": "fill",
+    "新北市": "fill",
+    "桃園市": "fill"
+   },
+   "ignore_counties": [
+    "宜蘭縣",
+    "新竹市",
+    "新竹縣"
+   ],
+   "undrawn_counties": [],
+   "n_ignore_township": 24,
+   "detail": {
+    "宜蘭縣": {
+     "area_frac": 0.046,
+     "cover": 0.495,
+     "outline": 0.587,
+     "vis_frac": 0.119,
+     "state": "ignore"
+    },
+    "基隆市": {
+     "area_frac": 0.024,
+     "cover": 0.998,
+     "outline": 0.93,
+     "vis_frac": 0.991,
+     "state": "drawn"
+    },
+    "臺北市": {
+     "area_frac": 0.048,
+     "cover": 1.0,
+     "outline": null,
+     "vis_frac": 1.0,
+     "state": "drawn"
+    },
+    "新北市": {
+     "area_frac": 0.334,
+     "cover": 0.543,
+     "outline": 0.563,
+     "vis_frac": 0.917,
+     "state": "drawn"
+    },
+    "桃園市": {
+     "area_frac": 0.178,
+     "cover": 0.89,
+     "outline": 0.954,
+     "vis_frac": 0.829,
+     "state": "drawn"
+    },
+    "新竹市": {
+     "area_frac": 0.008,
+     "cover": 0.454,
+     "outline": 0.614,
+     "vis_frac": 0.386,
+     "state": "ignore"
+    },
+    "新竹縣": {
+     "area_frac": 0.066,
+     "cover": 0.128,
+     "outline": 0.473,
+     "vis_frac": 0.264,
+     "state": "ignore"
+    }
+   }
+  },
+  {
+   "image": "data_0832_12888_copy_2.png",
+   "source": "data_0832",
+   "tif": "data_0832_12888 copy 2_modified.tif",
+   "H": 188,
+   "W": 406,
+   "body_frac": 0.524158893197778,
+   "n_county": 4,
+   "n_township": 42,
+   "counties": {
+    "基隆市": 0.0258,
+    "臺北市": 0.0511,
+    "新北市": 0.2428,
+    "桃園市": 0.1654
+   },
+   "how": {
+    "基隆市": "fill",
+    "臺北市": "fill",
+    "新北市": "fill",
+    "桃園市": "fill"
+   },
+   "ignore_counties": [
+    "宜蘭縣",
+    "新竹市"
+   ],
+   "undrawn_counties": [
+    "新竹縣"
+   ],
+   "n_ignore_township": 15,
+   "detail": {
+    "宜蘭縣": {
+     "area_frac": 0.035,
+     "cover": 0.605,
+     "outline": 0.768,
+     "vis_frac": 0.084,
+     "state": "ignore"
+    },
+    "基隆市": {
+     "area_frac": 0.026,
+     "cover": 0.995,
+     "outline": 0.9,
+     "vis_frac": 0.991,
+     "state": "drawn"
+    },
+    "臺北市": {
+     "area_frac": 0.051,
+     "cover": 0.995,
+     "outline": null,
+     "vis_frac": 1.0,
+     "state": "drawn"
+    },
+    "新北市": {
+     "area_frac": 0.349,
+     "cover": 0.659,
+     "outline": 0.565,
+     "vis_frac": 0.892,
+     "state": "drawn"
+    },
+    "桃園市": {
+     "area_frac": 0.18,
+     "cover": 0.915,
+     "outline": 1.0,
+     "vis_frac": 0.782,
+     "state": "drawn"
+    },
+    "新竹市": {
+     "area_frac": 0.004,
+     "cover": 0.33,
+     "outline": null,
+     "vis_frac": 0.177,
+     "state": "ignore"
+    },
+    "新竹縣": {
+     "area_frac": 0.052,
+     "cover": 0.085,
+     "outline": null,
+     "vis_frac": 0.195,
+     "state": "undrawn"
+    }
+   }
+  },
+  {
+   "image": "data_0832_12888_copy_3.png",
+   "source": "data_0832",
+   "tif": "data_0832_12888 copy 3_modified.tif",
+   "H": 203,
+   "W": 385,
+   "body_frac": 0.5396327810120913,
+   "n_county": 4,
+   "n_township": 43,
+   "counties": {
+    "基隆市": 0.0243,
+    "臺北市": 0.0484,
+    "新北市": 0.2462,
+    "桃園市": 0.1592
+   },
+   "how": {
+    "基隆市": "fill",
+    "臺北市": "fill",
+    "新北市": "fill",
+    "桃園市": "fill"
+   },
+   "ignore_counties": [
+    "宜蘭縣",
+    "新竹市"
+   ],
+   "undrawn_counties": [
+    "新竹縣"
+   ],
+   "n_ignore_township": 16,
+   "detail": {
+    "宜蘭縣": {
+     "area_frac": 0.041,
+     "cover": 0.727,
+     "outline": 1.0,
+     "vis_frac": 0.104,
+     "state": "ignore"
+    },
+    "基隆市": {
+     "area_frac": 0.024,
+     "cover": 0.994,
+     "outline": 0.881,
+     "vis_frac": 0.991,
+     "state": "drawn"
+    },
+    "臺北市": {
+     "area_frac": 0.048,
+     "cover": 1.0,
+     "outline": null,
+     "vis_frac": 1.0,
+     "state": "drawn"
+    },
+    "新北市": {
+     "area_frac": 0.341,
+     "cover": 0.687,
+     "outline": 0.558,
+     "vis_frac": 0.923,
+     "state": "drawn"
+    },
+    "桃園市": {
+     "area_frac": 0.177,
+     "cover": 0.896,
+     "outline": 0.975,
+     "vis_frac": 0.813,
+     "state": "drawn"
+    },
+    "新竹市": {
+     "area_frac": 0.004,
+     "cover": 0.627,
+     "outline": null,
+     "vis_frac": 0.177,
+     "state": "ignore"
+    },
+    "新竹縣": {
+     "area_frac": 0.055,
+     "cover": 0.107,
+     "outline": null,
+     "vis_frac": 0.217,
+     "state": "undrawn"
+    }
+   }
+  },
+  {
+   "image": "data_0832_12888_copy.png",
+   "source": "data_0832",
+   "tif": "data_0832_12888 copy_modified.tif",
+   "H": 190,
+   "W": 388,
+   "body_frac": 0.5080303852414542,
+   "n_county": 4,
+   "n_township": 40,
+   "counties": {
+    "基隆市": 0.0252,
+    "臺北市": 0.0498,
+    "新北市": 0.2032,
+    "桃園市": 0.165
+   },
+   "how": {
+    "基隆市": "fill",
+    "臺北市": "fill",
+    "新北市": "fill",
+    "桃園市": "fill"
+   },
+   "ignore_counties": [
+    "宜蘭縣",
+    "新竹市"
+   ],
+   "undrawn_counties": [
+    "新竹縣"
+   ],
+   "n_ignore_township": 18,
+   "detail": {
+    "宜蘭縣": {
+     "area_frac": 0.038,
+     "cover": 0.619,
+     "outline": 0.988,
+     "vis_frac": 0.093,
+     "state": "ignore"
+    },
+    "基隆市": {
+     "area_frac": 0.025,
+     "cover": 0.996,
+     "outline": 0.881,
+     "vis_frac": 0.991,
+     "state": "drawn"
+    },
+    "臺北市": {
+     "area_frac": 0.05,
+     "cover": 1.0,
+     "outline": null,
+     "vis_frac": 1.0,
+     "state": "drawn"
+    },
+    "新北市": {
+     "area_frac": 0.344,
+     "cover": 0.568,
+     "outline": 0.593,
+     "vis_frac": 0.903,
+     "state": "drawn"
+    },
+    "桃園市": {
+     "area_frac": 0.179,
+     "cover": 0.917,
+     "outline": 1.0,
+     "vis_frac": 0.799,
+     "state": "drawn"
+    },
+    "新竹市": {
+     "area_frac": 0.006,
+     "cover": 0.378,
+     "outline": null,
+     "vis_frac": 0.265,
+     "state": "ignore"
+    },
+    "新竹縣": {
+     "area_frac": 0.056,
+     "cover": 0.109,
+     "outline": 0.184,
+     "vis_frac": 0.216,
+     "state": "undrawn"
+    }
+   }
+  },
+  {
+   "image": "data_0832_12888.png",
+   "source": "data_0832",
+   "tif": "data_0832_12888_modified.tif",
+   "H": 192,
+   "W": 397,
+   "body_frac": 0.49643157010915195,
+   "n_county": 4,
+   "n_township": 40,
+   "counties": {
+    "基隆市": 0.025,
+    "臺北市": 0.0496,
+    "新北市": 0.2029,
+    "桃園市": 0.1639
+   },
+   "how": {
+    "基隆市": "fill",
+    "臺北市": "fill",
+    "新北市": "fill",
+    "桃園市": "fill"
+   },
+   "ignore_counties": [
+    "宜蘭縣",
+    "新竹市"
+   ],
+   "undrawn_counties": [
+    "新竹縣"
+   ],
+   "n_ignore_township": 16,
+   "detail": {
+    "宜蘭縣": {
+     "area_frac": 0.035,
+     "cover": 0.663,
+     "outline": 0.835,
+     "vis_frac": 0.087,
+     "state": "ignore"
+    },
+    "基隆市": {
+     "area_frac": 0.025,
+     "cover": 0.995,
+     "outline": 0.905,
+     "vis_frac": 0.991,
+     "state": "drawn"
+    },
+    "臺北市": {
+     "area_frac": 0.05,
+     "cover": 1.0,
+     "outline": null,
+     "vis_frac": 1.0,
+     "state": "drawn"
+    },
+    "新北市": {
+     "area_frac": 0.344,
+     "cover": 0.571,
+     "outline": 0.593,
+     "vis_frac": 0.904,
+     "state": "drawn"
+    },
+    "桃園市": {
+     "area_frac": 0.177,
+     "cover": 0.926,
+     "outline": 1.0,
+     "vis_frac": 0.788,
+     "state": "drawn"
+    },
+    "新竹市": {
+     "area_frac": 0.005,
+     "cover": 0.377,
+     "outline": null,
+     "vis_frac": 0.196,
+     "state": "ignore"
+    },
+    "新竹縣": {
+     "area_frac": 0.052,
+     "cover": 0.081,
+     "outline": null,
+     "vis_frac": 0.201,
+     "state": "undrawn"
+    }
+   }
+  },
+  {
+   "image": "data_0833_20839.png",
+   "source": "data_0833",
+   "tif": "data_0833_20839_modified.tif",
+   "H": 406,
+   "W": 784,
+   "body_frac": 0.47700311651754296,
+   "n_county": 4,
+   "n_township": 40,
+   "counties": {
+    "基隆市": 0.0238,
+    "臺北市": 0.0471,
+    "新北市": 0.2279,
+    "桃園市": 0.1541
+   },
+   "how": {
+    "基隆市": "fill",
+    "臺北市": "fill",
+    "新北市": "fill",
+    "桃園市": "fill"
+   },
+   "ignore_counties": [
+    "宜蘭縣",
+    "新竹市",
+    "新竹縣"
+   ],
+   "undrawn_counties": [],
+   "n_ignore_township": 29,
+   "detail": {
+    "宜蘭縣": {
+     "area_frac": 0.047,
+     "cover": 0.474,
+     "outline": 0.759,
+     "vis_frac": 0.122,
+     "state": "ignore"
+    },
+    "基隆市": {
+     "area_frac": 0.024,
+     "cover": 0.988,
+     "outline": 0.889,
+     "vis_frac": 0.991,
+     "state": "drawn"
+    },
+    "臺北市": {
+     "area_frac": 0.047,
+     "cover": 0.998,
+     "outline": null,
+     "vis_frac": 1.0,
+     "state": "drawn"
+    },
+    "新北市": {
+     "area_frac": 0.334,
+     "cover": 0.602,
+     "outline": 0.653,
+     "vis_frac": 0.926,
+     "state": "drawn"
+    },
+    "桃園市": {
+     "area_frac": 0.177,
+     "cover": 0.869,
+     "outline": 0.912,
+     "vis_frac": 0.833,
+     "state": "drawn"
+    },
+    "新竹市": {
+     "area_frac": 0.009,
+     "cover": 0.265,
+     "outline": 0.544,
+     "vis_frac": 0.426,
+     "state": "ignore"
+    },
+    "新竹縣": {
+     "area_frac": 0.068,
+     "cover": 0.088,
+     "outline": 0.404,
+     "vis_frac": 0.277,
+     "state": "ignore"
+    }
+   }
+  },
+  {
+   "image": "data_0936_23336.png",
+   "source": "data_0936",
+   "tif": "data_0936_23336_modified.tif",
+   "H": 595,
+   "W": 799,
+   "body_frac": 0.40338658617389384,
+   "n_county": 1,
+   "n_township": 4,
+   "counties": {
+    "臺東縣": 0.2991
+   },
+   "how": {
+    "臺東縣": "fill"
+   },
+   "ignore_counties": [
+    "屏東縣",
+    "嘉義縣",
+    "高雄市",
+    "花蓮縣"
+   ],
+   "undrawn_counties": [],
+   "n_ignore_township": 10,
+   "detail": {
+    "屏東縣": {
+     "area_frac": 0.001,
+     "cover": 0.0,
+     "outline": 0.0,
+     "vis_frac": 0.001,
+     "state": "ignore"
+    },
+    "嘉義縣": {
+     "area_frac": 0.007,
+     "cover": 0.164,
+     "outline": 0.615,
+     "vis_frac": 0.015,
+     "state": "ignore"
+    },
+    "高雄市": {
+     "area_frac": 0.232,
+     "cover": 0.16,
+     "outline": 0.516,
+     "vis_frac": 0.316,
+     "state": "ignore"
+    },
+    "臺東縣": {
+     "area_frac": 0.48,
+     "cover": 0.616,
+     "outline": 0.663,
+     "vis_frac": 0.547,
+     "state": "drawn"
+    },
+    "花蓮縣": {
+     "area_frac": 0.185,
+     "cover": 0.243,
+     "outline": 0.284,
+     "vis_frac": 0.163,
+     "state": "ignore"
+    }
+   }
+  },
+  {
+   "image": "data_0939_41001.png",
+   "source": "data_0939",
+   "tif": "data_0939_41001_modified.tif",
+   "H": 502,
+   "W": 580,
+   "body_frac": 0.9372235197142464,
+   "n_county": 3,
+   "n_township": 11,
+   "counties": {
+    "高雄市": 0.2888,
+    "臺東縣": 0.5452,
+    "花蓮縣": 0.1097
+   },
+   "how": {
+    "高雄市": "fill",
+    "臺東縣": "fill",
+    "花蓮縣": "fill"
+   },
+   "ignore_counties": [
+    "嘉義縣"
+   ],
+   "undrawn_counties": [],
+   "n_ignore_township": 1,
+   "detail": {
+    "嘉義縣": {
+     "area_frac": 0.0,
+     "cover": 0.148,
+     "outline": null,
+     "vis_frac": 0.0,
+     "state": "ignore"
+    },
+    "高雄市": {
+     "area_frac": 0.306,
+     "cover": 0.931,
+     "outline": null,
+     "vis_frac": 0.241,
+     "state": "drawn"
+    },
+    "臺東縣": {
+     "area_frac": 0.576,
+     "cover": 0.945,
+     "outline": null,
+     "vis_frac": 0.38,
+     "state": "drawn"
+    },
+    "花蓮縣": {
+     "area_frac": 0.118,
+     "cover": 0.916,
+     "outline": null,
+     "vis_frac": 0.06,
+     "state": "drawn"
+    }
+   }
+  },
+  {
+   "image": "data_0939_41002.png",
+   "source": "data_0939",
+   "tif": "data_0939_41002_modified.tif",
+   "H": 524,
+   "W": 619,
+   "body_frac": 0.8705218956948538,
+   "n_county": 3,
+   "n_township": 6,
+   "counties": {
+    "高雄市": 0.2586,
+    "臺東縣": 0.513,
+    "花蓮縣": 0.1049
+   },
+   "how": {
+    "高雄市": "fill",
+    "臺東縣": "fill",
+    "花蓮縣": "fill"
+   },
+   "ignore_counties": [
+    "嘉義縣"
+   ],
+   "undrawn_counties": [],
+   "n_ignore_township": 4,
+   "detail": {
+    "嘉義縣": {
+     "area_frac": 0.0,
+     "cover": 0.477,
+     "outline": null,
+     "vis_frac": 0.0,
+     "state": "ignore"
+    },
+    "高雄市": {
+     "area_frac": 0.307,
+     "cover": 0.828,
+     "outline": null,
+     "vis_frac": 0.241,
+     "state": "drawn"
+    },
+    "臺東縣": {
+     "area_frac": 0.57,
+     "cover": 0.897,
+     "outline": null,
+     "vis_frac": 0.374,
+     "state": "drawn"
+    },
+    "花蓮縣": {
+     "area_frac": 0.123,
+     "cover": 0.852,
+     "outline": null,
+     "vis_frac": 0.062,
+     "state": "drawn"
+    }
+   }
+  },
+  {
+   "image": "data_0984_618.png",
+   "source": "data_0984",
+   "tif": "data_0984_618_modified.tif",
+   "H": 123,
+   "W": 107,
+   "body_frac": 0.5250360914824101,
+   "n_county": 1,
+   "n_township": 12,
+   "counties": {
+    "宜蘭縣": 0.3914
+   },
+   "how": {
+    "宜蘭縣": "fill"
+   },
+   "ignore_counties": [
+    "新北市",
+    "臺中市",
+    "桃園市",
+    "花蓮縣",
+    "新竹縣"
+   ],
+   "undrawn_counties": [
+    "臺北市"
+   ],
+   "n_ignore_township": 27,
+   "detail": {
+    "宜蘭縣": {
+     "area_frac": 0.392,
+     "cover": 0.995,
+     "outline": 0.991,
+     "vis_frac": 0.997,
+     "state": "drawn"
+    },
+    "臺北市": {
+     "area_frac": 0.014,
+     "cover": 0.0,
+     "outline": 0.0,
+     "vis_frac": 0.299,
+     "state": "undrawn"
+    },
+    "新北市": {
+     "area_frac": 0.246,
+     "cover": 0.207,
+     "outline": 0.393,
+     "vis_frac": 0.661,
+     "state": "ignore"
+    },
+    "臺中市": {
+     "area_frac": 0.023,
+     "cover": 0.769,
+     "outline": null,
+     "vis_frac": 0.058,
+     "state": "ignore"
+    },
+    "桃園市": {
+     "area_frac": 0.07,
+     "cover": 0.099,
+     "outline": 0.537,
+     "vis_frac": 0.321,
+     "state": "ignore"
+    },
+    "花蓮縣": {
+     "area_frac": 0.036,
+     "cover": 0.909,
+     "outline": null,
+     "vis_frac": 0.043,
+     "state": "ignore"
+    },
+    "新竹縣": {
+     "area_frac": 0.026,
+     "cover": 0.222,
+     "outline": null,
+     "vis_frac": 0.101,
+     "state": "ignore"
+    }
+   }
+  },
+  {
+   "image": "data_1011_6884.png",
+   "source": "data_1011",
+   "tif": "data_1011_6884_modified.tif",
+   "H": 840,
+   "W": 626,
+   "body_frac": 0.8653811045184847,
+   "n_county": 3,
+   "n_township": 6,
+   "counties": {
+    "宜蘭縣": 0.2897,
+    "新北市": 0.1186,
+    "桃園市": 0.1804
+   },
+   "how": {
+    "宜蘭縣": "fill",
+    "新北市": "fill",
+    "桃園市": "fill"
+   },
+   "ignore_counties": [
+    "臺中市",
+    "苗栗縣",
+    "花蓮縣",
+    "新竹縣"
+   ],
+   "undrawn_counties": [],
+   "n_ignore_township": 8,
+   "detail": {
+    "宜蘭縣": {
+     "area_frac": 0.29,
+     "cover": 0.993,
+     "outline": null,
+     "vis_frac": 0.283,
+     "state": "drawn"
+    },
+    "新北市": {
+     "area_frac": 0.128,
+     "cover": 0.927,
+     "outline": null,
+     "vis_frac": 0.133,
+     "state": "drawn"
+    },
+    "臺中市": {
+     "area_frac": 0.054,
+     "cover": 0.929,
+     "outline": null,
+     "vis_frac": 0.052,
+     "state": "ignore"
+    },
+    "桃園市": {
+     "area_frac": 0.202,
+     "cover": 0.889,
+     "outline": null,
+     "vis_frac": 0.356,
+     "state": "drawn"
+    },
+    "苗栗縣": {
+     "area_frac": 0.039,
+     "cover": 0.94,
+     "outline": null,
+     "vis_frac": 0.046,
+     "state": "ignore"
+    },
+    "花蓮縣": {
+     "area_frac": 0.0,
+     "cover": 0.397,
+     "outline": null,
+     "vis_frac": 0.0,
+     "state": "ignore"
+    },
+    "新竹縣": {
+     "area_frac": 0.287,
+     "cover": 0.67,
+     "outline": null,
+     "vis_frac": 0.436,
+     "state": "ignore"
+    }
+   }
+  },
+  {
+   "image": "data_1017_21338.png",
+   "source": "data_1017",
+   "tif": "data_1017_21338_modified.tif",
+   "H": 901,
+   "W": 735,
+   "body_frac": 0.6593928137292653,
+   "n_county": 3,
+   "n_township": 7,
+   "counties": {
+    "宜蘭縣": 0.3102,
+    "桃園市": 0.1499,
+    "新竹縣": 0.1606
+   },
+   "how": {
+    "宜蘭縣": "fill",
+    "桃園市": "fill",
+    "新竹縣": "fill"
+   },
+   "ignore_counties": [
+    "臺中市",
+    "苗栗縣",
+    "花蓮縣"
+   ],
+   "undrawn_counties": [
+    "新北市"
+   ],
+   "n_ignore_township": 6,
+   "detail": {
+    "宜蘭縣": {
+     "area_frac": 0.318,
+     "cover": 0.972,
+     "outline": 0.97,
+     "vis_frac": 0.389,
+     "state": "drawn"
+    },
+    "新北市": {
+     "area_frac": 0.149,
+     "cover": 0.152,
+     "outline": null,
+     "vis_frac": 0.194,
+     "state": "undrawn"
+    },
+    "臺中市": {
+     "area_frac": 0.062,
+     "cover": 0.209,
+     "outline": 0.913,
+     "vis_frac": 0.075,
+     "state": "ignore"
+    },
+    "桃園市": {
+     "area_frac": 0.179,
+     "cover": 0.836,
+     "outline": 0.969,
+     "vis_frac": 0.394,
+     "state": "drawn"
+    },
+    "苗栗縣": {
+     "area_frac": 0.04,
+     "cover": 0.124,
+     "outline": 0.92,
+     "vis_frac": 0.059,
+     "state": "ignore"
+    },
+    "花蓮縣": {
+     "area_frac": 0.002,
+     "cover": 0.473,
+     "outline": 0.767,
+     "vis_frac": 0.001,
+     "state": "ignore"
+    },
+    "新竹縣": {
+     "area_frac": 0.25,
+     "cover": 0.638,
+     "outline": 0.979,
+     "vis_frac": 0.476,
+     "state": "drawn"
+    }
+   }
+  },
+  {
+   "image": "data_1250_2064.png",
+   "source": "data_1250",
+   "tif": "data_1250_2064_modified.tif",
+   "H": 373,
+   "W": 437,
+   "body_frac": 0.5610333678934485,
+   "n_county": 1,
+   "n_township": 31,
+   "counties": {
+    "臺南市": 0.441
+   },
+   "how": {
+    "臺南市": "fill"
+   },
+   "ignore_counties": [
+    "雲林縣",
+    "屏東縣",
+    "嘉義市",
+    "高雄市"
+   ],
+   "undrawn_counties": [
+    "嘉義縣"
+   ],
+   "n_ignore_township": 22,
+   "detail": {
+    "雲林縣": {
+     "area_frac": 0.0,
+     "cover": 0.0,
+     "outline": null,
+     "vis_frac": 0.0,
+     "state": "ignore"
+    },
+    "屏東縣": {
+     "area_frac": 0.007,
+     "cover": 0.216,
+     "outline": 0.722,
+     "vis_frac": 0.013,
+     "state": "ignore"
+    },
+    "臺南市": {
+     "area_frac": 0.474,
+     "cover": 0.928,
+     "outline": 0.924,
+     "vis_frac": 1.0,
+     "state": "drawn"
+    },
+    "嘉義市": {
+     "area_frac": 0.0,
+     "cover": 0.0,
+     "outline": null,
+     "vis_frac": 0.001,
+     "state": "ignore"
+    },
+    "嘉義縣": {
+     "area_frac": 0.149,
+     "cover": 0.128,
+     "outline": 0.126,
+     "vis_frac": 0.363,
+     "state": "undrawn"
+    },
+    "高雄市": {
+     "area_frac": 0.193,
+     "cover": 0.418,
+     "outline": 0.447,
+     "vis_frac": 0.307,
+     "state": "ignore"
+    }
+   }
+  },
+  {
+   "image": "data_1250_2065.png",
+   "source": "data_1250",
+   "tif": "data_1250_2065_modified.tif",
+   "H": 362,
+   "W": 447,
+   "body_frac": 0.5678618660931687,
+   "n_county": 1,
+   "n_township": 32,
+   "counties": {
+    "臺南市": 0.4384
+   },
+   "how": {
+    "臺南市": "fill"
+   },
+   "ignore_counties": [
+    "雲林縣",
+    "屏東縣",
+    "高雄市"
+   ],
+   "undrawn_counties": [
+    "嘉義縣"
+   ],
+   "n_ignore_township": 21,
+   "detail": {
+    "雲林縣": {
+     "area_frac": 0.0,
+     "cover": 0.0,
+     "outline": null,
+     "vis_frac": 0.0,
+     "state": "ignore"
+    },
+    "屏東縣": {
+     "area_frac": 0.005,
+     "cover": 0.32,
+     "outline": 0.844,
+     "vis_frac": 0.009,
+     "state": "ignore"
+    },
+    "臺南市": {
+     "area_frac": 0.467,
+     "cover": 0.936,
+     "outline": 0.925,
+     "vis_frac": 1.0,
+     "state": "drawn"
+    },
+    "嘉義縣": {
+     "area_frac": 0.142,
+     "cover": 0.06,
+     "outline": 0.063,
+     "vis_frac": 0.351,
+     "state": "undrawn"
+    },
+    "高雄市": {
+     "area_frac": 0.183,
+     "cover": 0.457,
+     "outline": 0.513,
+     "vis_frac": 0.296,
+     "state": "ignore"
+    }
+   }
+  },
+  {
+   "image": "data_1250_2066.png",
+   "source": "data_1250",
+   "tif": "data_1250_2066_modified.tif",
+   "H": 370,
+   "W": 447,
+   "body_frac": 0.5610194086704153,
+   "n_county": 1,
+   "n_township": 32,
+   "counties": {
+    "臺南市": 0.4243
+   },
+   "how": {
+    "臺南市": "fill"
+   },
+   "ignore_counties": [
+    "雲林縣",
+    "屏東縣",
+    "嘉義市",
+    "高雄市"
+   ],
+   "undrawn_counties": [
+    "嘉義縣"
+   ],
+   "n_ignore_township": 22,
+   "detail": {
+    "雲林縣": {
+     "area_frac": 0.0,
+     "cover": 0.0,
+     "outline": null,
+     "vis_frac": 0.0,
+     "state": "ignore"
+    },
+    "屏東縣": {
+     "area_frac": 0.006,
+     "cover": 0.265,
+     "outline": 0.775,
+     "vis_frac": 0.011,
+     "state": "ignore"
+    },
+    "臺南市": {
+     "area_frac": 0.454,
+     "cover": 0.932,
+     "outline": 0.922,
+     "vis_frac": 1.0,
+     "state": "drawn"
+    },
+    "嘉義市": {
+     "area_frac": 0.0,
+     "cover": 0.0,
+     "outline": null,
+     "vis_frac": 0.023,
+     "state": "ignore"
+    },
+    "嘉義縣": {
+     "area_frac": 0.157,
+     "cover": 0.128,
+     "outline": 0.131,
+     "vis_frac": 0.399,
+     "state": "undrawn"
+    },
+    "高雄市": {
+     "area_frac": 0.192,
+     "cover": 0.452,
+     "outline": 0.475,
+     "vis_frac": 0.318,
+     "state": "ignore"
+    }
+   }
+  },
+  {
+   "image": "data_1250_2072.png",
+   "source": "data_1250",
+   "tif": "data_1250_2072_modified.tif",
+   "H": 369,
+   "W": 443,
+   "body_frac": 0.5602231643083925,
+   "n_county": 1,
+   "n_township": 31,
+   "counties": {
+    "臺南市": 0.4347
+   },
+   "how": {
+    "臺南市": "fill"
+   },
+   "ignore_counties": [
+    "雲林縣",
+    "屏東縣",
+    "高雄市"
+   ],
+   "undrawn_counties": [
+    "嘉義縣"
+   ],
+   "n_ignore_township": 21,
+   "detail": {
+    "雲林縣": {
+     "area_frac": 0.0,
+     "cover": 0.0,
+     "outline": null,
+     "vis_frac": 0.0,
+     "state": "ignore"
+    },
+    "屏東縣": {
+     "area_frac": 0.008,
+     "cover": 0.231,
+     "outline": 0.739,
+     "vis_frac": 0.014,
+     "state": "ignore"
+    },
+    "臺南市": {
+     "area_frac": 0.467,
+     "cover": 0.93,
+     "outline": 0.925,
+     "vis_frac": 1.0,
+     "state": "drawn"
+    },
+    "嘉義縣": {
+     "area_frac": 0.143,
+     "cover": 0.086,
+     "outline": 0.0,
+     "vis_frac": 0.354,
+     "state": "undrawn"
+    },
+    "高雄市": {
+     "area_frac": 0.196,
+     "cover": 0.395,
+     "outline": 0.444,
+     "vis_frac": 0.317,
+     "state": "ignore"
+    }
+   }
+  },
+  {
+   "image": "data_1256_8304.png",
+   "source": "data_1256",
+   "tif": "data_1256_8304_modified.tif",
+   "H": 377,
+   "W": 432,
+   "body_frac": 0.5361835642008056,
+   "n_county": 1,
+   "n_township": 31,
+   "counties": {
+    "臺南市": 0.4383
+   },
+   "how": {
+    "臺南市": "fill"
+   },
+   "ignore_counties": [
+    "雲林縣",
+    "屏東縣",
+    "嘉義市",
+    "高雄市"
+   ],
+   "undrawn_counties": [
+    "嘉義縣"
+   ],
+   "n_ignore_township": 24,
+   "detail": {
+    "雲林縣": {
+     "area_frac": 0.0,
+     "cover": 0.0,
+     "outline": null,
+     "vis_frac": 0.0,
+     "state": "ignore"
+    },
+    "屏東縣": {
+     "area_frac": 0.008,
+     "cover": 0.129,
+     "outline": 0.683,
+     "vis_frac": 0.014,
+     "state": "ignore"
+    },
+    "臺南市": {
+     "area_frac": 0.47,
+     "cover": 0.93,
+     "outline": 0.919,
+     "vis_frac": 1.0,
+     "state": "drawn"
+    },
+    "嘉義市": {
+     "area_frac": 0.0,
+     "cover": 0.0,
+     "outline": null,
+     "vis_frac": 0.016,
+     "state": "ignore"
+    },
+    "嘉義縣": {
+     "area_frac": 0.155,
+     "cover": 0.117,
+     "outline": 0.149,
+     "vis_frac": 0.38,
+     "state": "undrawn"
+    },
+    "高雄市": {
+     "area_frac": 0.191,
+     "cover": 0.346,
+     "outline": 0.417,
+     "vis_frac": 0.306,
+     "state": "ignore"
+    }
+   }
+  },
+  {
+   "image": "data_1258_15356.png",
+   "source": "data_1258",
+   "tif": "data_1258_15356_modified.tif",
+   "H": 513,
+   "W": 590,
+   "body_frac": 0.49782931906036276,
+   "n_county": 1,
+   "n_township": 31,
+   "counties": {
+    "臺南市": 0.4427
+   },
+   "how": {
+    "臺南市": "fill"
+   },
+   "ignore_counties": [
+    "雲林縣",
+    "屏東縣",
+    "嘉義市"
+   ],
+   "undrawn_counties": [
+    "嘉義縣",
+    "高雄市"
+   ],
+   "n_ignore_township": 6,
+   "detail": {
+    "雲林縣": {
+     "area_frac": 0.0,
+     "cover": 0.0,
+     "outline": null,
+     "vis_frac": 0.0,
+     "state": "ignore"
+    },
+    "屏東縣": {
+     "area_frac": 0.008,
+     "cover": 0.079,
+     "outline": 0.347,
+     "vis_frac": 0.013,
+     "state": "ignore"
+    },
+    "臺南市": {
+     "area_frac": 0.477,
+     "cover": 0.927,
+     "outline": 0.915,
+     "vis_frac": 1.0,
+     "state": "drawn"
+    },
+    "嘉義市": {
+     "area_frac": 0.0,
+     "cover": 0.0,
+     "outline": null,
+     "vis_frac": 0.004,
+     "state": "ignore"
+    },
+    "嘉義縣": {
+     "area_frac": 0.152,
+     "cover": 0.058,
+     "outline": 0.026,
+     "vis_frac": 0.367,
+     "state": "undrawn"
+    },
+    "高雄市": {
+     "area_frac": 0.193,
+     "cover": 0.164,
+     "outline": 0.19,
+     "vis_frac": 0.305,
+     "state": "undrawn"
+    }
+   }
+  },
+  {
+   "image": "data_1279_14917.png",
+   "source": "data_1279",
+   "tif": "data_1279_14917_modified.tif",
+   "H": 775,
+   "W": 598,
+   "body_frac": 0.5163297011543856,
+   "n_county": 2,
+   "n_township": 37,
+   "counties": {
+    "屏東縣": 0.2743,
+    "臺東縣": 0.1679
+   },
+   "how": {
+    "屏東縣": "fill",
+    "臺東縣": "fill"
+   },
+   "ignore_counties": [
+    "臺南市",
+    "高雄市"
+   ],
+   "undrawn_counties": [],
+   "n_ignore_township": 22,
+   "detail": {
+    "屏東縣": {
+     "area_frac": 0.274,
+     "cover": 1.0,
+     "outline": 1.0,
+     "vis_frac": 0.998,
+     "state": "drawn"
+    },
+    "臺南市": {
+     "area_frac": 0.001,
+     "cover": 0.0,
+     "outline": null,
+     "vis_frac": 0.003,
+     "state": "ignore"
+    },
+    "高雄市": {
+     "area_frac": 0.065,
+     "cover": 0.611,
+     "outline": 0.104,
+     "vis_frac": 0.221,
+     "state": "ignore"
+    },
+    "臺東縣": {
+     "area_frac": 0.178,
+     "cover": 0.942,
+     "outline": 1.0,
+     "vis_frac": 0.505,
+     "state": "drawn"
+    }
+   }
+  },
+  {
+   "image": "data_1378_31271.png",
+   "source": "data_1378",
+   "tif": "data_1378_31271_modified.tif",
+   "H": 621,
+   "W": 547,
+   "body_frac": 0.4080580063411317,
+   "n_county": 5,
+   "n_township": 55,
+   "counties": {
+    "屏東縣": 0.0798,
+    "臺南市": 0.0643,
+    "嘉義縣": 0.0559,
+    "高雄市": 0.0855,
+    "臺東縣": 0.1018
+   },
+   "how": {
+    "屏東縣": "fill",
+    "臺南市": "fill",
+    "嘉義縣": "fill",
+    "高雄市": "fill",
+    "臺東縣": "fill"
+   },
+   "ignore_counties": [
+    "雲林縣",
+    "嘉義市"
+   ],
+   "undrawn_counties": [
+    "南投縣",
+    "花蓮縣"
+   ],
+   "n_ignore_township": 103,
+   "detail": {
+    "南投縣": {
+     "area_frac": 0.035,
+     "cover": 0.038,
+     "outline": 0.0,
+     "vis_frac": 0.293,
+     "state": "undrawn"
+    },
+    "雲林縣": {
+     "area_frac": 0.025,
+     "cover": 0.133,
+     "outline": 0.438,
+     "vis_frac": 0.61,
+     "state": "ignore"
+    },
+    "屏東縣": {
+     "area_frac": 0.08,
+     "cover": 0.999,
+     "outline": 1.0,
+     "vis_frac": 1.0,
+     "state": "drawn"
+    },
+    "臺南市": {
+     "area_frac": 0.065,
+     "cover": 0.996,
+     "outline": 0.98,
+     "vis_frac": 1.0,
+     "state": "drawn"
+    },
+    "嘉義市": {
+     "area_frac": 0.002,
+     "cover": 1.0,
+     "outline": null,
+     "vis_frac": 1.0,
+     "state": "ignore"
+    },
+    "嘉義縣": {
+     "area_frac": 0.056,
+     "cover": 1.0,
+     "outline": 1.0,
+     "vis_frac": 1.0,
+     "state": "drawn"
+    },
+    "高雄市": {
+     "area_frac": 0.086,
+     "cover": 0.998,
+     "outline": 0.972,
+     "vis_frac": 0.999,
+     "state": "drawn"
+    },
+    "臺東縣": {
+     "area_frac": 0.102,
+     "cover": 0.995,
+     "outline": 1.0,
+     "vis_frac": 0.998,
+     "state": "drawn"
+    },
+    "花蓮縣": {
+     "area_frac": 0.063,
+     "cover": 0.046,
+     "outline": 0.0,
+     "vis_frac": 0.473,
+     "state": "undrawn"
+    }
+   }
+  },
+  {
+   "image": "data_1430_32821.png",
+   "source": "data_1430",
+   "tif": "data_1430_32821_modified.tif",
+   "H": 408,
+   "W": 650,
+   "body_frac": 0.607209653092006,
+   "n_county": 1,
+   "n_township": 11,
+   "counties": {
+    "臺北市": 0.5041
+   },
+   "how": {
+    "臺北市": "fill"
+   },
+   "ignore_counties": [
+    "基隆市",
+    "新北市"
+   ],
+   "undrawn_counties": [],
+   "n_ignore_township": 13,
+   "detail": {
+    "基隆市": {
+     "area_frac": 0.069,
+     "cover": 0.158,
+     "outline": 0.636,
+     "vis_frac": 0.186,
+     "state": "ignore"
+    },
+    "臺北市": {
+     "area_frac": 0.508,
+     "cover": 0.988,
+     "outline": 0.999,
+     "vis_frac": 0.696,
+     "state": "drawn"
+    },
+    "新北市": {
+     "area_frac": 0.423,
+     "cover": 0.223,
+     "outline": 0.657,
+     "vis_frac": 0.076,
+     "state": "ignore"
+    }
+   }
+  },
+  {
+   "image": "data_1448_9708.png",
+   "source": "data_1448",
+   "tif": "data_1448_9708_modified.tif",
+   "H": 465,
+   "W": 780,
+   "body_frac": 0.41058726220016545,
+   "n_county": 0,
+   "n_township": 0,
+   "counties": {},
+   "how": {},
+   "ignore_counties": [
+    "臺中市"
+   ],
+   "undrawn_counties": [
+    "彰化縣"
+   ],
+   "n_ignore_township": 20,
+   "detail": {
+    "彰化縣": {
+     "area_frac": 0.005,
+     "cover": 0.0,
+     "outline": 0.0,
+     "vis_frac": 0.001,
+     "state": "undrawn"
+    },
+    "臺中市": {
+     "area_frac": 0.995,
+     "cover": 0.413,
+     "outline": 0.0,
+     "vis_frac": 0.166,
+     "state": "ignore"
+    }
+   }
+  },
+  {
+   "image": "data_1448_9709.png",
+   "source": "data_1448",
+   "tif": "data_1448_9709_modified.tif",
+   "H": 445,
+   "W": 767,
+   "body_frac": 0.31405007104873794,
+   "n_county": 0,
+   "n_township": 0,
+   "counties": {},
+   "how": {},
+   "ignore_counties": [
+    "臺中市"
+   ],
+   "undrawn_counties": [
+    "彰化縣"
+   ],
+   "n_ignore_township": 19,
+   "detail": {
+    "彰化縣": {
+     "area_frac": 0.005,
+     "cover": 0.0,
+     "outline": 0.0,
+     "vis_frac": 0.001,
+     "state": "undrawn"
+    },
+    "臺中市": {
+     "area_frac": 0.995,
+     "cover": 0.316,
+     "outline": 0.0,
+     "vis_frac": 0.159,
+     "state": "ignore"
+    }
+   }
+  },
+  {
+   "image": "data_1450_18833.png",
+   "source": "data_1450",
+   "tif": "data_1450_18833_modified.tif",
+   "H": 483,
+   "W": 805,
+   "body_frac": 0.16234713166930287,
+   "n_county": 0,
+   "n_township": 0,
+   "counties": {},
+   "how": {},
+   "ignore_counties": [],
+   "undrawn_counties": [
+    "彰化縣",
+    "臺中市"
+   ],
+   "n_ignore_township": 0,
+   "detail": {
+    "彰化縣": {
+     "area_frac": 0.01,
+     "cover": 0.0,
+     "outline": 0.0,
+     "vis_frac": 0.003,
+     "state": "undrawn"
+    },
+    "臺中市": {
+     "area_frac": 0.99,
+     "cover": 0.164,
+     "outline": 0.0,
+     "vis_frac": 0.173,
+     "state": "undrawn"
+    }
+   }
+  },
+  {
+   "image": "data_1538_17627.png",
+   "source": "data_1538",
+   "tif": "data_1538_17627_modified.tif",
+   "H": 549,
+   "W": 704,
+   "body_frac": 0.43442105481039905,
+   "n_county": 7,
+   "n_township": 51,
+   "counties": {
+    "宜蘭縣": 0.1056,
+    "基隆市": 0.0066,
+    "臺北市": 0.0131,
+    "新北市": 0.0996,
+    "桃園市": 0.0588,
+    "新竹市": 0.0056,
+    "新竹縣": 0.0678
+   },
+   "how": {
+    "宜蘭縣": "fill",
+    "基隆市": "fill",
+    "臺北市": "fill",
+    "新北市": "fill",
+    "桃園市": "fill",
+    "新竹市": "fill",
+    "新竹縣": "fill"
+   },
+   "ignore_counties": [
+    "南投縣",
+    "臺中市"
+   ],
+   "undrawn_counties": [
+    "苗栗縣",
+    "花蓮縣"
+   ],
+   "n_ignore_township": 57,
+   "detail": {
+    "宜蘭縣": {
+     "area_frac": 0.106,
+     "cover": 0.999,
+     "outline": 1.0,
+     "vis_frac": 0.997,
+     "state": "drawn"
+    },
+    "南投縣": {
+     "area_frac": 0.008,
+     "cover": 0.326,
+     "outline": 0.689,
+     "vis_frac": 0.039,
+     "state": "ignore"
+    },
+    "基隆市": {
+     "area_frac": 0.007,
+     "cover": 0.995,
+     "outline": 0.873,
+     "vis_frac": 0.991,
+     "state": "drawn"
+    },
+    "臺北市": {
+     "area_frac": 0.013,
+     "cover": 1.0,
+     "outline": null,
+     "vis_frac": 1.0,
+     "state": "drawn"
+    },
+    "新北市": {
+     "area_frac": 0.1,
+     "cover": 0.998,
+     "outline": 0.98,
+     "vis_frac": 1.0,
+     "state": "drawn"
+    },
+    "臺中市": {
+     "area_frac": 0.082,
+     "cover": 0.179,
+     "outline": 0.436,
+     "vis_frac": 0.767,
+     "state": "ignore"
+    },
+    "桃園市": {
+     "area_frac": 0.059,
+     "cover": 1.0,
+     "outline": 1.0,
+     "vis_frac": 1.0,
+     "state": "drawn"
+    },
+    "苗栗縣": {
+     "area_frac": 0.088,
+     "cover": 0.145,
+     "outline": 0.28,
+     "vis_frac": 1.0,
+     "state": "undrawn"
+    },
+    "花蓮縣": {
+     "area_frac": 0.034,
+     "cover": 0.135,
+     "outline": 0.245,
+     "vis_frac": 0.153,
+     "state": "undrawn"
+    },
+    "新竹市": {
+     "area_frac": 0.006,
+     "cover": 0.938,
+     "outline": 0.917,
+     "vis_frac": 1.0,
+     "state": "drawn"
+    },
+    "新竹縣": {
+     "area_frac": 0.068,
+     "cover": 0.997,
+     "outline": 1.0,
+     "vis_frac": 1.0,
+     "state": "drawn"
+    }
+   }
+  },
+  {
+   "image": "data_1539_2905.png",
+   "source": "data_1539",
+   "tif": "data_1539_2905_modified.tif",
+   "H": 571,
+   "W": 677,
+   "body_frac": 0.4670238276935176,
+   "n_county": 7,
+   "n_township": 55,
+   "counties": {
+    "宜蘭縣": 0.1091,
+    "基隆市": 0.0068,
+    "臺北市": 0.0136,
+    "新北市": 0.1034,
+    "桃園市": 0.0614,
+    "新竹市": 0.0058,
+    "新竹縣": 0.071
+   },
+   "how": {
+    "宜蘭縣": "fill",
+    "基隆市": "fill",
+    "臺北市": "fill",
+    "新北市": "fill",
+    "桃園市": "fill",
+    "新竹市": "fill",
+    "新竹縣": "fill"
+   },
+   "ignore_counties": [
+    "臺中市"
+   ],
+   "undrawn_counties": [
+    "南投縣",
+    "苗栗縣",
+    "花蓮縣"
+   ],
+   "n_ignore_township": 49,
+   "detail": {
+    "宜蘭縣": {
+     "area_frac": 0.11,
+     "cover": 0.986,
+     "outline": 0.995,
+     "vis_frac": 0.997,
+     "state": "drawn"
+    },
+    "南投縣": {
+     "area_frac": 0.009,
+     "cover": 0.111,
+     "outline": 0.256,
+     "vis_frac": 0.046,
+     "state": "undrawn"
+    },
+    "基隆市": {
+     "area_frac": 0.007,
+     "cover": 0.989,
+     "outline": 0.875,
+     "vis_frac": 0.991,
+     "state": "drawn"
+    },
+    "臺北市": {
+     "area_frac": 0.014,
+     "cover": 1.0,
+     "outline": null,
+     "vis_frac": 1.0,
+     "state": "drawn"
+    },
+    "新北市": {
+     "area_frac": 0.104,
+     "cover": 0.99,
+     "outline": 0.921,
+     "vis_frac": 1.0,
+     "state": "drawn"
+    },
+    "臺中市": {
+     "area_frac": 0.077,
+     "cover": 0.185,
+     "outline": 0.31,
+     "vis_frac": 0.682,
+     "state": "ignore"
+    },
+    "桃園市": {
+     "area_frac": 0.061,
+     "cover": 0.997,
+     "outline": 1.0,
+     "vis_frac": 1.0,
+     "state": "drawn"
+    },
+    "苗栗縣": {
+     "area_frac": 0.092,
+     "cover": 0.158,
+     "outline": 0.262,
+     "vis_frac": 1.0,
+     "state": "undrawn"
+    },
+    "花蓮縣": {
+     "area_frac": 0.037,
+     "cover": 0.164,
+     "outline": 0.269,
+     "vis_frac": 0.162,
+     "state": "undrawn"
+    },
+    "新竹市": {
+     "area_frac": 0.006,
+     "cover": 0.921,
+     "outline": 0.875,
+     "vis_frac": 1.0,
+     "state": "drawn"
+    },
+    "新竹縣": {
+     "area_frac": 0.071,
+     "cover": 0.999,
+     "outline": 1.0,
+     "vis_frac": 1.0,
+     "state": "drawn"
+    }
+   }
+  },
+  {
+   "image": "data_2000_22272.png",
+   "source": "data_2000",
+   "tif": "data_2000_22272_modified.tif",
+   "H": 581,
+   "W": 403,
+   "body_frac": 0.30281921731591377,
+   "n_county": 2,
+   "n_township": 33,
+   "counties": {
+    "屏東縣": 0.1039,
+    "高雄市": 0.111
+   },
+   "how": {
+    "屏東縣": "fill",
+    "高雄市": "fill"
+   },
+   "ignore_counties": [
+    "雲林縣",
+    "臺南市",
+    "嘉義市",
+    "嘉義縣"
+   ],
+   "undrawn_counties": [
+    "南投縣",
+    "臺東縣",
+    "花蓮縣"
+   ],
+   "n_ignore_township": 100,
+   "detail": {
+    "南投縣": {
+     "area_frac": 0.016,
+     "cover": 0.166,
+     "outline": 0.228,
+     "vis_frac": 0.104,
+     "state": "undrawn"
+    },
+    "雲林縣": {
+     "area_frac": 0.007,
+     "cover": 0.094,
+     "outline": 0.316,
+     "vis_frac": 0.134,
+     "state": "ignore"
+    },
+    "屏東縣": {
+     "area_frac": 0.104,
+     "cover": 1.0,
+     "outline": 1.0,
+     "vis_frac": 1.0,
+     "state": "drawn"
+    },
+    "臺南市": {
+     "area_frac": 0.084,
+     "cover": 0.23,
+     "outline": 0.391,
+     "vis_frac": 1.0,
+     "state": "ignore"
+    },
+    "嘉義市": {
+     "area_frac": 0.002,
+     "cover": 0.029,
+     "outline": 0.396,
+     "vis_frac": 1.0,
+     "state": "ignore"
+    },
+    "嘉義縣": {
+     "area_frac": 0.07,
+     "cover": 0.268,
+     "outline": 0.506,
+     "vis_frac": 0.966,
+     "state": "ignore"
+    },
+    "高雄市": {
+     "area_frac": 0.111,
+     "cover": 0.997,
+     "outline": 1.0,
+     "vis_frac": 0.999,
+     "state": "drawn"
+    },
+    "臺東縣": {
+     "area_frac": 0.116,
+     "cover": 0.069,
+     "outline": 0.039,
+     "vis_frac": 0.871,
+     "state": "undrawn"
+    },
+    "花蓮縣": {
+     "area_frac": 0.033,
+     "cover": 0.131,
+     "outline": 0.095,
+     "vis_frac": 0.19,
+     "state": "undrawn"
+    }
+   }
+  },
+  {
+   "image": "data_2000_22273.png",
+   "source": "data_2000",
+   "tif": "data_2000_22273_modified.tif",
+   "H": 574,
+   "W": 409,
+   "body_frac": 0.28841484712437065,
+   "n_county": 2,
+   "n_township": 34,
+   "counties": {
+    "屏東縣": 0.1082,
+    "高雄市": 0.1158
+   },
+   "how": {
+    "屏東縣": "fill",
+    "高雄市": "fill"
+   },
+   "ignore_counties": [
+    "臺南市",
+    "嘉義縣"
+   ],
+   "undrawn_counties": [
+    "南投縣",
+    "雲林縣",
+    "嘉義市",
+    "臺東縣",
+    "花蓮縣"
+   ],
+   "n_ignore_township": 90,
+   "detail": {
+    "南投縣": {
+     "area_frac": 0.01,
+     "cover": 0.011,
+     "outline": 0.0,
+     "vis_frac": 0.064,
+     "state": "undrawn"
+    },
+    "雲林縣": {
+     "area_frac": 0.003,
+     "cover": 0.0,
+     "outline": 0.0,
+     "vis_frac": 0.054,
+     "state": "undrawn"
+    },
+    "屏東縣": {
+     "area_frac": 0.108,
+     "cover": 1.0,
+     "outline": 1.0,
+     "vis_frac": 1.0,
+     "state": "drawn"
+    },
+    "臺南市": {
+     "area_frac": 0.087,
+     "cover": 0.146,
+     "outline": 0.369,
+     "vis_frac": 1.0,
+     "state": "ignore"
+    },
+    "嘉義市": {
+     "area_frac": 0.002,
+     "cover": 0.006,
+     "outline": 0.192,
+     "vis_frac": 1.0,
+     "state": "undrawn"
+    },
+    "嘉義縣": {
+     "area_frac": 0.065,
+     "cover": 0.196,
+     "outline": 0.445,
+     "vis_frac": 0.856,
+     "state": "ignore"
+    },
+    "高雄市": {
+     "area_frac": 0.116,
+     "cover": 0.998,
+     "outline": 1.0,
+     "vis_frac": 0.999,
+     "state": "drawn"
+    },
+    "臺東縣": {
+     "area_frac": 0.12,
+     "cover": 0.033,
+     "outline": 0.064,
+     "vis_frac": 0.867,
+     "state": "undrawn"
+    },
+    "花蓮縣": {
+     "area_frac": 0.031,
+     "cover": 0.06,
+     "outline": 0.064,
+     "vis_frac": 0.175,
+     "state": "undrawn"
+    }
+   }
+  },
+  {
+   "image": "data_2006_41407.png",
+   "source": "data_2006",
+   "tif": "data_2006_41407_modified.tif",
+   "H": 703,
+   "W": 454,
+   "body_frac": 0.2811612911311497,
+   "n_county": 0,
+   "n_township": 0,
+   "counties": {},
+   "how": {},
+   "ignore_counties": [
+    "屏東縣",
+    "高雄市"
+   ],
+   "undrawn_counties": [],
+   "n_ignore_township": 31,
+   "detail": {
+    "屏東縣": {
+     "area_frac": 0.025,
+     "cover": 0.082,
+     "outline": 0.402,
+     "vis_frac": 0.009,
+     "state": "ignore"
+    },
+    "高雄市": {
+     "area_frac": 0.66,
+     "cover": 0.385,
+     "outline": 0.596,
+     "vis_frac": 0.216,
+     "state": "ignore"
+    }
+   }
+  },
+  {
+   "image": "data_2211_3972.png",
+   "source": "data_2211",
+   "tif": "data_2211_3972_modified.tif",
+   "H": 369,
+   "W": 715,
+   "body_frac": 0.6236776773362139,
+   "n_county": 1,
+   "n_township": 6,
+   "counties": {
+    "桃園市": 0.5111
+   },
+   "how": {
+    "桃園市": "fill"
+   },
+   "ignore_counties": [
+    "新北市",
+    "新竹縣"
+   ],
+   "undrawn_counties": [],
+   "n_ignore_township": 7,
+   "detail": {
+    "新北市": {
+     "area_frac": 0.056,
+     "cover": 0.447,
+     "outline": 0.173,
+     "vis_frac": 0.024,
+     "state": "ignore"
+    },
+    "桃園市": {
+     "area_frac": 0.653,
+     "cover": 0.776,
+     "outline": 0.909,
+     "vis_frac": 0.464,
+     "state": "drawn"
+    },
+    "新竹縣": {
+     "area_frac": 0.009,
+     "cover": 0.962,
+     "outline": null,
+     "vis_frac": 0.006,
+     "state": "ignore"
+    }
+   }
+  },
+  {
+   "image": "data_2216_2167.png",
+   "source": "data_2216",
+   "tif": "data_2216_2167_modified.tif",
+   "H": 496,
+   "W": 854,
+   "body_frac": 0.6185809662310191,
+   "n_county": 1,
+   "n_township": 3,
+   "counties": {
+    "苗栗縣": 0.5766
+   },
+   "how": {
+    "苗栗縣": "fill"
+   },
+   "ignore_counties": [
+    "新竹縣"
+   ],
+   "undrawn_counties": [],
+   "n_ignore_township": 4,
+   "detail": {
+    "苗栗縣": {
+     "area_frac": 0.787,
+     "cover": 0.724,
+     "outline": 0.998,
+     "vis_frac": 0.09,
+     "state": "drawn"
+    },
+    "新竹縣": {
+     "area_frac": 0.213,
+     "cover": 0.23,
+     "outline": null,
+     "vis_frac": 0.031,
+     "state": "ignore"
+    }
+   }
+  },
+  {
+   "image": "data_2228_3200.png",
+   "source": "data_2228",
+   "tif": "data_2228_3200_modified.tif",
+   "H": 495,
+   "W": 865,
+   "body_frac": 0.6624440941203947,
+   "n_county": 1,
+   "n_township": 5,
+   "counties": {
+    "苗栗縣": 0.6146
+   },
+   "how": {
+    "苗栗縣": "fill"
+   },
+   "ignore_counties": [
+    "新竹縣"
+   ],
+   "undrawn_counties": [],
+   "n_ignore_township": 4,
+   "detail": {
+    "苗栗縣": {
+     "area_frac": 0.786,
+     "cover": 0.774,
+     "outline": 0.92,
+     "vis_frac": 0.092,
+     "state": "drawn"
+    },
+    "新竹縣": {
+     "area_frac": 0.214,
+     "cover": 0.253,
+     "outline": null,
+     "vis_frac": 0.032,
+     "state": "ignore"
+    }
+   }
+  },
+  {
+   "image": "data_2249_33739.png",
+   "source": "data_2249",
+   "tif": "data_2249_33739_modified.tif",
+   "H": 623,
+   "W": 469,
+   "body_frac": 0.41926232173231526,
+   "n_county": 1,
+   "n_township": 12,
+   "counties": {
+    "臺北市": 0.3298
+   },
+   "how": {
+    "臺北市": "fill"
+   },
+   "ignore_counties": [],
+   "undrawn_counties": [
+    "基隆市",
+    "新北市"
+   ],
+   "n_ignore_township": 0,
+   "detail": {
+    "基隆市": {
+     "area_frac": 0.03,
+     "cover": 0.064,
+     "outline": 0.044,
+     "vis_frac": 0.181,
+     "state": "undrawn"
+    },
+    "臺北市": {
+     "area_frac": 0.33,
+     "cover": 0.997,
+     "outline": 0.996,
+     "vis_frac": 1.0,
+     "state": "drawn"
+    },
+    "新北市": {
+     "area_frac": 0.623,
+     "cover": 0.138,
+     "outline": 0.07,
+     "vis_frac": 0.246,
+     "state": "undrawn"
+    }
+   }
+  },
+  {
+   "image": "data_2272_37672.png",
+   "source": "data_2272",
+   "tif": "data_2272_37672_modified.tif",
+   "H": 441,
+   "W": 728,
+   "body_frac": 0.3643442725075378,
+   "n_county": 1,
+   "n_township": 24,
+   "counties": {
+    "臺中市": 0.31
+   },
+   "how": {
+    "臺中市": "fill"
+   },
+   "ignore_counties": [
+    "花蓮縣"
+   ],
+   "undrawn_counties": [
+    "宜蘭縣",
+    "彰化縣",
+    "南投縣",
+    "苗栗縣",
+    "新竹縣"
+   ],
+   "n_ignore_township": 7,
+   "detail": {
+    "宜蘭縣": {
+     "area_frac": 0.021,
+     "cover": 0.042,
+     "outline": null,
+     "vis_frac": 0.07,
+     "state": "undrawn"
+    },
+    "彰化縣": {
+     "area_frac": 0.091,
+     "cover": 0.039,
+     "outline": 0.004,
+     "vis_frac": 0.532,
+     "state": "undrawn"
+    },
+    "南投縣": {
+     "area_frac": 0.266,
+     "cover": 0.105,
+     "outline": 0.278,
+     "vis_frac": 0.471,
+     "state": "undrawn"
+    },
+    "臺中市": {
+     "area_frac": 0.31,
+     "cover": 1.0,
+     "outline": 1.0,
+     "vis_frac": 1.0,
+     "state": "drawn"
+    },
+    "苗栗縣": {
+     "area_frac": 0.141,
+     "cover": 0.031,
+     "outline": 0.0,
+     "vis_frac": 0.558,
+     "state": "undrawn"
+    },
+    "花蓮縣": {
+     "area_frac": 0.107,
+     "cover": 0.103,
+     "outline": 0.373,
+     "vis_frac": 0.168,
+     "state": "ignore"
+    },
+    "新竹縣": {
+     "area_frac": 0.007,
+     "cover": 0.058,
+     "outline": 0.0,
+     "vis_frac": 0.034,
+     "state": "undrawn"
+    }
+   }
+  },
+  {
+   "image": "data_2435_10647.png",
+   "source": "data_2435",
+   "tif": "data_2435_10647_modified.tif",
+   "H": 581,
+   "W": 530,
+   "body_frac": 0.3494950151008346,
+   "n_county": 1,
+   "n_township": 11,
+   "counties": {
+    "宜蘭縣": 0.2504
+   },
+   "how": {
+    "宜蘭縣": "fill"
+   },
+   "ignore_counties": [
+    "南投縣",
+    "基隆市",
+    "臺中市",
+    "桃園市",
+    "新竹縣"
+   ],
+   "undrawn_counties": [
+    "臺北市",
+    "新北市",
+    "苗栗縣",
+    "花蓮縣"
+   ],
+   "n_ignore_township": 24,
+   "detail": {
+    "宜蘭縣": {
+     "area_frac": 0.25,
+     "cover": 1.0,
+     "outline": 0.999,
+     "vis_frac": 0.997,
+     "state": "drawn"
+    },
+    "南投縣": {
+     "area_frac": 0.017,
+     "cover": 0.152,
+     "outline": 0.431,
+     "vis_frac": 0.036,
+     "state": "ignore"
+    },
+    "基隆市": {
+     "area_frac": 0.001,
+     "cover": 0.4,
+     "outline": 0.922,
+     "vis_frac": 0.094,
+     "state": "ignore"
+    },
+    "臺北市": {
+     "area_frac": 0.014,
+     "cover": 0.122,
+     "outline": 0.037,
+     "vis_frac": 0.445,
+     "state": "undrawn"
+    },
+    "新北市": {
+     "area_frac": 0.173,
+     "cover": 0.055,
+     "outline": 0.163,
+     "vis_frac": 0.732,
+     "state": "undrawn"
+    },
+    "臺中市": {
+     "area_frac": 0.056,
+     "cover": 0.147,
+     "outline": 0.323,
+     "vis_frac": 0.22,
+     "state": "ignore"
+    },
+    "桃園市": {
+     "area_frac": 0.106,
+     "cover": 0.209,
+     "outline": 0.252,
+     "vis_frac": 0.759,
+     "state": "ignore"
+    },
+    "苗栗縣": {
+     "area_frac": 0.015,
+     "cover": 0.105,
+     "outline": 0.092,
+     "vis_frac": 0.073,
+     "state": "undrawn"
+    },
+    "花蓮縣": {
+     "area_frac": 0.086,
+     "cover": 0.132,
+     "outline": 0.229,
+     "vis_frac": 0.164,
+     "state": "undrawn"
+    },
+    "新竹縣": {
+     "area_frac": 0.084,
+     "cover": 0.28,
+     "outline": 0.35,
+     "vis_frac": 0.521,
+     "state": "ignore"
+    }
+   }
+  },
+  {
+   "image": "data_2795_15918.png",
+   "source": "data_2795",
+   "tif": "data_2795_15918_modified.tif",
+   "H": 572,
+   "W": 817,
+   "body_frac": 0.41762032337307736,
+   "n_county": 3,
+   "n_township": 38,
+   "counties": {
+    "基隆市": 0.0196,
+    "臺北市": 0.0388,
+    "新北市": 0.297
+   },
+   "how": {
+    "基隆市": "fill",
+    "臺北市": "fill",
+    "新北市": "fill"
+   },
+   "ignore_counties": [],
+   "undrawn_counties": [
+    "宜蘭縣",
+    "桃園市",
+    "新竹縣"
+   ],
+   "n_ignore_township": 7,
+   "detail": {
+    "宜蘭縣": {
+     "area_frac": 0.083,
+     "cover": 0.062,
+     "outline": 0.0,
+     "vis_frac": 0.263,
+     "state": "undrawn"
+    },
+    "基隆市": {
+     "area_frac": 0.02,
+     "cover": 0.997,
+     "outline": 0.879,
+     "vis_frac": 0.991,
+     "state": "drawn"
+    },
+    "臺北市": {
+     "area_frac": 0.039,
+     "cover": 1.0,
+     "outline": null,
+     "vis_frac": 1.0,
+     "state": "drawn"
+    },
+    "新北市": {
+     "area_frac": 0.297,
+     "cover": 0.998,
+     "outline": 0.991,
+     "vis_frac": 1.0,
+     "state": "drawn"
+    },
+    "桃園市": {
+     "area_frac": 0.092,
+     "cover": 0.046,
+     "outline": 0.0,
+     "vis_frac": 0.525,
+     "state": "undrawn"
+    },
+    "新竹縣": {
+     "area_frac": 0.013,
+     "cover": 0.0,
+     "outline": 0.0,
+     "vis_frac": 0.066,
+     "state": "undrawn"
+    }
+   }
+  },
+  {
+   "image": "data_2808_11133.png",
+   "source": "data_2808",
+   "tif": "data_2808_11133_modified.tif",
+   "H": 539,
+   "W": 744,
+   "body_frac": 0.4379251700680272,
+   "n_county": 3,
+   "n_township": 38,
+   "counties": {
+    "基隆市": 0.0216,
+    "臺北市": 0.0428,
+    "新北市": 0.3276
+   },
+   "how": {
+    "基隆市": "fill",
+    "臺北市": "fill",
+    "新北市": "fill"
+   },
+   "ignore_counties": [],
+   "undrawn_counties": [
+    "宜蘭縣",
+    "桃園市",
+    "新竹縣"
+   ],
+   "n_ignore_township": 7,
+   "detail": {
+    "宜蘭縣": {
+     "area_frac": 0.089,
+     "cover": 0.069,
+     "outline": 0.103,
+     "vis_frac": 0.255,
+     "state": "undrawn"
+    },
+    "基隆市": {
+     "area_frac": 0.022,
+     "cover": 0.997,
+     "outline": 0.88,
+     "vis_frac": 0.991,
+     "state": "drawn"
+    },
+    "臺北市": {
+     "area_frac": 0.043,
+     "cover": 1.0,
+     "outline": null,
+     "vis_frac": 1.0,
+     "state": "drawn"
+    },
+    "新北市": {
+     "area_frac": 0.328,
+     "cover": 0.998,
+     "outline": 0.995,
+     "vis_frac": 1.0,
+     "state": "drawn"
+    },
+    "桃園市": {
+     "area_frac": 0.083,
+     "cover": 0.051,
+     "outline": 0.0,
+     "vis_frac": 0.43,
+     "state": "undrawn"
+    },
+    "新竹縣": {
+     "area_frac": 0.007,
+     "cover": 0.0,
+     "outline": 0.0,
+     "vis_frac": 0.033,
+     "state": "undrawn"
+    }
+   }
+  },
+  {
+   "image": "data_3081_23980.png",
+   "source": "data_3081",
+   "tif": "data_3081_23980_modified.tif",
+   "H": 331,
+   "W": 413,
+   "body_frac": 0.5730817904508314,
+   "n_county": 1,
+   "n_township": 12,
+   "counties": {
+    "桃園市": 0.5216
+   },
+   "how": {
+    "桃園市": "fill"
+   },
+   "ignore_counties": [
+    "新竹市",
+    "新竹縣"
+   ],
+   "undrawn_counties": [
+    "新北市"
+   ],
+   "n_ignore_township": 10,
+   "detail": {
+    "新北市": {
+     "area_frac": 0.125,
+     "cover": 0.064,
+     "outline": null,
+     "vis_frac": 0.102,
+     "state": "undrawn"
+    },
+    "桃園市": {
+     "area_frac": 0.573,
+     "cover": 0.91,
+     "outline": 0.929,
+     "vis_frac": 0.797,
+     "state": "drawn"
+    },
+    "新竹市": {
+     "area_frac": 0.012,
+     "cover": 0.169,
+     "outline": 0.449,
+     "vis_frac": 0.159,
+     "state": "ignore"
+    },
+    "新竹縣": {
+     "area_frac": 0.172,
+     "cover": 0.225,
+     "outline": 0.444,
+     "vis_frac": 0.207,
+     "state": "ignore"
+    }
+   }
+  },
+  {
+   "image": "data_3081_23981.png",
+   "source": "data_3081",
+   "tif": "data_3081_23981_modified.tif",
+   "H": 337,
+   "W": 415,
+   "body_frac": 0.5641700332487218,
+   "n_county": 1,
+   "n_township": 12,
+   "counties": {
+    "桃園市": 0.515
+   },
+   "how": {
+    "桃園市": "fill"
+   },
+   "ignore_counties": [
+    "新竹縣"
+   ],
+   "undrawn_counties": [
+    "新北市",
+    "新竹市"
+   ],
+   "n_ignore_township": 8,
+   "detail": {
+    "新北市": {
+     "area_frac": 0.12,
+     "cover": 0.092,
+     "outline": 0.0,
+     "vis_frac": 0.099,
+     "state": "undrawn"
+    },
+    "桃園市": {
+     "area_frac": 0.565,
+     "cover": 0.911,
+     "outline": 0.933,
+     "vis_frac": 0.798,
+     "state": "drawn"
+    },
+    "新竹市": {
+     "area_frac": 0.013,
+     "cover": 0.172,
+     "outline": 0.269,
+     "vis_frac": 0.179,
+     "state": "undrawn"
+    },
+    "新竹縣": {
+     "area_frac": 0.175,
+     "cover": 0.187,
+     "outline": 0.322,
+     "vis_frac": 0.213,
+     "state": "ignore"
+    }
+   }
+  },
+  {
+   "image": "data_3081_23982.png",
+   "source": "data_3081",
+   "tif": "data_3081_23982_modified.tif",
+   "H": 318,
+   "W": 429,
+   "body_frac": 0.5834249607834513,
+   "n_county": 1,
+   "n_township": 12,
+   "counties": {
+    "桃園市": 0.5327
+   },
+   "how": {
+    "桃園市": "fill"
+   },
+   "ignore_counties": [
+    "新竹市",
+    "新竹縣"
+   ],
+   "undrawn_counties": [
+    "新北市"
+   ],
+   "n_ignore_township": 9,
+   "detail": {
+    "新北市": {
+     "area_frac": 0.133,
+     "cover": 0.112,
+     "outline": null,
+     "vis_frac": 0.106,
+     "state": "undrawn"
+    },
+    "桃園市": {
+     "area_frac": 0.573,
+     "cover": 0.929,
+     "outline": 0.938,
+     "vis_frac": 0.775,
+     "state": "drawn"
+    },
+    "新竹市": {
+     "area_frac": 0.009,
+     "cover": 0.208,
+     "outline": 0.469,
+     "vis_frac": 0.121,
+     "state": "ignore"
+    },
+    "新竹縣": {
+     "area_frac": 0.156,
+     "cover": 0.217,
+     "outline": 0.424,
+     "vis_frac": 0.182,
+     "state": "ignore"
+    }
+   }
+  },
+  {
+   "image": "data_3081_23983.png",
+   "source": "data_3081",
+   "tif": "data_3081_23983_modified.tif",
+   "H": 332,
+   "W": 422,
+   "body_frac": 0.5806186832638611,
+   "n_county": 2,
+   "n_township": 18,
+   "counties": {
+    "桃園市": 0.5097,
+    "新竹縣": 0.1532
+   },
+   "how": {
+    "桃園市": "fill",
+    "新竹縣": "outline"
+   },
+   "ignore_counties": [
+    "新竹市"
+   ],
+   "undrawn_counties": [
+    "新北市"
+   ],
+   "n_ignore_township": 3,
+   "detail": {
+    "新北市": {
+     "area_frac": 0.117,
+     "cover": 0.111,
+     "outline": 0.165,
+     "vis_frac": 0.098,
+     "state": "undrawn"
+    },
+    "桃園市": {
+     "area_frac": 0.542,
+     "cover": 0.938,
+     "outline": 0.958,
+     "vis_frac": 0.772,
+     "state": "drawn"
+    },
+    "新竹市": {
+     "area_frac": 0.011,
+     "cover": 0.401,
+     "outline": 0.835,
+     "vis_frac": 0.148,
+     "state": "ignore"
+    },
+    "新竹縣": {
+     "area_frac": 0.153,
+     "cover": 0.292,
+     "outline": 0.745,
+     "vis_frac": 0.188,
+     "state": "drawn"
+    }
+   }
+  },
+  {
+   "image": "data_3085_21600.png",
+   "source": "data_3085",
+   "tif": "data_3085_21600_modified.tif",
+   "H": 333,
+   "W": 415,
+   "body_frac": 0.5851731249321611,
+   "n_county": 1,
+   "n_township": 12,
+   "counties": {
+    "桃園市": 0.5206
+   },
+   "how": {
+    "桃園市": "fill"
+   },
+   "ignore_counties": [
+    "新竹市",
+    "新竹縣"
+   ],
+   "undrawn_counties": [
+    "新北市"
+   ],
+   "n_ignore_township": 10,
+   "detail": {
+    "新北市": {
+     "area_frac": 0.12,
+     "cover": 0.091,
+     "outline": null,
+     "vis_frac": 0.098,
+     "state": "undrawn"
+    },
+    "桃園市": {
+     "area_frac": 0.574,
+     "cover": 0.907,
+     "outline": 0.936,
+     "vis_frac": 0.796,
+     "state": "drawn"
+    },
+    "新竹市": {
+     "area_frac": 0.012,
+     "cover": 0.147,
+     "outline": 0.476,
+     "vis_frac": 0.166,
+     "state": "ignore"
+    },
+    "新竹縣": {
+     "area_frac": 0.174,
+     "cover": 0.298,
+     "outline": 0.51,
+     "vis_frac": 0.208,
+     "state": "ignore"
+    }
+   }
+  },
+  {
+   "image": "data_3085_21601.png",
+   "source": "data_3085",
+   "tif": "data_3085_21601_modified.tif",
+   "H": 311,
+   "W": 415,
+   "body_frac": 0.6150234378026576,
+   "n_county": 1,
+   "n_township": 12,
+   "counties": {
+    "桃園市": 0.5463
+   },
+   "how": {
+    "桃園市": "fill"
+   },
+   "ignore_counties": [
+    "新竹市",
+    "新竹縣"
+   ],
+   "undrawn_counties": [
+    "新北市"
+   ],
+   "n_ignore_township": 9,
+   "detail": {
+    "新北市": {
+     "area_frac": 0.131,
+     "cover": 0.075,
+     "outline": null,
+     "vis_frac": 0.103,
+     "state": "undrawn"
+    },
+    "桃園市": {
+     "area_frac": 0.578,
+     "cover": 0.944,
+     "outline": 0.954,
+     "vis_frac": 0.769,
+     "state": "drawn"
+    },
+    "新竹市": {
+     "area_frac": 0.008,
+     "cover": 0.599,
+     "outline": 0.928,
+     "vis_frac": 0.099,
+     "state": "ignore"
+    },
+    "新竹縣": {
+     "area_frac": 0.152,
+     "cover": 0.341,
+     "outline": null,
+     "vis_frac": 0.175,
+     "state": "ignore"
+    }
+   }
+  },
+  {
+   "image": "data_3086_30567.png",
+   "source": "data_3086",
+   "tif": "data_3086_30567_modified.tif",
+   "H": 312,
+   "W": 401,
+   "body_frac": 0.5637348935353923,
+   "n_county": 1,
+   "n_township": 12,
+   "counties": {
+    "桃園市": 0.5003
+   },
+   "how": {
+    "桃園市": "fill"
+   },
+   "ignore_counties": [
+    "新竹市",
+    "新竹縣"
+   ],
+   "undrawn_counties": [
+    "新北市"
+   ],
+   "n_ignore_township": 10,
+   "detail": {
+    "新北市": {
+     "area_frac": 0.132,
+     "cover": 0.054,
+     "outline": null,
+     "vis_frac": 0.113,
+     "state": "undrawn"
+    },
+    "桃園市": {
+     "area_frac": 0.553,
+     "cover": 0.902,
+     "outline": 0.92,
+     "vis_frac": 0.802,
+     "state": "drawn"
+    },
+    "新竹市": {
+     "area_frac": 0.015,
+     "cover": 0.128,
+     "outline": 0.43,
+     "vis_frac": 0.21,
+     "state": "ignore"
+    },
+    "新竹縣": {
+     "area_frac": 0.174,
+     "cover": 0.289,
+     "outline": 0.495,
+     "vis_frac": 0.218,
+     "state": "ignore"
+    }
+   }
+  },
+  {
+   "image": "data_3088_7878.png",
+   "source": "data_3088",
+   "tif": "data_3088_7878_modified.tif",
+   "H": 317,
+   "W": 418,
+   "body_frac": 0.601104855629179,
+   "n_county": 1,
+   "n_township": 12,
+   "counties": {
+    "桃園市": 0.5325
+   },
+   "how": {
+    "桃園市": "fill"
+   },
+   "ignore_counties": [
+    "新竹市",
+    "新竹縣"
+   ],
+   "undrawn_counties": [
+    "新北市"
+   ],
+   "n_ignore_township": 9,
+   "detail": {
+    "新北市": {
+     "area_frac": 0.134,
+     "cover": 0.067,
+     "outline": null,
+     "vis_frac": 0.105,
+     "state": "undrawn"
+    },
+    "桃園市": {
+     "area_frac": 0.582,
+     "cover": 0.915,
+     "outline": 0.896,
+     "vis_frac": 0.779,
+     "state": "drawn"
+    },
+    "新竹市": {
+     "area_frac": 0.008,
+     "cover": 0.592,
+     "outline": 0.924,
+     "vis_frac": 0.109,
+     "state": "ignore"
+    },
+    "新竹縣": {
+     "area_frac": 0.157,
+     "cover": 0.346,
+     "outline": null,
+     "vis_frac": 0.182,
+     "state": "ignore"
+    }
+   }
+  },
+  {
+   "image": "data_3088_7879.png",
+   "source": "data_3088",
+   "tif": "data_3088_7879_modified.tif",
+   "H": 333,
+   "W": 420,
+   "body_frac": 0.5885027885027885,
+   "n_county": 2,
+   "n_township": 19,
+   "counties": {
+    "桃園市": 0.518,
+    "新竹縣": 0.1648
+   },
+   "how": {
+    "桃園市": "fill",
+    "新竹縣": "outline"
+   },
+   "ignore_counties": [
+    "新竹市"
+   ],
+   "undrawn_counties": [
+    "新北市"
+   ],
+   "n_ignore_township": 2,
+   "detail": {
+    "新北市": {
+     "area_frac": 0.124,
+     "cover": 0.081,
+     "outline": 0.016,
+     "vis_frac": 0.102,
+     "state": "undrawn"
+    },
+    "桃園市": {
+     "area_frac": 0.562,
+     "cover": 0.92,
+     "outline": 0.947,
+     "vis_frac": 0.788,
+     "state": "drawn"
+    },
+    "新竹市": {
+     "area_frac": 0.011,
+     "cover": 0.458,
+     "outline": 0.887,
+     "vis_frac": 0.157,
+     "state": "ignore"
+    },
+    "新竹縣": {
+     "area_frac": 0.165,
+     "cover": 0.317,
+     "outline": 0.859,
+     "vis_frac": 0.199,
+     "state": "drawn"
+    }
+   }
+  },
+  {
+   "image": "data_3088_7880.png",
+   "source": "data_3088",
+   "tif": "data_3088_7880_modified.tif",
+   "H": 325,
+   "W": 440,
+   "body_frac": 0.5972587412587412,
+   "n_county": 1,
+   "n_township": 12,
+   "counties": {
+    "桃園市": 0.5265
+   },
+   "how": {
+    "桃園市": "fill"
+   },
+   "ignore_counties": [
+    "新竹市",
+    "新竹縣"
+   ],
+   "undrawn_counties": [
+    "新北市"
+   ],
+   "n_ignore_township": 9,
+   "detail": {
+    "新北市": {
+     "area_frac": 0.143,
+     "cover": 0.091,
+     "outline": null,
+     "vis_frac": 0.114,
+     "state": "undrawn"
+    },
+    "桃園市": {
+     "area_frac": 0.571,
+     "cover": 0.921,
+     "outline": 0.885,
+     "vis_frac": 0.773,
+     "state": "drawn"
+    },
+    "新竹市": {
+     "area_frac": 0.008,
+     "cover": 0.759,
+     "outline": 1.0,
+     "vis_frac": 0.101,
+     "state": "ignore"
+    },
+    "新竹縣": {
+     "area_frac": 0.15,
+     "cover": 0.345,
+     "outline": null,
+     "vis_frac": 0.175,
+     "state": "ignore"
+    }
+   }
+  },
+  {
+   "image": "data_3088_7881.png",
+   "source": "data_3088",
+   "tif": "data_3088_7881_modified.tif",
+   "H": 319,
+   "W": 409,
+   "body_frac": 0.6179074277042408,
+   "n_county": 1,
+   "n_township": 12,
+   "counties": {
+    "桃園市": 0.5371
+   },
+   "how": {
+    "桃園市": "fill"
+   },
+   "ignore_counties": [
+    "新竹市",
+    "新竹縣"
+   ],
+   "undrawn_counties": [
+    "新北市"
+   ],
+   "n_ignore_township": 9,
+   "detail": {
+    "新北市": {
+     "area_frac": 0.129,
+     "cover": 0.095,
+     "outline": 0.0,
+     "vis_frac": 0.103,
+     "state": "undrawn"
+    },
+    "桃園市": {
+     "area_frac": 0.572,
+     "cover": 0.939,
+     "outline": 0.954,
+     "vis_frac": 0.775,
+     "state": "drawn"
+    },
+    "新竹市": {
+     "area_frac": 0.008,
+     "cover": 0.666,
+     "outline": 1.0,
+     "vis_frac": 0.105,
+     "state": "ignore"
+    },
+    "新竹縣": {
+     "area_frac": 0.153,
+     "cover": 0.345,
+     "outline": null,
+     "vis_frac": 0.179,
+     "state": "ignore"
+    }
+   }
+  },
+  {
+   "image": "data_3089_23879.png",
+   "source": "data_3089",
+   "tif": "data_3089_23879_modified.tif",
+   "H": 351,
+   "W": 422,
+   "body_frac": 0.5491149187831652,
+   "n_county": 1,
+   "n_township": 12,
+   "counties": {
+    "桃園市": 0.4864
+   },
+   "how": {
+    "桃園市": "fill"
+   },
+   "ignore_counties": [
+    "新竹市",
+    "新竹縣"
+   ],
+   "undrawn_counties": [
+    "新北市"
+   ],
+   "n_ignore_township": 11,
+   "detail": {
+    "新北市": {
+     "area_frac": 0.123,
+     "cover": 0.072,
+     "outline": null,
+     "vis_frac": 0.108,
+     "state": "undrawn"
+    },
+    "桃園市": {
+     "area_frac": 0.551,
+     "cover": 0.882,
+     "outline": 0.903,
+     "vis_frac": 0.82,
+     "state": "drawn"
+    },
+    "新竹市": {
+     "area_frac": 0.015,
+     "cover": 0.343,
+     "outline": 0.373,
+     "vis_frac": 0.212,
+     "state": "ignore"
+    },
+    "新竹縣": {
+     "area_frac": 0.196,
+     "cover": 0.244,
+     "outline": 0.38,
+     "vis_frac": 0.252,
+     "state": "ignore"
+    }
+   }
+  },
+  {
+   "image": "data_3127_41055.png",
+   "source": "data_3127",
+   "tif": "data_3127_41055_modified.tif",
+   "H": 447,
+   "W": 672,
+   "body_frac": 0.3226536699691062,
+   "n_county": 1,
+   "n_township": 13,
+   "counties": {
+    "桃園市": 0.212
+   },
+   "how": {
+    "桃園市": "fill"
+   },
+   "ignore_counties": [
+    "基隆市",
+    "臺北市"
+   ],
+   "undrawn_counties": [
+    "宜蘭縣",
+    "新北市",
+    "苗栗縣",
+    "新竹市",
+    "新竹縣"
+   ],
+   "n_ignore_township": 14,
+   "detail": {
+    "宜蘭縣": {
+     "area_frac": 0.09,
+     "cover": 0.186,
+     "outline": 0.02,
+     "vis_frac": 0.236,
+     "state": "undrawn"
+    },
+    "基隆市": {
+     "area_frac": 0.008,
+     "cover": 0.396,
+     "outline": 0.494,
+     "vis_frac": 0.353,
+     "state": "ignore"
+    },
+    "臺北市": {
+     "area_frac": 0.041,
+     "cover": 0.733,
+     "outline": 0.349,
+     "vis_frac": 0.874,
+     "state": "ignore"
+    },
+    "新北市": {
+     "area_frac": 0.219,
+     "cover": 0.11,
+     "outline": 0.186,
+     "vis_frac": 0.606,
+     "state": "undrawn"
+    },
+    "桃園市": {
+     "area_frac": 0.212,
+     "cover": 0.998,
+     "outline": 1.0,
+     "vis_frac": 1.0,
+     "state": "drawn"
+    },
+    "苗栗縣": {
+     "area_frac": 0.056,
+     "cover": 0.141,
+     "outline": 0.135,
+     "vis_frac": 0.175,
+     "state": "undrawn"
+    },
+    "新竹市": {
+     "area_frac": 0.022,
+     "cover": 0.0,
+     "outline": 0.0,
+     "vis_frac": 1.0,
+     "state": "undrawn"
+    },
+    "新竹縣": {
+     "area_frac": 0.192,
+     "cover": 0.071,
+     "outline": 0.088,
+     "vis_frac": 0.782,
+     "state": "undrawn"
+    }
+   }
+  },
+  {
+   "image": "data_3133_1315.png",
+   "source": "data_3133",
+   "tif": "data_3133_1315_modified.tif",
+   "H": 327,
+   "W": 504,
+   "body_frac": 0.5334207077326344,
+   "n_county": 1,
+   "n_township": 12,
+   "counties": {
+    "桃園市": 0.4149
+   },
+   "how": {
+    "桃園市": "fill"
+   },
+   "ignore_counties": [
+    "新北市",
+    "新竹市",
+    "新竹縣"
+   ],
+   "undrawn_counties": [
+    "臺北市"
+   ],
+   "n_ignore_township": 27,
+   "detail": {
+    "臺北市": {
+     "area_frac": 0.005,
+     "cover": 0.059,
+     "outline": 0.121,
+     "vis_frac": 0.037,
+     "state": "undrawn"
+    },
+    "新北市": {
+     "area_frac": 0.226,
+     "cover": 0.35,
+     "outline": 0.168,
+     "vis_frac": 0.233,
+     "state": "ignore"
+    },
+    "桃園市": {
+     "area_frac": 0.453,
+     "cover": 0.908,
+     "outline": 0.993,
+     "vis_frac": 0.793,
+     "state": "drawn"
+    },
+    "新竹市": {
+     "area_frac": 0.016,
+     "cover": 0.304,
+     "outline": 0.46,
+     "vis_frac": 0.28,
+     "state": "ignore"
+    },
+    "新竹縣": {
+     "area_frac": 0.141,
+     "cover": 0.109,
+     "outline": 0.426,
+     "vis_frac": 0.213,
+     "state": "ignore"
+    }
+   }
+  },
+  {
+   "image": "data_3251_11347.png",
+   "source": "data_3251",
+   "tif": "data_3251_11347_modified.tif",
+   "H": 589,
+   "W": 629,
+   "body_frac": 0.546791873267455,
+   "n_county": 1,
+   "n_township": 13,
+   "counties": {
+    "南投縣": 0.4854
+   },
+   "how": {
+    "南投縣": "fill"
+   },
+   "ignore_counties": [
+    "臺東縣"
+   ],
+   "undrawn_counties": [
+    "彰化縣",
+    "雲林縣",
+    "臺中市",
+    "嘉義縣",
+    "高雄市",
+    "花蓮縣"
+   ],
+   "n_ignore_township": 1,
+   "detail": {
+    "彰化縣": {
+     "area_frac": 0.023,
+     "cover": 0.105,
+     "outline": 0.0,
+     "vis_frac": 0.156,
+     "state": "undrawn"
+    },
+    "南投縣": {
+     "area_frac": 0.485,
+     "cover": 1.0,
+     "outline": 1.0,
+     "vis_frac": 1.0,
+     "state": "drawn"
+    },
+    "雲林縣": {
+     "area_frac": 0.022,
+     "cover": 0.066,
+     "outline": 0.0,
+     "vis_frac": 0.132,
+     "state": "undrawn"
+    },
+    "臺中市": {
+     "area_frac": 0.139,
+     "cover": 0.121,
+     "outline": 0.0,
+     "vis_frac": 0.523,
+     "state": "undrawn"
+    },
+    "嘉義縣": {
+     "area_frac": 0.056,
+     "cover": 0.091,
+     "outline": 0.0,
+     "vis_frac": 0.245,
+     "state": "undrawn"
+    },
+    "高雄市": {
+     "area_frac": 0.006,
+     "cover": 0.071,
+     "outline": 0.0,
+     "vis_frac": 0.016,
+     "state": "undrawn"
+    },
+    "臺東縣": {
+     "area_frac": 0.001,
+     "cover": 0.0,
+     "outline": null,
+     "vis_frac": 0.002,
+     "state": "ignore"
+    },
+    "花蓮縣": {
+     "area_frac": 0.268,
+     "cover": 0.132,
+     "outline": 0.0,
+     "vis_frac": 0.491,
+     "state": "undrawn"
+    }
+   }
+  },
+  {
+   "image": "data_3257_34242.png",
+   "source": "data_3257",
+   "tif": "data_3257_34242_modified.tif",
+   "H": 709,
+   "W": 740,
+   "body_frac": 0.5155033736133877,
+   "n_county": 1,
+   "n_township": 13,
+   "counties": {
+    "南投縣": 0.4749
+   },
+   "how": {
+    "南投縣": "fill"
+   },
+   "ignore_counties": [
+    "臺東縣"
+   ],
+   "undrawn_counties": [
+    "彰化縣",
+    "雲林縣",
+    "臺中市",
+    "嘉義縣",
+    "高雄市",
+    "花蓮縣"
+   ],
+   "n_ignore_township": 1,
+   "detail": {
+    "彰化縣": {
+     "area_frac": 0.032,
+     "cover": 0.079,
+     "outline": 0.008,
+     "vis_frac": 0.22,
+     "state": "undrawn"
+    },
+    "南投縣": {
+     "area_frac": 0.476,
+     "cover": 0.998,
+     "outline": 1.0,
+     "vis_frac": 1.0,
+     "state": "drawn"
+    },
+    "雲林縣": {
+     "area_frac": 0.028,
+     "cover": 0.056,
+     "outline": 0.0,
+     "vis_frac": 0.17,
+     "state": "undrawn"
+    },
+    "臺中市": {
+     "area_frac": 0.142,
+     "cover": 0.096,
+     "outline": 0.004,
+     "vis_frac": 0.543,
+     "state": "undrawn"
+    },
+    "嘉義縣": {
+     "area_frac": 0.067,
+     "cover": 0.098,
+     "outline": 0.071,
+     "vis_frac": 0.295,
+     "state": "undrawn"
+    },
+    "高雄市": {
+     "area_frac": 0.009,
+     "cover": 0.042,
+     "outline": 0.161,
+     "vis_frac": 0.027,
+     "state": "undrawn"
+    },
+    "臺東縣": {
+     "area_frac": 0.001,
+     "cover": 0.0,
+     "outline": 0.0,
+     "vis_frac": 0.002,
+     "state": "ignore"
+    },
+    "花蓮縣": {
+     "area_frac": 0.246,
+     "cover": 0.065,
+     "outline": 0.0,
+     "vis_frac": 0.46,
+     "state": "undrawn"
+    }
+   }
+  },
+  {
+   "image": "data_3263_29465.png",
+   "source": "data_3263",
+   "tif": "data_3263_29465_modified.tif",
+   "H": 835,
+   "W": 834,
+   "body_frac": 0.5605551486954149,
+   "n_county": 1,
+   "n_township": 13,
+   "counties": {
+    "南投縣": 0.5116
+   },
+   "how": {
+    "南投縣": "fill"
+   },
+   "ignore_counties": [],
+   "undrawn_counties": [
+    "彰化縣",
+    "雲林縣",
+    "臺中市",
+    "嘉義縣",
+    "高雄市",
+    "花蓮縣"
+   ],
+   "n_ignore_township": 0,
+   "detail": {
+    "彰化縣": {
+     "area_frac": 0.026,
+     "cover": 0.067,
+     "outline": 0.0,
+     "vis_frac": 0.164,
+     "state": "undrawn"
+    },
+    "南投縣": {
+     "area_frac": 0.512,
+     "cover": 1.0,
+     "outline": 1.0,
+     "vis_frac": 1.0,
+     "state": "drawn"
+    },
+    "雲林縣": {
+     "area_frac": 0.024,
+     "cover": 0.063,
+     "outline": 0.0,
+     "vis_frac": 0.137,
+     "state": "undrawn"
+    },
+    "臺中市": {
+     "area_frac": 0.158,
+     "cover": 0.037,
+     "outline": 0.0,
+     "vis_frac": 0.562,
+     "state": "undrawn"
+    },
+    "嘉義縣": {
+     "area_frac": 0.059,
+     "cover": 0.114,
+     "outline": 0.076,
+     "vis_frac": 0.242,
+     "state": "undrawn"
+    },
+    "高雄市": {
+     "area_frac": 0.005,
+     "cover": 0.047,
+     "outline": 0.286,
+     "vis_frac": 0.014,
+     "state": "undrawn"
+    },
+    "花蓮縣": {
+     "area_frac": 0.217,
+     "cover": 0.152,
+     "outline": 0.0,
+     "vis_frac": 0.378,
+     "state": "undrawn"
+    }
+   }
+  },
+  {
+   "image": "data_3354_1192.png",
+   "source": "data_3354",
+   "tif": "data_3354_1192_modified.tif",
+   "H": 865,
+   "W": 944,
+   "body_frac": 0.4555978740080337,
+   "n_county": 1,
+   "n_township": 3,
+   "counties": {
+    "新竹市": 0.3863
+   },
+   "how": {
+    "新竹市": "fill"
+   },
+   "ignore_counties": [
+    "苗栗縣",
+    "新竹縣"
+   ],
+   "undrawn_counties": [],
+   "n_ignore_township": 10,
+   "detail": {
+    "苗栗縣": {
+     "area_frac": 0.061,
+     "cover": 0.078,
+     "outline": 0.434,
+     "vis_frac": 0.011,
+     "state": "ignore"
+    },
+    "新竹市": {
+     "area_frac": 0.389,
+     "cover": 0.992,
+     "outline": 1.0,
+     "vis_frac": 1.0,
+     "state": "drawn"
+    },
+    "新竹縣": {
+     "area_frac": 0.403,
+     "cover": 0.142,
+     "outline": 0.417,
+     "vis_frac": 0.091,
+     "state": "ignore"
+    }
+   }
+  },
+  {
+   "image": "data_3726_34955.png",
+   "source": "data_3726",
+   "tif": "data_3726_34955_modified.tif",
+   "H": 656,
+   "W": 683,
+   "body_frac": 0.8974127772024426,
+   "n_county": 5,
+   "n_township": 52,
+   "counties": {
+    "宜蘭縣": 0.0912,
+    "基隆市": 0.0198,
+    "臺北市": 0.0392,
+    "新北市": 0.2994,
+    "桃園市": 0.0937
+   },
+   "how": {
+    "宜蘭縣": "fill",
+    "基隆市": "fill",
+    "臺北市": "fill",
+    "新北市": "fill",
+    "桃園市": "fill"
+   },
+   "ignore_counties": [
+    "新竹縣"
+   ],
+   "undrawn_counties": [],
+   "n_ignore_township": 16,
+   "detail": {
+    "宜蘭縣": {
+     "area_frac": 0.095,
+     "cover": 0.922,
+     "outline": 0.965,
+     "vis_frac": 0.3,
+     "state": "drawn"
+    },
+    "基隆市": {
+     "area_frac": 0.02,
+     "cover": 1.0,
+     "outline": 1.0,
+     "vis_frac": 0.991,
+     "state": "drawn"
+    },
+    "臺北市": {
+     "area_frac": 0.039,
+     "cover": 1.0,
+     "outline": null,
+     "vis_frac": 1.0,
+     "state": "drawn"
+    },
+    "新北市": {
+     "area_frac": 0.299,
+     "cover": 1.0,
+     "outline": 1.0,
+     "vis_frac": 1.0,
+     "state": "drawn"
+    },
+    "桃園市": {
+     "area_frac": 0.094,
+     "cover": 0.978,
+     "outline": null,
+     "vis_frac": 0.532,
+     "state": "drawn"
+    },
+    "新竹縣": {
+     "area_frac": 0.016,
+     "cover": 0.882,
+     "outline": null,
+     "vis_frac": 0.078,
+     "state": "ignore"
+    }
+   }
+  },
+  {
+   "image": "data_3932_5154.png",
+   "source": "data_3932",
+   "tif": "data_3932_5154_modified.tif",
+   "H": 450,
+   "W": 518,
+   "body_frac": 0.32485628485628487,
+   "n_county": 1,
+   "n_township": 12,
+   "counties": {
+    "桃園市": 0.2854
+   },
+   "how": {
+    "桃園市": "fill"
+   },
+   "ignore_counties": [],
+   "undrawn_counties": [
+    "宜蘭縣",
+    "臺北市",
+    "新北市",
+    "苗栗縣",
+    "新竹市",
+    "新竹縣"
+   ],
+   "n_ignore_township": 0,
+   "detail": {
+    "宜蘭縣": {
+     "area_frac": 0.015,
+     "cover": 0.0,
+     "outline": null,
+     "vis_frac": 0.027,
+     "state": "undrawn"
+    },
+    "臺北市": {
+     "area_frac": 0.004,
+     "cover": 0.0,
+     "outline": 0.0,
+     "vis_frac": 0.053,
+     "state": "undrawn"
+    },
+    "新北市": {
+     "area_frac": 0.141,
+     "cover": 0.059,
+     "outline": 0.039,
+     "vis_frac": 0.27,
+     "state": "undrawn"
+    },
+    "桃園市": {
+     "area_frac": 0.308,
+     "cover": 0.923,
+     "outline": 0.982,
+     "vis_frac": 1.0,
+     "state": "drawn"
+    },
+    "苗栗縣": {
+     "area_frac": 0.063,
+     "cover": 0.0,
+     "outline": 0.0,
+     "vis_frac": 0.137,
+     "state": "undrawn"
+    },
+    "新竹市": {
+     "area_frac": 0.031,
+     "cover": 0.0,
+     "outline": 0.0,
+     "vis_frac": 1.0,
+     "state": "undrawn"
+    },
+    "新竹縣": {
+     "area_frac": 0.266,
+     "cover": 0.024,
+     "outline": 0.0,
+     "vis_frac": 0.745,
+     "state": "undrawn"
+    }
+   }
+  },
+  {
+   "image": "data_5107_10357.png",
+   "source": "data_5107",
+   "tif": "data_5107_10357_modified.tif",
+   "H": 478,
+   "W": 729,
+   "body_frac": 0.6818103552180725,
+   "n_county": 4,
+   "n_township": 61,
+   "counties": {
+    "彰化縣": 0.1264,
+    "南投縣": 0.1366,
+    "臺中市": 0.2159,
+    "苗栗縣": 0.1099
+   },
+   "how": {
+    "彰化縣": "fill",
+    "南投縣": "fill",
+    "臺中市": "fill",
+    "苗栗縣": "fill"
+   },
+   "ignore_counties": [
+    "雲林縣",
+    "新竹縣"
+   ],
+   "undrawn_counties": [],
+   "n_ignore_township": 15,
+   "detail": {
+    "彰化縣": {
+     "area_frac": 0.135,
+     "cover": 0.934,
+     "outline": 0.932,
+     "vis_frac": 0.823,
+     "state": "drawn"
+    },
+    "南投縣": {
+     "area_frac": 0.148,
+     "cover": 0.923,
+     "outline": null,
+     "vis_frac": 0.274,
+     "state": "drawn"
+    },
+    "雲林縣": {
+     "area_frac": 0.0,
+     "cover": 0.0,
+     "outline": null,
+     "vis_frac": 0.0,
+     "state": "ignore"
+    },
+    "臺中市": {
+     "area_frac": 0.217,
+     "cover": 0.993,
+     "outline": 1.0,
+     "vis_frac": 0.734,
+     "state": "drawn"
+    },
+    "苗栗縣": {
+     "area_frac": 0.127,
+     "cover": 0.858,
+     "outline": 0.603,
+     "vis_frac": 0.524,
+     "state": "drawn"
+    },
+    "新竹縣": {
+     "area_frac": 0.001,
+     "cover": 0.0,
+     "outline": null,
+     "vis_frac": 0.003,
+     "state": "ignore"
+    }
+   }
+  },
+  {
+   "image": "data_5578_33629.png",
+   "source": "data_5578",
+   "tif": "data_5578_33629_modified.tif",
+   "H": 467,
+   "W": 602,
+   "body_frac": 0.8841620010386506,
+   "n_county": 3,
+   "n_township": 35,
+   "counties": {
+    "基隆市": 0.0757,
+    "臺北市": 0.2587,
+    "新北市": 0.523
+   },
+   "how": {
+    "基隆市": "fill",
+    "臺北市": "fill",
+    "新北市": "fill"
+   },
+   "ignore_counties": [
+    "桃園市"
+   ],
+   "undrawn_counties": [],
+   "n_ignore_township": 5,
+   "detail": {
+    "基隆市": {
+     "area_frac": 0.076,
+     "cover": 0.986,
+     "outline": 1.0,
+     "vis_frac": 0.574,
+     "state": "drawn"
+    },
+    "臺北市": {
+     "area_frac": 0.259,
+     "cover": 1.0,
+     "outline": null,
+     "vis_frac": 1.0,
+     "state": "drawn"
+    },
+    "新北市": {
+     "area_frac": 0.603,
+     "cover": 0.838,
+     "outline": 0.943,
+     "vis_frac": 0.304,
+     "state": "drawn"
+    },
+    "桃園市": {
+     "area_frac": 0.012,
+     "cover": 0.681,
+     "outline": null,
+     "vis_frac": 0.01,
+     "state": "ignore"
+    }
+   }
+  },
+  {
+   "image": "data_5579_19288.png",
+   "source": "data_5579",
+   "tif": "data_5579_19288_modified.tif",
+   "H": 475,
+   "W": 601,
+   "body_frac": 0.9275908573430248,
+   "n_county": 3,
+   "n_township": 36,
+   "counties": {
+    "基隆市": 0.0733,
+    "臺北市": 0.2586,
+    "新北市": 0.558
+   },
+   "how": {
+    "基隆市": "fill",
+    "臺北市": "fill",
+    "新北市": "fill"
+   },
+   "ignore_counties": [
+    "桃園市"
+   ],
+   "undrawn_counties": [],
+   "n_ignore_township": 4,
+   "detail": {
+    "基隆市": {
+     "area_frac": 0.073,
+     "cover": 0.99,
+     "outline": 1.0,
+     "vis_frac": 0.556,
+     "state": "drawn"
+    },
+    "臺北市": {
+     "area_frac": 0.259,
+     "cover": 1.0,
+     "outline": null,
+     "vis_frac": 1.0,
+     "state": "drawn"
+    },
+    "新北市": {
+     "area_frac": 0.608,
+     "cover": 0.904,
+     "outline": 0.991,
+     "vis_frac": 0.307,
+     "state": "drawn"
+    },
+    "桃園市": {
+     "area_frac": 0.011,
+     "cover": 0.61,
+     "outline": null,
+     "vis_frac": 0.01,
+     "state": "ignore"
+    }
+   }
+  },
+  {
+   "image": "data_5579_19289.png",
+   "source": "data_5579",
+   "tif": "data_5579_19289_modified.tif",
+   "H": 482,
+   "W": 601,
+   "body_frac": 0.867720465890183,
+   "n_county": 3,
+   "n_township": 35,
+   "counties": {
+    "基隆市": 0.0728,
+    "臺北市": 0.2534,
+    "新北市": 0.5159
+   },
+   "how": {
+    "基隆市": "fill",
+    "臺北市": "fill",
+    "新北市": "fill"
+   },
+   "ignore_counties": [
+    "桃園市"
+   ],
+   "undrawn_counties": [],
+   "n_ignore_township": 5,
+   "detail": {
+    "基隆市": {
+     "area_frac": 0.073,
+     "cover": 0.99,
+     "outline": 1.0,
+     "vis_frac": 0.563,
+     "state": "drawn"
+    },
+    "臺北市": {
+     "area_frac": 0.253,
+     "cover": 1.0,
+     "outline": null,
+     "vis_frac": 1.0,
+     "state": "drawn"
+    },
+    "新北市": {
+     "area_frac": 0.608,
+     "cover": 0.815,
+     "outline": 0.938,
+     "vis_frac": 0.314,
+     "state": "drawn"
+    },
+    "桃園市": {
+     "area_frac": 0.011,
+     "cover": 0.616,
+     "outline": null,
+     "vis_frac": 0.01,
+     "state": "ignore"
+    }
+   }
+  },
+  {
+   "image": "data_5607_34143.png",
+   "source": "data_5607",
+   "tif": "data_5607_34143_modified.tif",
+   "H": 641,
+   "W": 907,
+   "body_frac": 0.25217454122641203,
+   "n_county": 1,
+   "n_township": 10,
+   "counties": {
+    "臺北市": 0.0914
+   },
+   "how": {
+    "臺北市": "fill"
+   },
+   "ignore_counties": [
+    "宜蘭縣",
+    "新北市"
+   ],
+   "undrawn_counties": [
+    "基隆市",
+    "桃園市"
+   ],
+   "n_ignore_township": 32,
+   "detail": {
+    "宜蘭縣": {
+     "area_frac": 0.014,
+     "cover": 0.135,
+     "outline": 0.368,
+     "vis_frac": 0.019,
+     "state": "ignore"
+    },
+    "基隆市": {
+     "area_frac": 0.046,
+     "cover": 0.006,
+     "outline": 0.111,
+     "vis_frac": 0.991,
+     "state": "undrawn"
+    },
+    "臺北市": {
+     "area_frac": 0.091,
+     "cover": 0.999,
+     "outline": 0.972,
+     "vis_frac": 1.0,
+     "state": "drawn"
+    },
+    "新北市": {
+     "area_frac": 0.507,
+     "cover": 0.252,
+     "outline": 0.225,
+     "vis_frac": 0.724,
+     "state": "ignore"
+    },
+    "桃園市": {
+     "area_frac": 0.171,
+     "cover": 0.115,
+     "outline": 0.233,
+     "vis_frac": 0.415,
+     "state": "undrawn"
+    }
+   }
+  },
+  {
+   "image": "data_5664_8070.png",
+   "source": "data_5664",
+   "tif": "data_5664_8070_modified.tif",
+   "H": 691,
+   "W": 832,
+   "body_frac": 0.338947525882222,
+   "n_county": 1,
+   "n_township": 7,
+   "counties": {
+    "基隆市": 0.2403
+   },
+   "how": {
+    "基隆市": "fill"
+   },
+   "ignore_counties": [
+    "臺北市",
+    "新北市"
+   ],
+   "undrawn_counties": [],
+   "n_ignore_township": 12,
+   "detail": {
+    "基隆市": {
+     "area_frac": 0.241,
+     "cover": 0.996,
+     "outline": 0.983,
+     "vis_frac": 0.989,
+     "state": "drawn"
+    },
+    "臺北市": {
+     "area_frac": 0.06,
+     "cover": 0.098,
+     "outline": 0.336,
+     "vis_frac": 0.125,
+     "state": "ignore"
+    },
+    "新北市": {
+     "area_frac": 0.589,
+     "cover": 0.141,
+     "outline": 0.302,
+     "vis_frac": 0.161,
+     "state": "ignore"
+    }
+   }
+  },
+  {
+   "image": "data_5980_40539.png",
+   "source": "data_5980",
+   "tif": "data_5980_40539_modified.tif",
+   "H": 548,
+   "W": 566,
+   "body_frac": 0.9604440174357123,
+   "n_county": 8,
+   "n_township": 49,
+   "counties": {
+    "雲林縣": 0.0094,
+    "屏東縣": 0.0596,
+    "臺南市": 0.0482,
+    "嘉義縣": 0.0418,
+    "高雄市": 0.0639,
+    "臺東縣": 0.0757,
+    "花蓮縣": 0.0419,
+    "澎湖縣": 0.0021
+   },
+   "how": {
+    "雲林縣": "fill",
+    "屏東縣": "fill",
+    "臺南市": "fill",
+    "嘉義縣": "fill",
+    "高雄市": "fill",
+    "臺東縣": "fill",
+    "花蓮縣": "fill",
+    "澎湖縣": "fill"
+   },
+   "ignore_counties": [
+    "南投縣",
+    "嘉義市"
+   ],
+   "undrawn_counties": [],
+   "n_ignore_township": 118,
+   "detail": {
+    "南投縣": {
+     "area_frac": 0.017,
+     "cover": 0.89,
+     "outline": null,
+     "vis_frac": 0.189,
+     "state": "ignore"
+    },
+    "雲林縣": {
+     "area_frac": 0.01,
+     "cover": 0.807,
+     "outline": 1.0,
+     "vis_frac": 0.351,
+     "state": "drawn"
+    },
+    "屏東縣": {
+     "area_frac": 0.06,
+     "cover": 1.0,
+     "outline": 1.0,
+     "vis_frac": 1.0,
+     "state": "drawn"
+    },
+    "臺南市": {
+     "area_frac": 0.048,
+     "cover": 1.0,
+     "outline": 1.0,
+     "vis_frac": 1.0,
+     "state": "drawn"
+    },
+    "嘉義市": {
+     "area_frac": 0.001,
+     "cover": 1.0,
+     "outline": null,
+     "vis_frac": 1.0,
+     "state": "ignore"
+    },
+    "嘉義縣": {
+     "area_frac": 0.042,
+     "cover": 1.0,
+     "outline": 1.0,
+     "vis_frac": 1.0,
+     "state": "drawn"
+    },
+    "高雄市": {
+     "area_frac": 0.064,
+     "cover": 1.0,
+     "outline": 1.0,
+     "vis_frac": 0.999,
+     "state": "drawn"
+    },
+    "臺東縣": {
+     "area_frac": 0.076,
+     "cover": 0.999,
+     "outline": 1.0,
+     "vis_frac": 0.993,
+     "state": "drawn"
+    },
+    "花蓮縣": {
+     "area_frac": 0.042,
+     "cover": 0.985,
+     "outline": 1.0,
+     "vis_frac": 0.424,
+     "state": "drawn"
+    },
+    "澎湖縣": {
+     "area_frac": 0.002,
+     "cover": 0.891,
+     "outline": 1.0,
+     "vis_frac": 0.796,
+     "state": "drawn"
+    }
+   }
+  },
+  {
+   "image": "data_6794_37735.png",
+   "source": "data_6794",
+   "tif": "data_6794_37735_modified.tif",
+   "H": 529,
+   "W": 671,
+   "body_frac": 0.3939328204102446,
+   "n_county": 1,
+   "n_township": 29,
+   "counties": {
+    "高雄市": 0.2576
+   },
+   "how": {
+    "高雄市": "fill"
+   },
+   "ignore_counties": [
+    "臺南市"
+   ],
+   "undrawn_counties": [
+    "屏東縣",
+    "嘉義縣",
+    "臺東縣",
+    "花蓮縣"
+   ],
+   "n_ignore_township": 44,
+   "detail": {
+    "屏東縣": {
+     "area_frac": 0.17,
+     "cover": 0.054,
+     "outline": 0.0,
+     "vis_frac": 0.599,
+     "state": "undrawn"
+    },
+    "臺南市": {
+     "area_frac": 0.168,
+     "cover": 0.473,
+     "outline": 0.0,
+     "vis_frac": 0.731,
+     "state": "ignore"
+    },
+    "嘉義縣": {
+     "area_frac": 0.007,
+     "cover": 0.041,
+     "outline": 0.0,
+     "vis_frac": 0.037,
+     "state": "undrawn"
+    },
+    "高雄市": {
+     "area_frac": 0.258,
+     "cover": 0.995,
+     "outline": 1.0,
+     "vis_frac": 0.848,
+     "state": "drawn"
+    },
+    "臺東縣": {
+     "area_frac": 0.26,
+     "cover": 0.097,
+     "outline": 0.12,
+     "vis_frac": 0.718,
+     "state": "undrawn"
+    },
+    "花蓮縣": {
+     "area_frac": 0.008,
+     "cover": 0.109,
+     "outline": 0.037,
+     "vis_frac": 0.017,
+     "state": "undrawn"
+    }
+   }
+  },
+  {
+   "image": "data_6868_31227.png",
+   "source": "data_6868",
+   "tif": "data_6868_31227_modified.tif",
+   "H": 517,
+   "W": 535,
+   "body_frac": 0.4084419458052387,
+   "n_county": 1,
+   "n_township": 13,
+   "counties": {
+    "南投縣": 0.2607
+   },
+   "how": {
+    "南投縣": "fill"
+   },
+   "ignore_counties": [
+    "宜蘭縣",
+    "彰化縣",
+    "臺中市",
+    "臺南市",
+    "苗栗縣",
+    "高雄市",
+    "花蓮縣",
+    "新竹縣"
+   ],
+   "undrawn_counties": [
+    "雲林縣",
+    "嘉義市",
+    "嘉義縣",
+    "臺東縣"
+   ],
+   "n_ignore_township": 85,
+   "detail": {
+    "宜蘭縣": {
+     "area_frac": 0.014,
+     "cover": 0.447,
+     "outline": 0.265,
+     "vis_frac": 0.103,
+     "state": "ignore"
+    },
+    "彰化縣": {
+     "area_frac": 0.066,
+     "cover": 0.256,
+     "outline": 0.446,
+     "vis_frac": 0.835,
+     "state": "ignore"
+    },
+    "南投縣": {
+     "area_frac": 0.261,
+     "cover": 1.0,
+     "outline": 1.0,
+     "vis_frac": 1.0,
+     "state": "drawn"
+    },
+    "雲林縣": {
+     "area_frac": 0.043,
+     "cover": 0.159,
+     "outline": 0.144,
+     "vis_frac": 0.487,
+     "state": "undrawn"
+    },
+    "臺中市": {
+     "area_frac": 0.143,
+     "cover": 0.159,
+     "outline": 0.388,
+     "vis_frac": 1.0,
+     "state": "ignore"
+    },
+    "臺南市": {
+     "area_frac": 0.013,
+     "cover": 0.373,
+     "outline": 0.398,
+     "vis_frac": 0.088,
+     "state": "ignore"
+    },
+    "苗栗縣": {
+     "area_frac": 0.049,
+     "cover": 0.275,
+     "outline": 0.181,
+     "vis_frac": 0.421,
+     "state": "ignore"
+    },
+    "嘉義市": {
+     "area_frac": 0.004,
+     "cover": 0.162,
+     "outline": 0.296,
+     "vis_frac": 1.0,
+     "state": "undrawn"
+    },
+    "嘉義縣": {
+     "area_frac": 0.086,
+     "cover": 0.18,
+     "outline": 0.297,
+     "vis_frac": 0.698,
+     "state": "undrawn"
+    },
+    "高雄市": {
+     "area_frac": 0.026,
+     "cover": 0.267,
+     "outline": 0.406,
+     "vis_frac": 0.137,
+     "state": "ignore"
+    },
+    "臺東縣": {
+     "area_frac": 0.007,
+     "cover": 0.194,
+     "outline": 0.239,
+     "vis_frac": 0.031,
+     "state": "undrawn"
+    },
+    "花蓮縣": {
+     "area_frac": 0.233,
+     "cover": 0.117,
+     "outline": 0.348,
+     "vis_frac": 0.797,
+     "state": "ignore"
+    },
+    "新竹縣": {
+     "area_frac": 0.001,
+     "cover": 0.293,
+     "outline": null,
+     "vis_frac": 0.009,
+     "state": "ignore"
+    }
+   }
+  },
+  {
+   "image": "data_6910_37350.png",
+   "source": "data_6910",
+   "tif": "data_6910_37350_modified.tif",
+   "H": 495,
+   "W": 832,
+   "body_frac": 0.48817016317016315,
+   "n_county": 1,
+   "n_township": 20,
+   "counties": {
+    "雲林縣": 0.4556
+   },
+   "how": {
+    "雲林縣": "fill"
+   },
+   "ignore_counties": [
+    "嘉義市",
+    "嘉義縣"
+   ],
+   "undrawn_counties": [
+    "彰化縣",
+    "南投縣"
+   ],
+   "n_ignore_township": 14,
+   "detail": {
+    "彰化縣": {
+     "area_frac": 0.106,
+     "cover": 0.039,
+     "outline": 0.0,
+     "vis_frac": 0.247,
+     "state": "undrawn"
+    },
+    "南投縣": {
+     "area_frac": 0.112,
+     "cover": 0.036,
+     "outline": 0.015,
+     "vis_frac": 0.079,
+     "state": "undrawn"
+    },
+    "雲林縣": {
+     "area_frac": 0.473,
+     "cover": 0.962,
+     "outline": 0.786,
+     "vis_frac": 0.985,
+     "state": "drawn"
+    },
+    "嘉義市": {
+     "area_frac": 0.007,
+     "cover": 0.114,
+     "outline": 0.487,
+     "vis_frac": 0.332,
+     "state": "ignore"
+    },
+    "嘉義縣": {
+     "area_frac": 0.21,
+     "cover": 0.08,
+     "outline": 0.364,
+     "vis_frac": 0.314,
+     "state": "ignore"
+    }
+   }
+  },
+  {
+   "image": "data_6928_17773.png",
+   "source": "data_6928",
+   "tif": "data_6928_17773_modified.tif",
+   "H": 467,
+   "W": 736,
+   "body_frac": 0.49570570710362166,
+   "n_county": 1,
+   "n_township": 20,
+   "counties": {
+    "雲林縣": 0.4437
+   },
+   "how": {
+    "雲林縣": "fill"
+   },
+   "ignore_counties": [],
+   "undrawn_counties": [
+    "彰化縣",
+    "南投縣",
+    "嘉義市",
+    "嘉義縣"
+   ],
+   "n_ignore_township": 0,
+   "detail": {
+    "彰化縣": {
+     "area_frac": 0.146,
+     "cover": 0.023,
+     "outline": 0.077,
+     "vis_frac": 0.355,
+     "state": "undrawn"
+    },
+    "南投縣": {
+     "area_frac": 0.118,
+     "cover": 0.094,
+     "outline": 0.02,
+     "vis_frac": 0.088,
+     "state": "undrawn"
+    },
+    "雲林縣": {
+     "area_frac": 0.453,
+     "cover": 0.978,
+     "outline": 0.818,
+     "vis_frac": 0.985,
+     "state": "drawn"
+    },
+    "嘉義市": {
+     "area_frac": 0.003,
+     "cover": 0.0,
+     "outline": 0.0,
+     "vis_frac": 0.149,
+     "state": "undrawn"
+    },
+    "嘉義縣": {
+     "area_frac": 0.181,
+     "cover": 0.093,
+     "outline": 0.035,
+     "vis_frac": 0.282,
+     "state": "undrawn"
+    }
+   }
+  },
+  {
+   "image": "data_7077_40192.png",
+   "source": "data_7077",
+   "tif": "data_7077_40192_modified.tif",
+   "H": 421,
+   "W": 351,
+   "body_frac": 0.4774414465625867,
+   "n_county": 1,
+   "n_township": 12,
+   "counties": {
+    "臺北市": 0.4334
+   },
+   "how": {
+    "臺北市": "fill"
+   },
+   "ignore_counties": [],
+   "undrawn_counties": [
+    "基隆市",
+    "新北市"
+   ],
+   "n_ignore_township": 0,
+   "detail": {
+    "基隆市": {
+     "area_frac": 0.024,
+     "cover": 0.0,
+     "outline": 0.0,
+     "vis_frac": 0.109,
+     "state": "undrawn"
+    },
+    "臺北市": {
+     "area_frac": 0.433,
+     "cover": 0.999,
+     "outline": 1.0,
+     "vis_frac": 1.0,
+     "state": "drawn"
+    },
+    "新北市": {
+     "area_frac": 0.541,
+     "cover": 0.082,
+     "outline": 0.0,
+     "vis_frac": 0.163,
+     "state": "undrawn"
+    }
+   }
+  },
+  {
+   "image": "data_7179_21435.png",
+   "source": "data_7179",
+   "tif": "data_7179_21435_modified.tif",
+   "H": 479,
+   "W": 679,
+   "body_frac": 0.2103332605667797,
+   "n_county": 1,
+   "n_township": 16,
+   "counties": {
+    "高雄市": 0.1337
+   },
+   "how": {
+    "高雄市": "fill"
+   },
+   "ignore_counties": [
+    "屏東縣"
+   ],
+   "undrawn_counties": [
+    "南投縣",
+    "雲林縣",
+    "臺南市",
+    "嘉義市",
+    "嘉義縣",
+    "臺東縣",
+    "花蓮縣"
+   ],
+   "n_ignore_township": 48,
+   "detail": {
+    "南投縣": {
+     "area_frac": 0.016,
+     "cover": 0.176,
+     "outline": 0.162,
+     "vis_frac": 0.086,
+     "state": "undrawn"
+    },
+    "雲林縣": {
+     "area_frac": 0.005,
+     "cover": 0.059,
+     "outline": 0.072,
+     "vis_frac": 0.087,
+     "state": "undrawn"
+    },
+    "屏東縣": {
+     "area_frac": 0.083,
+     "cover": 0.161,
+     "outline": 0.402,
+     "vis_frac": 0.662,
+     "state": "ignore"
+    },
+    "臺南市": {
+     "area_frac": 0.101,
+     "cover": 0.05,
+     "outline": 0.069,
+     "vis_frac": 1.0,
+     "state": "undrawn"
+    },
+    "嘉義市": {
+     "area_frac": 0.003,
+     "cover": 0.0,
+     "outline": 0.0,
+     "vis_frac": 1.0,
+     "state": "undrawn"
+    },
+    "嘉義縣": {
+     "area_frac": 0.081,
+     "cover": 0.085,
+     "outline": 0.084,
+     "vis_frac": 0.925,
+     "state": "undrawn"
+    },
+    "高雄市": {
+     "area_frac": 0.134,
+     "cover": 0.999,
+     "outline": 0.989,
+     "vis_frac": 0.999,
+     "state": "drawn"
+    },
+    "臺東縣": {
+     "area_frac": 0.147,
+     "cover": 0.091,
+     "outline": 0.182,
+     "vis_frac": 0.922,
+     "state": "undrawn"
+    },
+    "花蓮縣": {
+     "area_frac": 0.072,
+     "cover": 0.041,
+     "outline": 0.034,
+     "vis_frac": 0.348,
+     "state": "undrawn"
+    }
+   }
+  },
+  {
+   "image": "kaoshung.png",
+   "source": "kaoshung",
+   "tif": "kaoshung_modified.tif",
+   "H": 820,
+   "W": 696,
+   "body_frac": 0.32411164844407064,
+   "n_county": 1,
+   "n_township": 29,
+   "counties": {
+    "高雄市": 0.2877
+   },
+   "how": {
+    "高雄市": "fill"
+   },
+   "ignore_counties": [
+    "花蓮縣"
+   ],
+   "undrawn_counties": [
+    "南投縣",
+    "屏東縣",
+    "臺南市",
+    "嘉義市",
+    "嘉義縣",
+    "臺東縣"
+   ],
+   "n_ignore_township": 10,
+   "detail": {
+    "南投縣": {
+     "area_frac": 0.006,
+     "cover": 0.048,
+     "outline": 0.0,
+     "vis_frac": 0.015,
+     "state": "undrawn"
+    },
+    "屏東縣": {
+     "area_frac": 0.16,
+     "cover": 0.065,
+     "outline": 0.039,
+     "vis_frac": 0.597,
+     "state": "undrawn"
+    },
+    "臺南市": {
+     "area_frac": 0.182,
+     "cover": 0.048,
+     "outline": 0.015,
+     "vis_frac": 0.839,
+     "state": "undrawn"
+    },
+    "嘉義市": {
+     "area_frac": 0.004,
+     "cover": 0.0,
+     "outline": 0.0,
+     "vis_frac": 0.702,
+     "state": "undrawn"
+    },
+    "嘉義縣": {
+     "area_frac": 0.117,
+     "cover": 0.041,
+     "outline": 0.006,
+     "vis_frac": 0.619,
+     "state": "undrawn"
+    },
+    "高雄市": {
+     "area_frac": 0.288,
+     "cover": 0.999,
+     "outline": 0.991,
+     "vis_frac": 0.999,
+     "state": "drawn"
+    },
+    "臺東縣": {
+     "area_frac": 0.174,
+     "cover": 0.035,
+     "outline": 0.026,
+     "vis_frac": 0.506,
+     "state": "undrawn"
+    },
+    "花蓮縣": {
+     "area_frac": 0.005,
+     "cover": 0.23,
+     "outline": 0.0,
+     "vis_frac": 0.012,
+     "state": "ignore"
+    }
+   }
+  }
+ ]
+}

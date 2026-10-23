@@ -1,0 +1,18 @@
+{
+  "n_images": 98,
+  "detector_only_violation": 0.0021866570743715188,
+  "filter_stage_violation": 0.0003047023859816449,
+  "full_pipeline_violation": 0.016876217304663446,
+  "diff_pipeline_minus_detector": 0.014689560230291927,
+  "ci95": [
+    0.008238960380225094,
+    0.0224541184612822
+  ],
+  "significant": true,
+  "n_images_pipeline_worse": 73,
+  "township_fills_total": 272,
+  "county_fills_total": 4,
+  "corr_township_fills_vs_violation": 0.10262090583405357,
+  "violation_no_township_fill": 0.02154099169376317,
+  "violation_with_township_fill": 0.016098754906480155
+}

@@ -1,0 +1,19 @@
+{
+  "method": "full_pipeline_final",
+  "n_images": 95,
+  "n_skipped": 0,
+  "subset_source": "twn_subset95.csv",
+  "intersected_with": [],
+  "county": {
+    "mean_iou": 0.7963501690990487,
+    "recall@iou": 0.854624060150376,
+    "precision@iou": 0.9680701754385965,
+    "avg_false_positives_per_image": 0.031578947368421054
+  },
+  "township": {
+    "mean_iou": 0.7073863483634668,
+    "recall@iou": 0.8189211250311804,
+    "precision@iou": 0.9545947678257037,
+    "avg_false_positives_per_image": 0.08421052631578947
+  }
+}

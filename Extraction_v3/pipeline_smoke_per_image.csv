@@ -1,0 +1,2 @@
+image,filter_cty_iou,filter_twn_iou,filter_cty_fp,filter_twn_fp,overlap_cty_iou,overlap_twn_iou,overlap_cty_fp,overlap_twn_fp,final_cty_iou,final_twn_iou,final_cty_fp,final_twn_fp,containment_viol_pre,containment_viol_final
+hier_10001-1_modified_noise_clean.png,0.5232307554997401,0.28925064527972455,0,0,0.5770238130036603,0.6003575853044902,0,0,0.5770238130036603,0.626443323739529,0,0,0.0,0.07689049656980738

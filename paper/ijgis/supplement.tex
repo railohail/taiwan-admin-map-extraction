@@ -1,0 +1,1133 @@
+% =====================================================================
+% DETR + VLM hierarchical refinement for administrative map-region
+% extraction (Taiwan case study). Target venue: IJGIS.
+%
+% STATUS (2026-07-03): complete draft — all sections written, all
+% quantitative results final. Remaining before submission:
+%   - qualitative comparison panels (sections/06_results.tex, sec:res:qual)
+%   - optional small real-figure evaluation (secondary)
+%   - swap documentclass/bst for the IJGIS (Taylor & Francis interact) style
+%
+% Compile with XeLaTeX or LuaLaTeX + a CJK font (body text contains
+% 縣市 / 鄉鎮市區); plain pdflatex will fail on those glyphs.
+% =====================================================================
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{graphicx}
+\graphicspath{{../}}
+\usepackage{booktabs}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,fit,backgrounds}
+\usepackage{subcaption}
+\usepackage{amsmath,amssymb}
+\usepackage[round,authoryear]{natbib}  % author-year citations, IJGIS norm
+\usepackage{xr-hyper}
+\usepackage{hyperref}
+% NOTE: inputenc must NOT be loaded under XeLaTeX/LuaLaTeX (they are natively
+% UTF-8). It is kept only for a pdflatex fallback build.
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[utf8]{inputenc}
+\else
+  % XeLaTeX/LuaLaTeX: render the CJK region names (縣市 / 鄉鎮市區). Without
+  % this the glyphs are silently dropped from the PDF -- they emit only
+  % "Missing character" warnings, so the omission is invisible unless the log
+  % is checked.
+  \usepackage{xeCJK}
+  \IfFontExistsTF{Noto Sans TC}{\setCJKmainfont{Noto Sans TC}}{%
+    \IfFontExistsTF{FandolSong-Regular.otf}{\setCJKmainfont{FandolSong-Regular.otf}}{}}
+\fi
+
+\title{Supplementary Material for: Hierarchical Administrative Region Extraction from Map Images: What
+       Vision--Language Reasoning Contributes, and What It Breaks}
+% Author list per advisor (2026-09-07): first author Cho-Hsin Cheng; co-authors
+% 蔡宗翰, 廖泫銘, 張明清 -- ORDER, romanised names, and their affiliations still to
+% be confirmed by the advisor before submission. Fill the three \and blocks then.
+\author{}
+\date{}
+
+\externaldocument{main}
+\renewcommand{\thesection}{S\arabic{section}}
+\renewcommand{\thetable}{S\arabic{table}}
+\renewcommand{\thefigure}{S\arabic{figure}}
+
+\begin{document}
+\maketitle
+\noindent This supplement contains the experiments and details that the paper
+summarises: results that bound two competing designs, the per-stage and backend
+analyses, the full accounts of two condensed sections, qualitative examples,
+and reproducibility material. Section, table, and figure numbers without an
+``S'' refer to the paper.
+
+\section{Style-variant augmentation}
+\label{sec:res:augment}
+To test whether the abstracted style variants (Section~\ref{sec:dataset:aug})
+help on real maps, we compare a detector trained on the colour maps alone
+against one trained on the merged colour+variant set. Both are evaluated with an
+identical pipeline on the \emph{same} images: the colour (non-variant) subset of
+the held-out split, i.e.\ the ordinary colour renderings of the $28$ held-out
+editions, so that the comparison measures transfer to conventional colour maps
+rather than to the abstracted styles the variant model was additionally trained
+on.
+Table~\ref{tab:augment} shows that adding the variants improves performance by
+$+0.05$ to $+0.07$ AP on both detection and segmentation. The gain is
+conservative: the variant-trained model reached it with a reinitialised
+detection head and far fewer fine-tuning epochs than the colour-only baseline
+($3$ vs.\ $15$), so the comparison is not budget-matched and the improvement is
+a lower bound. That framing cuts both ways, however---an uncontrolled comparison
+cannot separate the effect of the variants from the effect of the extra
+fine-tuning phase, and a budget-matched rerun is required before the $+0.07$
+figure can carry weight on its own. We report it as supporting evidence for the
+design decision, not as a measured effect size. The variant-trained model is the
+detector used throughout the rest of the paper.
+
+\begin{table}[htbp]
+\centering
+\caption{Effect of style-variant augmentation on real colour maps (COCO AP).
+The colour+variant detector improves over colour-only on every metric.}
+\label{tab:augment}
+\begin{tabular}{lccc}
+\toprule
+Metric & Colour-only & Colour+variants & $\Delta$ \\
+\midrule
+Box AP\,@[.5:.95]   & 0.538 & 0.605 & $+0.067$ \\
+Box AP\textsubscript{50}  & 0.751 & 0.805 & $+0.054$ \\
+Mask AP\,@[.5:.95]  & 0.476 & 0.527 & $+0.051$ \\
+Mask AP\textsubscript{50} & 0.729 & 0.785 & $+0.056$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+
+
+\section{VLM-only baseline and refinement: full account}
+\label{sec:supp:vlmonly}
+This section gives the complete text condensed in Section~\ref{sec:res:refine} of the paper, including the coordinate-convention handling and a worked example.
+
+Tables~\ref{tab:compare} and~\ref{tab:compare-twn} compare the configurations on
+common subsets of held-out images: $98$ images at the county level ($460$
+ground-truth region comparisons) and $95$ at the township level. The
+subset size is set by the cost of VLM inference; within each table every row is
+computed on exactly the same images.\footnote{The subset is
+a contiguous prefix of the held-out set in dataset order rather than a random
+sample, and it is easier than that set as a whole: the detector's
+false-positive rate on these $98$ images ($0.06$ county, $0.26$ township) is
+below its rate over all $476$ images (Table~\ref{tab:detector}), and its
+top-1 county accuracy is correspondingly higher ($0.98$ here versus $0.93$
+overall). Absolute values therefore differ from Table~\ref{tab:detector}; the
+comparisons \emph{within} Tables~\ref{tab:compare}--\ref{tab:compare-twn} are
+unaffected, since all rows share the same images.} To avoid drawing
+conclusions about ``VLMs'' from a single system, we evaluate four frontier
+models (Section~\ref{sec:exp:methods}), each given the identical prompt, image,
+polygon rasterisation, and scorer, so that only the model
+differs.\footnote{The models do not agree on how to interpret the requested
+coordinate system: Gemini and GPT return coordinates on the normalised grid the
+prompt specifies, whereas both Claude models return them in image pixel space.
+Every model additionally mixes the two conventions \emph{across axes} in a
+minority of responses (4--10\% depending on model), for instance giving $x$ on the $[0,1000]$ grid but $y$ in pixels. We
+therefore resolve the convention independently for each axis, from the returned
+coordinates and the image dimensions alone---without reference to ground
+truth---and apply the identical procedure to every model. Resolving one
+convention per response instead collapses such polygons into a thin strip and
+understates the affected models.}
+
+Three findings emerge. \emph{First, VLM-only performance varies substantially by
+model and by model generation}: county mean IoU ranges from $0.15$ (Gemini 3.1
+Pro) through $0.21$ (Claude Opus 4.8) and $0.31$ (GPT-5.6 Sol) to $0.43$ (Claude Fable 5.1) --- a factor of $2.9$. Notably, the two Claude generations differ by
+more than any cross-vendor pair ($0.211\rightarrow0.434$, a doubling), so a
+single-model benchmark measures the model, not the model class, and a benchmark
+using a superseded model understates the vendor. The models also fail
+differently: Claude Fable 5.1 identifies the dominant county correctly in $86\%$ of images --- far above GPT ($0.65$) and approaching the detector ($0.98$) --- while delineating boundaries far less accurately ($0.43$ against $0.74$), indicating that it
+recognises \emph{which} region is present without resolving \emph{where} its
+boundary runs. GPT, conversely, is the most over-confident, emitting $0.73$
+spurious counties per image against Gemini's $0.02$.
+
+\emph{Second, and despite that spread, every VLM falls far short of the
+fine-tuned detector} ($0.736$): even the strongest reaches under three fifths of its boundary accuracy, and the gap widens to more than a factor of four at the township level (Table~\ref{tab:compare-twn}), where the candidate set is large and the
+regions small---Claude Fable 5.1 attains $0.166$, GPT $0.073$, and Gemini $0.017$
+against the detector's $0.720$, while GPT and Claude Opus 4.8 assert $3.8$ and
+$2.3$ spurious townships per image. The model ordering is preserved at both
+levels, but absolute performance collapses once the label space grows from $22$
+counties to several hundred townships. A learned, domain-specific detector is
+thus indispensable for pixel-level extraction; prompting a general VLM is not a
+substitute.
+
+Figure~\ref{fig:vlmgap} makes the difference concrete on a single image. The VLM
+outlines each region as a coarse blob and asserts a county that is not present in the map at all, whereas the full pipeline reproduces the
+boundary between the two counties that are.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.86\textwidth]{figures/fig4_vlm_vs_pipeline.png}
+\caption{Why the detector is required. (a) input map; (b) the strongest
+VLM prompted to outline counties directly (county IoU $0.20$); (c) our full pipeline on the same image (IoU $0.85$); (d) ground truth. The map shows two
+counties, 基隆市 and 新北市. The VLM approximates each region as a coarse blob and asserts a third county, 臺北市, that is absent from the map; the pipeline recovers the boundary between the two that
+are present. Both use the same model (Claude Fable 5.1), differing only in
+whether it traces geometry itself or reasons over detector output. The VLM
+polygons are rasterised through the per-axis coordinate decoding of
+Supplement~\ref{app:protocol}, so this panel and the corresponding row of
+Table~\ref{tab:compare} describe the same prediction.}
+\label{fig:vlmgap}
+\end{figure}
+
+This gap also bounds how much the conclusion could depend on model selection. For
+a VLM to close it, it would need to raise the best county result we observe by some $70\%$ and improve more than four-fold at township level, whereas the entire spread across
+four frontier models spanning three vendors and two generations of one of them is $0.15$--$0.43$.
+
+\emph{Third, the refinement helps substantially at the county level and not at
+all at the township level.} At the county level mean IoU rises from $0.736$ to
+$0.796$ ($+0.060$, $95\%$ CI $[+0.039,+0.082]$) and recall from $0.794$ to $0.857$ ($+0.063$, CI $[+0.039,+0.088]$); both intervals exclude zero. The
+accompanying gains in county precision ($+0.017$, CI $[-0.011,+0.045]$) and
+false-positive rate ($-0.031$, CI $[-0.102,+0.031]$) do \emph{not}: on $98$
+images the county false-positive rate is too low in absolute terms
+($0.06$ per image) for a halving to be distinguishable from noise, and we
+therefore do not claim it. At the township level the refinement reduces spurious
+regions by $68\%$ ($0.26\rightarrow0.08$ per image, $-0.179$, CI $[-0.295,-0.074]$), but mean IoU falls from $0.720$ to $0.707$ ($-0.013$, CI $[-0.025,-0.004]$) and recall from $0.837$ to $0.819$ ($-0.018$, CI $[-0.033,-0.007]$). These losses are small but statistically real, not noise:
+the conservative filtering stage prunes correctly detected townships that the
+later stages do not fully recover. The same pruning raises township precision by $+0.017$ (CI $[+0.006,+0.028]$). The trade is a genuine one, and it
+goes in opposite directions at the two levels.
+
+
+
+
+
+
+
+\section{A Same-Class Baseline: Segmentation Foundation Models}
+\label{sec:res:sam3}
+The most direct competing design is not a VLM but a promptable segmentation
+foundation model, in the manner of MapSAM and
+MapSAM2~\citep{xia2025mapsam,xia2025mapsam2}: propose regions with the
+foundation model, then attach names to them with OCR or a language model. We
+evaluate that design using SAM3~\citep{carion2025sam3}, the current model of the
+Segment Anything family~\citep{kirillov2023sam,ravi2024sam2} and the one whose
+concept prompts come closest to naming regions directly.
+
+Such a system cannot be evaluated end-to-end without also choosing a naming
+mechanism, and any weak result could then be blamed on the namer rather than the
+proposals. We therefore remove the namer from the comparison by making it an
+\emph{oracle}: each proposal is assigned the ground-truth county it overlaps
+most, and proposals sharing a county are merged. No OCR or VLM could do better
+than being told the answer, so the resulting score is a ceiling on \emph{any}
+SAM3-proposal-plus-namer pipeline. We also report a naming-free measure of raw
+proposal quality: for each ground-truth county, the best IoU achieved by any
+single proposal.
+
+SAM3 is prompted with text (``region on a map'', ``map'', ``coloured area'',
+``land area'') at a low confidence threshold, which yields $24.4$ proposals per
+image covering essentially the whole map --- proposals are plentiful, not scarce.
+
+\begin{table}[htbp]
+\centering
+\caption{SAM3 as a same-class baseline, county level, on the $98$-image subset.
+The naming step is an oracle (told the correct answer), so these rows upper-bound
+any proposal-plus-namer pipeline built on SAM3. ``Best-possible IoU'' ignores
+naming entirely: it is the best IoU any single proposal achieves for each
+ground-truth county.}
+\label{tab:sam3}
+\begin{tabular}{lcccc}
+\toprule
+Method & Mean IoU & Recall@0.5 & Precision@0.5 & Proposals/img \\
+\midrule
+SAM3 + \emph{oracle} naming   & 0.338 & 0.299 & 0.396 & 24.4 \\
+\quad \emph{best-possible IoU (no naming)} & \emph{0.508} & --- & --- & --- \\
+\midrule
+Detector-only                 & 0.736 & 0.794 & 0.953 & --- \\
+Full pipeline (ours)          & \textbf{0.796} & \textbf{0.857} & \textbf{0.969} & --- \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The comparison is not close, and the reason is instructive.
+With a perfect namer SAM3 reaches $0.338$ county IoU, less than half the
+unrefined detector's $0.736$. The naming-free bound is $0.508$: even if one could
+select, for every county, the single best proposal SAM3 produced anywhere in the
+image, the result would still fall well short. The limitation is therefore not
+the naming step that a MapSAM-style pipeline would add --- it is that SAM3's
+proposals do not carve the map along administrative boundaries in the first
+place. They follow the visual structure a general segmenter is trained to
+find: colour patches, enclosed graphical shapes, text blocks. An administrative
+boundary is frequently invisible as a local visual edge --- two adjacent counties
+may share a colour, and a county's extent is defined by shape and position within
+a national partition rather than by contrast.
+
+This is the same distinction drawn in Section~\ref{sec:related:mapsam}, now
+measured: foundation models adapted to maps segment cartographic \emph{features}
+whose appearance is locally distinctive, whereas administrative units are a
+closed, hierarchical label set whose identity is not locally visible. A
+domain-adapted variant fine-tuned on Taiwanese administrative maps would close
+part of this gap, and we have not tested one; but the gap to be closed is large,
+and it lies in the proposals rather than in the naming.
+
+
+
+\section{Does the VLM-Only Result Depend on the Output Format?}
+\label{sec:res:som}
+Asking a model to emit polygon coordinates conflates two abilities: knowing
+\emph{where} a region is, and being able to express a boundary as numbers. A
+weak result under that protocol could therefore reflect an unsuited output
+format rather than a perceptual limit. We test this directly with a
+\emph{set-of-marks} baseline: the map is overlaid with a numbered $8\times8$
+grid, and the model is asked only to name the county occupying each numbered
+cell. Masks are reconstructed from the cell assignments and scored identically.
+The model never writes a coordinate.
+
+For the strongest model the format is not the constraint
+(Table~\ref{tab:som}). Set-of-marks and polygon coordinates are statistically
+indistinguishable on county IoU, $0.424$ against $0.435$ ($-0.010$, $95\%$ CI
+$[-0.037,+0.017]$). Selection is slightly better at naming the dominant county
+and at recall; tracing is slightly better at precision and asserts fewer
+spurious counties. A model that can already place a boundary in coordinates
+gains nothing from being relieved of writing them, so the VLM-only result of
+Table~\ref{tab:compare} is not an artefact of the coordinate protocol.
+
+The selection protocol also has a ceiling that can be computed. Because the grid
+bounds the achievable mask resolution, quantising the ground truth onto the same
+grid gives the score a \emph{perfect} cell labelling would obtain: $0.583$,
+still $0.15$ below the unrefined detector's $0.737$ on the same images. The
+measured $0.424$ reaches $73\%$ of that ceiling. Neither protocol approaches a
+fine-tuned detector: one is limited by how well the model can trace, the other
+by the resolution of what it is allowed to say.
+
+A finer grid raises the ceiling without raising the score. At $16\times16$ a
+perfect labelling would reach $0.726$, close to the detector's $0.740$ on the
+same images, but the model does not get there: it returns unparseable output on
+$27$ of $100$ images, and on the $72$ matched images where all three protocols
+succeed it scores $0.419$, against $0.442$ at $8\times8$ and $0.443$ for
+polygon coordinates (neither difference is significant; $16\times16$ against
+$8\times8$: $-0.023$, CI $[-0.049,+0.001]$). It asserts more spurious counties
+($0.26$ per image against $0.15$) and realises $58\%$ of its ceiling where the
+coarser grid realises $75\%$. Giving the model more resolution to speak in does
+not make it say more, so the gap to the detector is not a matter of output
+bandwidth.
+
+\begin{table}[htbp]
+\centering
+\caption{Two prompting protocols for the same model (Claude Fable 5.1), county
+level, on the $97$ images of the matched subset where both returned parseable
+output. ``Grid ceiling'' is the score a perfect $8\times8$ cell labelling would
+achieve, i.e.\ the best this protocol can do.}
+\label{tab:som}
+\begin{tabular}{lccccc}
+\toprule
+VLM-only protocol & Mean IoU & Recall@0.5 & Precision@0.5 & Top-1 & FP/img \\
+\midrule
+Polygon coordinates      & \textbf{0.435} & 0.483 & \textbf{0.631} & 0.856 & \textbf{0.14} \\
+Set-of-marks ($8\times8$) & 0.424 & \textbf{0.506} & 0.626 & \textbf{0.897} & 0.20 \\
+\midrule
+\emph{Grid ceiling} ($8\times8$) & \emph{0.583} & --- & --- & --- & --- \\
+\emph{Detector-only}     & \emph{0.737} & \emph{0.795} & \emph{0.952} & \emph{0.979} & \emph{0.06} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+
+
+\section{Per-stage behaviour}
+\label{sec:res:ablation}
+Table~\ref{tab:stages} traces the masks through the refinement stages on the same
+$98$ images. The filtering stage is deliberately conservative-precision: it
+prunes aggressively (township recall $0.60$), trading recall for near-perfect
+precision. Overlap resolution and hierarchy-guided gap-filling then
+recover the pruned and missing regions---township mean IoU rises from $0.530$ to $0.703$ and township recall from $0.60$ to $0.81$---rebuilding most of the
+detector's coverage while retaining the precision gains. The stages are thus
+complementary: filtering establishes a high-precision core, and the
+hierarchy-aware stages rebuild completeness around it. Overlap resolution
+accounts for most of the recovery; gap filling contributes a further small gain
+at the township level.\footnote{The filtering snapshot additionally applies a
+stricter small-region cleanup than the later stages, so part of the
+filter-to-overlap gap reflects that pruning policy rather than VLM decisions
+alone. For this reason the comparison that should be read as the refinement's
+net effect is detector-only vs.\ the full pipeline
+(Tables~\ref{tab:compare}--\ref{tab:compare-twn}), not the within-pipeline
+stage-to-stage deltas.}
+
+\begin{table}[htbp]
+\centering
+\caption{Mask quality after each refinement stage. All stages are traced on the
+same $98$ images so that the rows are comparable to each other; the township
+columns therefore run on the county subset, which is why the final row differs
+slightly from the $95$-image township figures of
+Table~\ref{tab:compare-twn} ($0.703$ against $0.707$).}
+\label{tab:stages}
+\begin{tabular}{lcccc}
+\toprule
+ & \multicolumn{2}{c}{County} & \multicolumn{2}{c}{Township} \\
+Stage & IoU & Recall & IoU & Recall \\
+\midrule
++ VLM filtering        & 0.737 & 0.792 & 0.530 & 0.599 \\
++ overlap resolution   & \textbf{0.796} & \textbf{0.857} & 0.697 & 0.806 \\
++ gap filling (full)   & \textbf{0.796} & \textbf{0.857} & \textbf{0.703} & \textbf{0.814} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+
+
+\section{Which VLM Should Perform the Refinement?}
+\label{sec:res:backend}
+The refinement stage and the VLM-only baseline measure different abilities: the
+baseline asks a model to trace polygon geometry, whereas the refinement stage
+never emits masks and instead returns structured decisions over rendered
+overlays of the detector's output. Skill at one does not imply skill at the
+other, so the choice of refinement model cannot be settled by
+Table~\ref{tab:compare}. We therefore re-ran the complete pipeline end-to-end
+under each candidate model, holding the detector, prompts, images, and scorer
+fixed and changing only the reasoning backend (Table~\ref{tab:backend}).
+
+Two results follow. First, \emph{the ordering differs from the VLM-only
+ranking}, confirming that the two tasks are distinct: GPT-5.6 Sol and Claude Fable 5.1 are tied on county IoU here ($0.796$), while they differ by $0.12$ as standalone tracers. Second, \emph{the leading backends are not
+statistically resolvable on boundary accuracy}. Against Claude Fable 5.1,
+GPT-5.6 Sol differs by $0.000$ county IoU (CI $[-0.010,+0.012]$) and $+0.003$
+township IoU (CI $[-0.008,+0.013]$). Claude Opus 4.8 trails by $0.013$ county
+IoU; the image-level interval excludes zero (CI $[+0.003,+0.025]$) but the
+edition-level one does not ($[-0.009,+0.038]$, one of the two verdicts in this
+paper that differ between the bootstraps, Supplement~\ref{app:cluster}), so we do
+not count it as separable, and its township difference is $+0.005$ (CI
+$[-0.007,+0.015]$). Only Gemini 3.1 Pro is separable under both treatments,
+trailing Claude Fable 5.1 by $0.033$ county IoU (CI $[+0.015,+0.054]$;
+edition-level $[+0.010,+0.060]$); its township deficit of $0.017$ is not
+significant (CI $[-0.000,+0.034]$).
+
+We therefore do not claim a best backend by accuracy. We adopt Claude Fable 5.1 on a criterion that \emph{is} resolvable: it asserts significantly fewer spurious townships than GPT-5.6 Sol ($0.08$ vs.\ $0.21$ per image, $-0.126$, CI $[-0.211,-0.042]$) while being indistinguishable from it everywhere else. This
+also bounds the effect of having selected the backend on the evaluation images
+(Section~\ref{sec:exp:protocol}): since the leading backends cannot be told apart on IoU, that selection cannot have inflated the headline accuracy by
+more than the width of these intervals.
+
+Notably, every backend improves county IoU over the detector alone while
+reducing township IoU. The trade-off identified in Section~\ref{sec:res:refine}
+is therefore a property of the refinement design rather than of any particular
+model: changing the backend narrows the township loss but does not remove it.
+
+\begin{table}[htbp]
+\centering
+\caption{Full pipeline under four refinement backends. Only the reasoning model
+changes; the detector, prompts, images, and scorer are identical. Each level is
+scored on its own matched subset, as in Tables~\ref{tab:compare}
+and~\ref{tab:compare-twn}: the county columns on the $98$-image county subset,
+the township columns on the $95$-image township subset, so every entry here is
+directly comparable to those tables. Containment violation is the
+ground-truth-free fraction of township area outside the parent county, reported
+on the $98$-image subset to match Table~\ref{tab:containment}; the
+detector-only and rule-based rows give the reference values it must be read
+against, and every backend is worse than the detector on it
+(Section~\ref{sec:res:containment}).}
+\label{tab:backend}
+\begin{tabular}{lccccc}
+\toprule
+ & \multicolumn{2}{c}{County ($n=98$)} & \multicolumn{2}{c}{Township ($n=95$)} & Violation \\
+Refinement backend & IoU & FP/img & IoU & FP/img & ($n=98$) \\
+\midrule
+Gemini 3.1 Pro     & 0.763 & 0.07 & 0.691 & 0.14 & 0.0170 \\
+Claude Opus 4.8    & 0.783 & 0.05 & 0.702 & 0.15 & 0.0228 \\
+GPT-5.6 Sol        & \textbf{0.796} & \textbf{0.03} & 0.705 & 0.21 & \textbf{0.0162} \\
+Claude Fable 5.1 (ours) & \textbf{0.796} & \textbf{0.03} & \textbf{0.707} & \textbf{0.08} & 0.0169 \\
+\midrule
+\emph{Detector only} & \emph{0.736} & \emph{0.06} & \emph{0.720} & \emph{0.26} & \emph{0.0022} \\
+\emph{Rule-based} & \emph{0.732} & \emph{0.03} & \emph{0.706} & \emph{0.04} & \emph{0.0149} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+
+
+\section{Retrieval evaluation: full account}
+\label{sec:supp:retrieval}
+This section gives the complete text condensed in Section~\ref{sec:res:retrieval} of the paper, including the sensitivity of the oracle baseline to its threshold and the replication on all $476$ images.
+
+Everything above measures extraction quality. The application that motivates the
+work is retrieval: given a queried county, return the map figures that depict it,
+ordered by how prominently. We evaluate that directly, and without human
+relevance judgments --- the ground-truth polygons give the \emph{true} area of
+every county in every held-out image, so relevance is measured rather than
+estimated.
+
+The query set is the counties appearing in the evaluation collection; the items
+are its images; and the relevance of an image to a query is the true fraction of
+that image occupied by the queried county, zero if absent. Each method ranks the
+collection by its own predicted area for the query. We report nDCG@$10$ with the
+true area fraction as the graded gain, the Spearman correlation between the
+predicted and true orderings, and mean average precision under binary relevance
+(the county is present at all). Queries with fewer than three relevant images are
+excluded, leaving $18$.
+
+The baseline is the status quo the introduction argues against: retrieval by the
+figure's associated text. We give it \emph{oracle metadata} --- accurate place
+names, which no real system has --- in two strengths, because the result is
+sensitive to which one is used. The \emph{title} variant credits each sheet with
+the single county it is titled for (臺中縣行政區域圖), modelling map-sheet
+metadata. The \emph{mentions} variant credits each sheet with \emph{every} county
+occupying more than $5\%$ of it, modelling a paper whose text names each region
+it substantively covers; on this collection that is $3.1$ counties per sheet
+rather than one. The mentions variant is the fairer comparison and the one we
+quote, since restricting text to a single place name would understate real
+retrieval. Neither variant can order \emph{within} the set it returns, because
+every match scores identically --- and that limitation is independent of how many
+counties the metadata names.
+
+The $5\%$ threshold is not a tuned quantity, and the conclusion does not rest on
+it. Sweeping it from $1\%$ to $20\%$ (metadata naming $4.2$ down to $1.6$
+counties per sheet) moves the baseline only between $0.655$ and $0.708$
+nDCG@$10$, and the detector's margin stays between $+0.273$ and $+0.325$ with
+every confidence interval excluding zero. The value we adopt is not the one most
+favourable to us: at its best setting ($\tau=2\%$) the baseline reaches $0.708$
+and still trails by $+0.273$ (CI $[+0.185,+0.369]$).
+
+
+
+Three things follow (Table~\ref{tab:retrieval}). \emph{First, content-based
+ranking decisively beats text-based retrieval, which is the paper's motivating
+claim and had until now gone untested.} Against the stronger oracle the detector
+reaches $0.981$ nDCG@$10$ versus $0.675$ ($+0.305$, $95\%$ CI $[+0.195,+0.436]$
+over a paired bootstrap across queries); against the title oracle the margin is
+$+0.471$. Even the VLM-only areas beat the stronger oracle ($+0.193$, CI $[+0.105,+0.281]$). The baseline fails in exactly the two ways
+Section~\ref{sec:intro} predicts: it cannot order \emph{within} the set of sheets
+that match a query, and unless its metadata happens to name a county the sheet
+merely touches, it never returns that sheet for that query --- a Taichung sheet
+also shows parts of Changhua, Nantou and Miaoli. Widening the metadata from one
+county to $3.1$ recovers roughly a third of the gap, which quantifies how much of
+the deficit is missing \emph{coverage} and how much is the inability to
+\emph{rank}: the remainder, $0.305$, is the part no amount of place-name
+annotation can fix.
+
+\emph{Second, ranking is a more forgiving task than segmentation.} The VLM-only
+baseline reaches $0.868$ nDCG@$10$ here despite a county IoU of only $0.43$
+(Table~\ref{tab:compare}): ordering figures by prominence needs the relative
+area of a region, not its boundary. A VLM is therefore a far more credible
+component for this application than its segmentation scores alone would suggest,
+and we would not have seen this from the extraction metrics.
+
+\emph{Third, the VLM refinement again fails to earn its cost.} The full pipeline
+is statistically indistinguishable from the unrefined detector ($-0.019$, CI $[-0.101,+0.041]$), consistent with Sections~\ref{sec:res:rulebased}
+and~\ref{sec:res:containment}: refinement buys county boundary accuracy, and
+boundary accuracy is not what ranking is limited by.
+
+The advantage is not an artefact of the small collection. Repeated over all
+$476$ held-out images and $19$ queries---where many more relevant items compete
+for the top ten, so absolute scores fall---the detector reaches $0.721$
+nDCG@$10$ against $0.461$ (title) and $0.403$ (mentions) for the oracles, a
+margin of $+0.318$ (CI $[+0.230,+0.413]$) over the better of the two.
+
+That the mentions oracle is \emph{worse} than the title oracle at nDCG@$10$ on
+the larger collection, while being much better at Spearman ($0.807$ vs.\ $0.609$)
+and MAP ($0.721$ vs.\ $0.489$), is instructive rather than anomalous, and it
+isolates the mechanism. Naming more counties per sheet improves \emph{coverage}:
+the baseline now retrieves sheets that merely touch the queried county, which is
+what MAP and the full-ranking correlation reward. But it also enlarges the tied
+sets it cannot order within, and a larger tie fills the top ten with arbitrary
+members, which is what nDCG@$10$ punishes. Richer place-name metadata therefore
+buys recall and cannot buy ranking. That is precisely the distinction
+Section~\ref{sec:intro} draws between knowing \emph{whether} a figure shows a
+place and knowing \emph{how prominently}, and it is the gap the extracted areas
+close.
+
+We state the scope of this result plainly, in three parts. It is run on our
+cartographic domain, not on academic figures, so it shows that the extracted
+areas support ranking on the maps the pipeline handles and not that the ranking
+survives the domain gap of Section~\ref{sec:conclusion}. The collection is also
+not a collection of independent documents: its $476$ images derive from $28$
+source sheets, each contributing one whole-sheet image and sixteen windowed
+crops, so most items are different views of the same map, and a corpus of $476$
+unrelated figures would be a harder retrieval problem. And the
+relevance labels come from the same shapefiles that generated the detector's
+training data, so the detector is scored against the geometry it was taught,
+which a real figure corpus would not grant it.
+
+Against those, the labels are \emph{exact} rather than human-estimated. This
+experiment tests the ranking mechanism itself on measured relevance; it does not
+test the domain gap. Section~\ref{sec:res:real} does, on published figures.
+
+
+
+\section{Qualitative Results}
+\label{sec:res:qual}
+Figure~\ref{fig:qual} illustrates the \emph{gap-filling} operation at the
+township level on two held-out editions; it shows the effect of that operation
+rather than the pipeline's township output as a whole. The
+upper example (Taichung County) is representative of the
+reported configuration: at township IoU $0.72$ against a mean of $0.70$ it sits
+essentially at the average, the masks tile the county, and gap filling closes
+the unassigned seams between them while recovering one district the detector
+missed entirely.
+
+The lower example, a Changhua--Yunlin edition at township IoU $0.73$, shows the
+same behaviour: one township absent from the detector's output, 東勢鄉, is
+instantiated from the administrative hierarchy, and the interior seams are
+assigned to their neighbours. Recovered districts are the visible part of the
+operation and the smaller part of its effect; on most images it repairs seams,
+which is why the stage-to-stage deltas in Table~\ref{tab:stages} are modest.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{figures/fig2_qualitative_township.png}
+\caption{The hierarchy-guided gap-filling operation at township level, both rows
+in the reported configuration (variant-trained detector, Claude Fable 5.1 backend). \textbf{Top row}, a Taichung County edition at township IoU $0.72$
+against a mean of $0.70$ (county IoU $0.95$), representative of the average
+case: (a) masks after overlap resolution but before gap filling, (b) after gap
+filling---線西鄉, which the detector never proposed, is instantiated from the
+administrative hierarchy---and (c) ground truth. \textbf{Bottom row}, a
+Changhua--Yunlin edition at township IoU $0.73$: (d) before, (e) after, where 東勢鄉 is likewise recovered from the hierarchy, and (f) ground
+truth. Gap filling also closes the unassigned seams between adjacent districts,
+which is the larger part of its effect and the reason the stage-to-stage deltas
+in Table~\ref{tab:stages} are modest: on most images it repairs seams rather
+than adding regions.}
+\label{fig:qual}
+\end{figure}
+
+Figure~\ref{fig:failure} shows a failure case, included because the aggregate
+means conceal a wide per-image spread (county IoU standard deviation $0.14$).
+On this city map the detector recovers the dominant regions but fragments the
+dense urban districts, and the refinement cannot repair what was never
+detected---township IoU falls to $0.26$ against a mean of $0.70$. Dense,
+small-region maps remain the hardest case for the pipeline.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{figures/fig3_failure_township.png}
+\caption{Failure case (township level): a dense city map where many small
+districts are missed or merged. (a) before gap filling, (b) after, (c) ground
+truth. Township IoU $0.26$ against a mean of $0.70$. Refinement cannot repair
+what the detector never proposed, and this regime---many regions each occupying
+a small fraction of the image---is the one the stratified analysis
+(Supplement~\ref{app:stratified}) identifies as the pipeline's weakest.}
+\label{fig:failure}
+\end{figure}
+
+
+\section{Optional VLM boundary redrawing}
+\label{sec:method:refine:redraw}
+We also implemented a VLM-based alternative, in which each county boundary is
+redrawn under a hard containment constraint. It is not part of the evaluated
+configuration, and we describe it here for completeness. For one county at a time we crop the
+map around its current (seed) mask and present the VLM with four views: the
+clean crop, the seed overlay, the constituent township sub-pieces each in a
+distinct colour, and a Canny-edge reference. The VLM returns a dense polygon
+(normalised to a $1024\times1024$ crop frame) anchored to visible evidence
+(coastlines, rivers, colour blocks, label fences) under an explicit hard
+constraint: \emph{the refined polygon must contain every township sub-piece}.
+The returned polygon is rasterised and guarded---clipped to a dilation of the
+seed (radius $30$\,px) and to $I_{\text{vis}}$, and rejected in favour of the
+seed if its area exceeds $1.6\times$ the seed area or its IoU with the seed
+falls below $0.40$---so that the VLM can correct the boundary by tens of pixels
+without hallucinating wholesale. Masks are post-processed by morphological
+closing and hole filling.
+
+
+
+\section{Detector training}
+The detector is trained with the standard set-prediction losses of
+RF-DETR---an IoU-aware classification loss, $L_1$ and GIoU box
+losses~\citep{carion2020detr,zhu2021deformable}, and point-sampled mask
+cross-entropy and Dice losses~\citep{cheng2022mask2former}---over the joint label
+space.
+We fine-tune from the publicly released RF-DETR segmentation weights, using
+AdamW with a base learning rate of $1\times10^{-4}$ (a
+higher $1.5\times10^{-4}$ for the encoder), a ViT layer-wise learning-rate decay
+of $0.8$, weight decay $1\times10^{-4}$, batch size $4$ with gradient
+accumulation $4$ (effective batch $16$), gradient clipping at $0.1$, and an
+exponential-moving-average teacher (decay $0.993$). Training proceeds in two
+phases: $15$ epochs on the colour maps, followed by $3$ fine-tuning epochs on
+the merged colour+variant set (Section~\ref{sec:dataset:aug}) with a
+reinitialised detection head. We report the EMA weights of the variant
+fine-tuned model throughout.
+
+
+
+\section{Matched subsets, API reliability, and inference cost}
+\paragraph{Why the township subset is smaller, and one model's reliability.}
+The township subset is set entirely by one model's failure rate. On a first pass
+Gemini 3.1 Pro returned an API error on $15$ of $100$ township images, while
+GPT-5.6 Sol, Claude Opus 4.8, and Claude Fable 5.1 each returned none. Because the
+matched-images rule excludes an image from \emph{every} row at a level if any
+method failed on it, those failures alone determined the subset. We retried the
+$15$ under identical conditions; $12$ succeeded and $3$ failed again, giving a
+per-attempt failure rate near $15\%$ and a residual rate of $3\%$ after one
+retry, and expanding the matched township subset to $95$ images. We report this
+because a baseline's reliability is part of what a practitioner is choosing
+between, and because it, rather than any property of the task, is what
+constrains the township comparison.
+
+\paragraph{Cost of the refinement stage.}
+In the evaluated configuration the full pipeline issues $4.45$ VLM calls per image on average---$436$ calls for the $98$-image county subset. The ceiling is
+five: filtering is a single call over both levels, while overlap resolution and
+gap filling each run once at the county level and once at the township level.
+The mean falls below the ceiling because a stage that has nothing to do issues
+no call; filtering fires on every image, township overlap resolution on $92\%$, gap filling on about $90\%$ at each level, and county overlap resolution on $74\%$.
+The last is the lowest because on the remaining $25$ images the county masks are
+already disjoint, leaving no contested component to arbitrate---these sheets
+carry fewer counties than average ($3.8$ against $5.0$ in the ground truth), so
+there are correspondingly fewer chances to overlap. The containment projection is
+deterministic and adds no calls. This is the cost that limits the evaluation subset size, and it is the
+practical price of the refinement relative to running the detector alone.
+
+
+
+
+\section{Model snapshots and evaluation dates}
+\label{app:snapshots}
+Frontier models are updated behind stable API names, so a benchmark reported
+without a snapshot identifier and a date cannot be reproduced later. Table
+\ref{tab:snapshots} records what we called and when.
+
+\begin{table}[htbp]
+\centering
+\caption{Vision-language models evaluated, as invoked.}
+\label{tab:snapshots}
+\small
+\begin{tabular}{llll}
+\toprule
+Model (paper name) & API identifier & Access route & Evaluated \\
+\midrule
+Gemini 3.1 Pro  & \texttt{gemini-3.1-pro-preview} & Google AI API    & 2026-07 \\
+GPT-5.6 Sol     & \texttt{gpt-5.6-sol}            & Azure OpenAI     & 2026-07 \\
+Claude Opus 4.8 & \texttt{claude-opus-4-8}        & Azure AI Foundry & 2026-08 \\
+
+Claude Fable 5.1 & \texttt{claude-fable-5-1}      & Azure AI Foundry & 2026-10 \\
+\bottomrule
+\end{tabular}
+\\[2mm]
+{\footnotesize Azure OpenAI API version \texttt{2024-12-01-preview}.}
+\end{table}
+
+The GPT-5.6~Sol and Claude Opus~4.8 deployments were withdrawn in 2026-09 and
+can no longer be called; their per-image outputs are archived with the code.
+Every result attributed to the Anthropic flagship, in-domain and on published
+figures, was obtained with Claude Fable~5.1.
+
+\section{Detector configuration}
+\label{app:detector}
+Backbone RF-DETR segmentation ``2XLarge'': windowed DINOv2 encoder, patch size
+$12$, input $768\times768$, deformable-attention decoder with $6$ layers and
+$300$ object queries, dynamic mask head. Classification over
+$C=22+368$ administrative classes plus one negative class
+(Section~\ref{sec:method:detector}).
+
+Optimisation: AdamW, base learning rate $1\times10^{-4}$ ($1.5\times10^{-4}$ for
+the encoder), ViT layer-wise learning-rate decay $0.8$, weight decay
+$1\times10^{-4}$, batch size $4$ with gradient accumulation $4$ (effective batch
+$16$), gradient clipping $0.1$, EMA decay $0.993$. Two phases: $15$ epochs on the
+colour maps, then $3$ epochs on the merged colour+variant set with a
+reinitialised detection head. Reported weights are the EMA weights of the
+variant fine-tuned model. Dataset split seed $42$, assigned per base map
+edition. Training hardware: 4$\times$NVIDIA H200.
+
+\section{Evaluation protocol details}
+\label{app:protocol}
+
+\paragraph{Multiple predicted instances of one unit.}
+The detector may emit several queries carrying the same administrative class. We
+take the \emph{union} of all masks predicted for a unit before scoring, so each
+administrative unit contributes exactly one predicted region and one
+intersection-over-union value. We do not take the best-matching instance, which
+would credit a method for a correct fragment while ignoring its spurious ones.
+
+\paragraph{Precision@0.5 versus false positives per image.}
+The two quantities are related but not redundant. Precision@$0.5$ is computed
+over predicted regions whose administrative class \emph{is} present in the
+ground truth, and asks how many of them are localised well enough to exceed the
+IoU threshold; it measures boundary quality. False positives per image counts
+predicted regions whose class is \emph{absent} from the ground truth, and so
+measures hallucinated units rather than misplaced boundaries. A method can have
+high precision and many false positives (well-drawn masks for regions that are
+not there), or the converse.
+
+\paragraph{Coordinate-convention resolution for VLM-only baselines.}
+This procedure materially changes the reported numbers and is reproduced here
+rather than left in a footnote, because it applies to any study that asks a VLM
+for polygon coordinates.
+
+The prompt specifies a $1000\times1000$ normalised grid. The models do not agree
+on it. Gemini 3.1 Pro and GPT-5.6 Sol return coordinates on the requested grid;
+both Claude models return image pixel coordinates instead. Every model
+additionally mixes the two conventions \emph{across axes} in a minority of
+responses ($4$--$10\%$ depending on model), for example giving $x$ on the $[0,1000]$ grid but $y$ in pixels.
+
+We therefore resolve the convention independently for each axis of each
+response, using only the returned coordinates and the image dimensions --- never
+the ground truth --- and apply the identical procedure to every model, so it
+cannot be tuned to flatter one of them. Resolving a single convention per
+response instead collapses the affected polygons into a thin strip and
+understates those models. A decoding artefact of this kind is indistinguishable from a
+capability result at the metric level, which is why we report the procedure
+rather than only its outcome.
+
+\paragraph{Ambiguous township names.}
+Eight township names (大安區, 中山區, 中正區, 信義區, 北區, 南區, 東區, 西區)
+occur in more than one county; $368$ township units carry only $357$ distinct
+names. Ground-truth county masks are assembled from township polygons, so
+name-keyed lookup alone assigns such a township to the wrong parent. We
+disambiguate by spatial overlap against the candidate counties. Township-level
+scoring is keyed by name and retains this ambiguity; it is a limitation of the
+metric, not of the method.
+
+\section{Refinement-stage behaviour}
+\label{app:stages}
+Measured over the $98$-image evaluation subset with Claude Fable 5.1 as backend.
+
+\begin{table}[htbp]
+\centering
+\caption{What each refinement operation actually does, per image.}
+\label{tab:stagestats}
+\begin{tabular}{lr}
+\toprule
+Quantity & Value \\
+\midrule
+VLM calls per image (mean, of at most $5$)   & 4.45 \\
+\quad stages issuing a call: filter / overlap / gap
+                                             & 100\% / 74\%--92\% / 89\%--90\% \\
+Detections presented to the filter (mean)    & 43.6 \\
+Detections removed by the filter             & 3.8 (8.8\%) \\
+Contested components, county / township      & 3.2 / 8.6 \\
+Gap components, county / township            & 1.6 / 3.2 \\
+Townships instantiated from the hierarchy    & 0.27 (26 total, on 23\% of images) \\
+JSON parse failures                          & 0 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Typed gap rejections.}
+The county and township gap fillers behave in opposite ways, which the main text
+does not convey. Of $155$ county gaps, $97.4\%$ are \emph{rejected} as non-administrative --- ocean $41.3\%$, legend $29.0\%$, inset map $23.9\%$, other $3.2\%$ --- and only $2.6\%$ are filled. Of $312$ township gaps, $87.2\%$ are filled and $12.8\%$ rejected. At the county level the operation therefore
+functions mainly as a guard that keeps sea, legends, and inset panels out of the
+predicted regions; at the township level it functions as intended, closing
+interior seams between adjacent districts.
+
+\section{Stratified and per-unit results}
+\label{app:stratified}
+The aggregate means conceal a strong dependence on region size
+(Table~\ref{tab:stratified}): the detector's errors are concentrated almost
+entirely in the smallest regions, and above roughly $1\%$ of image area its
+accuracy is uniformly high. This matters for the motivating application, since
+area-proportional ranking is driven by the regions that occupy a large share of
+the figure --- exactly the regime where the detector is reliable.
+
+\begin{table}[htbp]
+\centering
+\caption{Detector IoU by ground-truth region size, on the $98$-image subset
+(quintiles of region area as a fraction of the image). ``Missed'' is the
+fraction of ground-truth regions receiving $\mathrm{IoU}=0$.}
+\label{tab:stratified}
+\begin{tabular}{lrrrr}
+\toprule
+ & \multicolumn{2}{c}{County ($n=468$)} & \multicolumn{2}{c}{Township ($n=3201$)} \\
+Region area (\% of image) & IoU & missed & IoU & missed \\
+\midrule
+Q1 (smallest)  & 0.043 & 0.90 & 0.266 & 0.59 \\
+Q2             & 0.803 & 0.09 & 0.709 & 0.04 \\
+Q3             & 0.913 & 0.00 & 0.784 & 0.02 \\
+Q4             & 0.909 & 0.00 & 0.816 & 0.03 \\
+Q5 (largest)   & 0.958 & 0.00 & 0.889 & 0.01 \\
+\midrule
+correlation (area, IoU) & \multicolumn{2}{c}{$+0.494$} & \multicolumn{2}{c}{$+0.309$} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\small
+\caption{Detector IoU per county on the full held-out set ($476$ images,
+$1{,}866$ region instances). $n$ is the number of images in which the county
+appears; ``missed'' is the fraction of those receiving $\mathrm{IoU}=0$. Sorted
+by mean IoU.}
+\label{tab:percounty}
+\begin{tabular}{lrrrr}
+\toprule
+County & $n$ & Mean IoU & SD & Missed \\
+\midrule
+屏東縣 & 17 & 0.990 & 0.002 & 0.00 \\
+臺中市 & 176 & 0.905 & 0.204 & 0.04 \\
+雲林縣 & 147 & 0.880 & 0.204 & 0.05 \\
+南投縣 & 186 & 0.871 & 0.240 & 0.05 \\
+花蓮縣 & 82 & 0.846 & 0.321 & 0.12 \\
+基隆市 & 91 & 0.809 & 0.342 & 0.14 \\
+新北市 & 125 & 0.799 & 0.272 & 0.09 \\
+苗栗縣 & 167 & 0.797 & 0.308 & 0.08 \\
+嘉義縣 & 115 & 0.779 & 0.328 & 0.14 \\
+桃園市 & 70 & 0.770 & 0.346 & 0.14 \\
+彰化縣 & 162 & 0.744 & 0.372 & 0.19 \\
+新竹縣 & 122 & 0.705 & 0.387 & 0.21 \\
+高雄市 & 71 & 0.688 & 0.399 & 0.21 \\
+新竹市 & 84 & 0.660 & 0.389 & 0.23 \\
+宜蘭縣 & 73 & 0.656 & 0.420 & 0.29 \\
+嘉義市 & 39 & 0.638 & 0.303 & 0.13 \\
+臺東縣 & 47 & 0.533 & 0.461 & 0.30 \\
+臺北市 & 54 & 0.519 & 0.482 & 0.46 \\
+臺南市 & 38 & 0.445 & 0.433 & 0.29 \\
+\midrule
+\emph{all} & 1866 & 0.772 & 0.345 & 0.14 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Three counties (澎湖縣, 金門縣, 連江縣) never appear in the held-out split: they
+are offshore island counties that the mainland county sheets do not depict.
+
+The spread is wide and is driven by the same size effect as
+Table~\ref{tab:stratified} rather than by any property of the individual county.
+臺北市 is the extreme case---mean IoU $0.519$ with $46\%$ of its instances missed
+entirely---because it is small in absolute area and appears mostly as a
+neighbouring sliver at the edge of New Taipei sheets rather than as the subject
+of its own. 屏東縣's near-perfect $0.990$ is the mirror image: it appears in only
+$17$ images, and in those it occupies most of the page. Per-county numbers should
+therefore be read as a proxy for how each county tends to be \emph{framed} in
+this corpus, not as a ranking of difficulty intrinsic to its shape.
+
+\section{Rule-based baseline configuration}
+\label{app:rulebased}
+The non-VLM control of Section~\ref{sec:res:rulebased} reuses the pipeline's
+geometry unchanged --- the same detector, connected-component overlap finder,
+visible-map estimator, gap finder, denoising, and scorer --- and replaces only
+the three decision functions. It reads the same MOI shapefile the VLM stage
+does, so it has access to identical external knowledge (hierarchy, adjacency,
+and unit areas) and differs only in that its decisions are deterministic.
+
+\begin{itemize}
+  \item \textbf{Filtering.} Drop detections below a confidence threshold; drop
+  detections more than a fraction $\beta$ of whose area lies off the estimated
+  visible map; and drop detections whose area is inconsistent with the
+  shapefile. For the last test we estimate the image's scale as the median of
+  (predicted area / shapefile area) across detections, then reject any detection
+  whose own ratio departs from that estimate by more than a factor $K$.
+  \item \textbf{Overlap resolution.} Assign each contested component entirely to
+  one candidate, by highest detector confidence, by nearest centroid, or by
+  nearest uncontested seed (a watershed rule).
+  \item \textbf{Gap filling.} Assign each gap to the shapefile-adjacent
+  neighbour with the largest dilated contact area. Gaps exceeding a fraction of
+  the visible map are rejected as non-administrative --- the deterministic
+  stand-in for the VLM's typed ocean/legend/inset rejection. Township gaps are
+  restricted to townships of the county that contains the gap.
+\end{itemize}
+
+Hyperparameters ($\beta$, $K$, the confidence threshold, and the overlap rule)
+were selected by grid search on a development set of held-out-edition images
+\emph{disjoint} from the evaluation subset, so the reported numbers are not
+selected on the images they score.
+
+\section{Edition-clustered confidence intervals}
+\label{app:cluster}
+Section~\ref{sec:exp:protocol} reports paired bootstrap intervals that resample
+\emph{images}. The evaluation images are clustered by source edition: the
+$98$-image subset contains $25$ editions with $17, 17, 16, 16, 12$ images from
+the five most-windowed sheets and one image from each of the remaining $20$; the
+$95$-image township subset contains $23$ editions. Table~\ref{tab:cluster}
+recomputes every paired interval in the paper with an edition-level cluster
+bootstrap ($10{,}000$ resamples, seed $0$): editions are drawn with replacement,
+every image of a drawn edition is kept, and the statistic is the mean paired
+difference over all images drawn, so a sixteen-window sheet keeps its weight.
+Point estimates are identical by construction. Of $36$ comparisons, $34$ keep
+their verdict; the two that change are marked and discussed where they occur
+(Sections~\ref{sec:res:containment} and~\ref{sec:res:backend}). Neither is a
+result the paper builds on. Both bootstraps are computed from the same per-image
+files by \texttt{Extraction\_v3/cluster\_bootstrap.py}.
+
+\begin{table}[htbp]
+\centering
+\scriptsize
+\caption{Every paired comparison in the paper under image-level and
+edition-level resampling. $n$/ed.\ is images/editions; $\Delta$ is the mean
+paired difference (first minus second); intervals are percentile $95\%$ CIs;
+$^{*}$ marks an interval that excludes zero; $\dagger$ marks the two comparisons
+whose verdict differs between the bootstraps. Containment rows are in units of
+violation fraction.}
+\label{tab:cluster}
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{llrrll}
+\toprule
+Comparison & Metric & $n$/ed. & $\Delta$ & Image CI & Edition CI \\
+\midrule
+Pipeline vs.\ detector (Tab.~\ref{tab:compare}) & county IoU & 98/25 & $+0.060$ & $[+0.039,+0.082]^{*}$ & $[+0.022,+0.096]^{*}$ \\
+ & county recall & 98/25 & $+0.063$ & $[+0.039,+0.088]^{*}$ & $[+0.025,+0.102]^{*}$ \\
+ & county precision & 98/25 & $+0.016$ & $[-0.010,+0.045]$ & $[-0.005,+0.056]$ \\
+ & county FP/img & 98/25 & $-0.031$ & $[-0.102,+0.031]$ & $[-0.121,+0.036]$ \\
+Pipeline vs.\ detector (Tab.~\ref{tab:compare-twn}) & township IoU & 95/23 & $-0.013$ & $[-0.026,-0.004]^{*}$ & $[-0.036,-0.001]^{*}$ \\
+ & township recall & 95/23 & $-0.018$ & $[-0.033,-0.007]^{*}$ & $[-0.043,-0.003]^{*}$ \\
+ & township precision & 95/23 & $+0.017$ & $[+0.006,+0.028]^{*}$ & $[+0.003,+0.036]^{*}$ \\
+ & township FP/img & 95/23 & $-0.179$ & $[-0.295,-0.074]^{*}$ & $[-0.354,-0.047]^{*}$ \\
+\midrule
+Rule-based vs.\ detector (\S\ref{sec:res:rulebased}) & county IoU & 98/25 & $-0.005$ & $[-0.016,+0.007]$ & $[-0.015,+0.002]$ \\
+ & county FP/img & 98/25 & $-0.031$ & $[-0.071,+0.000]$ & $[-0.085,+0.000]$ \\
+ & township IoU & 95/23 & $-0.015$ & $[-0.022,-0.009]^{*}$ & $[-0.019,-0.012]^{*}$ \\
+ & township FP/img & 95/23 & $-0.221$ & $[-0.326,-0.126]^{*}$ & $[-0.349,-0.116]^{*}$ \\
+Pipeline vs.\ rule-based (\S\ref{sec:res:rulebased}) & county IoU & 98/25 & $+0.065$ & $[+0.044,+0.086]^{*}$ & $[+0.031,+0.097]^{*}$ \\
+ & county FP/img & 98/25 & $+0.000$ & $[-0.061,+0.051]$ & $[-0.073,+0.064]$ \\
+ & township IoU & 95/23 & $+0.002$ & $[-0.012,+0.014]$ & $[-0.019,+0.014]$ \\
+ & township FP/img & 95/23 & $+0.042$ & $[-0.011,+0.105]$ & $[-0.029,+0.122]$ \\
+\midrule
+Fable~5.1 vs.\ Gemini~3.1~Pro (Tab.~\ref{tab:backend}) & county IoU & 98/25 & $+0.033$ & $[+0.015,+0.054]^{*}$ & $[+0.010,+0.060]^{*}$ \\
+ & county FP/img & 98/25 & $-0.041$ & $[-0.112,+0.010]$ & $[-0.150,+0.012]$ \\
+ & township IoU & 95/23 & $+0.017$ & $[-0.000,+0.034]$ & $[-0.015,+0.038]$ \\
+ & township FP/img & 95/23 & $-0.053$ & $[-0.137,+0.021]$ & $[-0.141,+0.018]$ \\
+Fable~5.1 vs.\ Opus~4.8 (Tab.~\ref{tab:backend}) & county IoU & 98/25 & $+0.013$ & $[+0.003,+0.025]^{*}$ & $[-0.009,+0.038]$ $\dagger$ \\
+ & county FP/img & 98/25 & $-0.020$ & $[-0.051,+0.000]$ & $[-0.073,+0.000]$ \\
+ & township IoU & 95/23 & $+0.005$ & $[-0.007,+0.015]$ & $[-0.014,+0.016]$ \\
+ & township FP/img & 95/23 & $-0.063$ & $[-0.137,+0.000]$ & $[-0.132,+0.000]$ \\
+Fable~5.1 vs.\ GPT-5.6~Sol (Tab.~\ref{tab:backend}) & county IoU & 98/25 & $+0.000$ & $[-0.010,+0.012]$ & $[-0.012,+0.009]$ \\
+ & county FP/img & 98/25 & $+0.000$ & $[-0.031,+0.031]$ & $[-0.025,+0.042]$ \\
+ & township IoU & 95/23 & $+0.003$ & $[-0.008,+0.013]$ & $[-0.019,+0.013]$ \\
+ & township FP/img & 95/23 & $-0.126$ & $[-0.211,-0.042]^{*}$ & $[-0.205,-0.056]^{*}$ \\
+\midrule
+Filtering vs.\ detector (Tab.~\ref{tab:stages}) & containment & 98/25 & $-0.0019$ & $[-0.0044,+0.0001]$ & $[-0.0033,+0.0001]$ \\
+Overlap res.\ vs.\ filtering (Tab.~\ref{tab:stages}) & containment & 98/25 & $+0.0167$ & $[+0.0103,+0.0238]^{*}$ & $[+0.0060,+0.0315]^{*}$ \\
+Gap filling vs.\ overlap res.\ (Tab.~\ref{tab:stages}) & containment & 98/25 & $-0.0001$ & $[-0.0024,+0.0020]$ & $[-0.0021,+0.0027]$ \\
+Full refinement vs.\ detector (Tab.~\ref{tab:stages}) & containment & 98/25 & $+0.0147$ & $[+0.0083,+0.0223]^{*}$ & $[+0.0051,+0.0278]^{*}$ \\
+Projection (expand) vs.\ none (Tab.~\ref{tab:containment}) & containment & 98/25 & $-0.0169$ & $[-0.0247,-0.0106]^{*}$ & $[-0.0311,-0.0067]^{*}$ \\
+ & county IoU & 98/25 & $+0.004$ & $[+0.000,+0.009]^{*}$ & $[-0.000,+0.008]$ $\dagger$ \\
+Projection (clip) vs.\ none (Tab.~\ref{tab:containment}) & township IoU & 98/25 & $-0.007$ & $[-0.012,-0.004]^{*}$ & $[-0.014,-0.002]^{*}$ \\
+\midrule
+Set-of-marks vs.\ polygon (Tab.~\ref{tab:som}) & county IoU & 97/25 & $-0.010$ & $[-0.037,+0.017]$ & $[-0.065,+0.041]$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Detector-level structural objectives}
+\label{app:structured}
+Section~\ref{sec:method:detector} states that structural objectives inside the
+detector gave negligible improvement over the plain joint detector. This
+appendix records the experiment. The structured variant adds four coupled
+components to the joint RF-DETR head, all supervised from the shapefile
+hierarchy: (i) a township relation encoder, a two-layer self-attention block over
+the township queries whose attention is supervised toward the shapefile
+adjacency graph; (ii) a county aggregation head that predicts each county's
+class, box, and mask from its constituent township queries, with a parent-county
+cross-entropy on every township query; (iii) a feedback block that conditions
+the township queries on the aggregated county; and (iv) two consistency losses,
+one pulling each county mask toward the union of its townships' masks and one
+penalising township mass falling outside the parent county. Loss weights are
+$0.5$ (parent), $0.25$ (adjacency), $0.5/0.5/1.0/1.0$ (aggregated county
+class/box/mask-CE/mask-Dice), $0.25$ (union), and $0.25$ (inside). At inference
+the standard per-query heads are used, so the added components act as
+auxiliary training signals.
+
+The experiment is preliminary and smaller than the main training run: both
+models were trained on a northern-Taiwan development subset of the generator's
+output (eight northern counties; $29{,}072$ training and $360$ validation
+images), not on the full dataset of Section~\ref{sec:dataset}, and the numbers
+are therefore not comparable to Table~\ref{tab:detector}. The plain joint detector
+was fine-tuned from the released RF-DETR segmentation weights for $10$ epochs;
+the structured variant was initialised from that checkpoint and trained for a
+further $3$ epochs with the structural losses. Table~\ref{tab:structured}
+reports COCO-style box and mask AP on the held-out split at the end of each run
+(EMA weights), together with the hierarchy-aware diagnostics computed from the
+structured heads.
+
+\begin{table}[htbp]
+\centering
+\caption{Plain versus structured joint detector on the northern-Taiwan
+development subset (validation split, EMA weights). AP is COCO-style
+mean AP over IoU thresholds $0.50$--$0.95$. The diagnostics in the lower block
+are produced by the structured variant's auxiliary heads and have no counterpart
+in the plain model.}
+\label{tab:structured}
+\begin{tabular}{lrr}
+\toprule
+ & Plain joint & + structural objectives \\
+\midrule
+Epochs                        & 10 & 10 + 3 \\
+Box AP                        & 0.459 & 0.449 \\
+Box AP$_{50}$                 & 0.668 & 0.657 \\
+Mask AP                       & 0.411 & 0.404 \\
+Mask AP$_{50}$                & 0.648 & 0.639 \\
+\midrule
+Township parent accuracy      & --- & 0.867 \\
+County-from-townships top-1   & --- & 0.864 \\
+Aggregated county vs.\ township-union IoU & --- & 0.572 \\
+Township mass inside aggregated county & --- & 0.575 \\
+Adjacency $F_1$               & --- & 0.733 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The structural losses did not improve the detector on the metrics we care about:
+box AP fell by $0.010$ and mask AP by $0.007$ relative to the initialisation,
+comparable to the epoch-to-epoch variation of the plain run (box AP
+$0.440$--$0.459$ over its last three epochs). The auxiliary heads learn the hierarchy well enough to predict
+each township's parent county ($0.867$) but the geometric consistency they are
+meant to instil is weak: only $57.5\%$ of the matched townships' mask mass
+falls inside the county mask that the aggregation head builds from them, and
+that mask overlaps the union of the township masks at IoU $0.572$. These
+diagnostics are computed against the auxiliary county head rather than the
+per-class county masks scored in Section~\ref{sec:res:containment}, so they are
+not the same containment figure, but they show the coupling the losses were
+meant to learn had not formed. We did not pursue
+the variant further, and enforce containment downstream instead
+(Section~\ref{sec:method:refine:project}). A longer schedule, training on the full
+dataset, or the hierarchy-matching and county-conditioned-decoding variants the
+implementation also supports, might change this outcome; we report it as the
+negative result it currently is.
+
+\section{Published-figure evaluation set}
+\label{app:real}
+
+\paragraph{Construction.}
+The $80$ figures were registered to geographic coordinates (EPSG:4326) by hand
+with an affine transform. Unregistered corners left by the warp are set to page
+white. County and township shapefiles are rasterised through each figure's
+transform. For every county in view we compute its \emph{cover}, the share of
+its area lying on the map body (everything not connected to the image border or
+to open sea through page-coloured pixels), and its \emph{outline ink}, the share
+of its free boundary within four pixels of non-background content, where the
+free boundary excludes the part shared with a filled neighbour. A county is
+\emph{drawn} if cover $\geq 0.5$ and outline ink $\geq 0.5$ (a filled unit), or
+if outline ink $\geq 0.7$ regardless of cover (an outline-only unit). It is
+\emph{not drawn} if cover $< 0.2$ and outline ink $< 0.3$. Everything else is
+\emph{ambiguous} and excluded from scoring in both directions, as are units
+below $0.2\%$ of the image and slivers showing under a quarter of a county in
+under a tenth of the image. Filled units are clipped to the map body, so a
+county shown in part is scored on that part. A township is ground truth if its
+parent county is drawn and it lies on the map body. The rule is automatic; its
+output was reviewed for all $80$ figures.
+
+\paragraph{Registration quality.}
+For each figure we take the unclipped shapefile outline of its fully drawn
+counties, keep the part facing sea or a blank neighbour (always printed, unlike
+the line between two filled counties), and measure the distance from each
+outline pixel to the nearest Canny edge. Table~\ref{tab:registration} summarises
+the $63$ figures that have such an outline. Three figures exceed eight pixels;
+all three are drawn over a faint grey relief base on which the edge detector
+finds little, and their overlays show no visible offset.
+
+\begin{table}[htbp]
+\centering
+\caption{Registration quality of the published-figure set: distance from the
+shapefile outline to the nearest printed edge ($63$ figures). The null row
+displaces the same outline by $5\%$ of the image diagonal in a random
+direction.}
+\label{tab:registration}
+\begin{tabular}{lr}
+\toprule
+Median distance, per-figure median       & 1.0 px \\
+\quad as a share of the image diagonal   & 0.17\% \\
+Outline within 2 px (mean over figures)  & 79.6\% \\
+Outline within 4 px                      & 87.5\% \\
+Outline within 8 px                      & 90.6\% \\
+Figures with median distance $\leq 2$ px & 59 of 63 \\
+\midrule
+Null: outline displaced by $5\%$         & 8.5 px \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Reimplementation of \citet{hu2022enriching}.}
+Each of the $22$ counties is rasterised alone from the county shapefile under
+five projections: Plate Carr\'ee and Web Mercator, which they add to every
+class, and an equal-area, a conformal, and an equidistant conic projection
+centred on Taiwan. Each base image is expanded by their six strategies with
+their parameters: scaling by $0$, $\pm5$, $\pm10$, $\pm15$, $\pm20\%$; width-to-height
+ratios of $50$, $75$, $100$, $125$, $150\%$; rotation by $0$, $\pm10$, $\pm20$,
+$\pm30^\circ$; Gaussian blur with $\sigma\in(0,3]$; Gaussian noise of standard
+deviation $0.1$; and binarisation in both polarities. This gives $1{,}890$
+images per projection and $9{,}450$ per county, the counts they report, and
+$207{,}900$ in total. ImageNet-pretrained ResNet-50 and Inception-v3 are
+fine-tuned for three epochs with the output layer replaced; we also train
+ResNet-50 without rotation, their best ablation setting. Test images are
+binarised by Triangle thresholding and classified. The label of a test image is
+the county with the largest ground-truth area. The implementation is ours and is
+released with the code; it applies their method at county scale, which their
+paper did not evaluate.
+
+
+\bibliographystyle{apalike}
+\bibliography{../references}
+
+\end{document}

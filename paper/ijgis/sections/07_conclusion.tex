@@ -1,0 +1,48 @@
+\section{Conclusion and Future Work}
+\label{sec:conclusion}
+
+We presented a pipeline for hierarchical extraction of administrative regions
+from map images, pairing a detector trained on shapefile-generated maps with a
+VLM that reasons over its output and a projection that enforces containment. It
+extends the paradigm of \citet{hu2022enriching} from single-label
+classification to two-level, pixel-level extraction. The detector generalises
+across three decades of cartographic style, at $0.72$ county IoU on unseen
+editions, where frontier VLMs prompted directly reach at most $0.43$.
+
+The more durable results are the controls. A rule-based baseline sharing the
+pipeline's geometry and shapefile knowledge reproduces the whole reduction in
+spurious regions; what is specific to vision-language reasoning is county boundary attribution, $+0.065$ IoU. Refinement degrades hierarchical
+containment relative to the detector it refines, and a deterministic projection
+restores it exactly at no cost. On published figures the system transfers to
+maps of a single county and fails on maps that merge several under one fill:
+the same counties score $0.68$ alone and $0.08$ in combination. Recognition of
+the parts does not compose, a failure that held-out editions, which test each
+county in the company it was trained in, could not have revealed.
+
+\paragraph{Limitations.}
+First, the system does not yet transfer to published figures in general
+(Section~\ref{sec:res:real}); the VLM stage halves the spurious regions there
+but cannot restore a boundary the detector never produced, and the retrieval
+evaluation remains in-domain. Second, the in-domain generalisation claim
+concerns rendering, not geometry: every county and township shape appears in
+both splits, and testing held-out shapes in practice means a second country.
+Third, there is no reserved test partition, and the backend was chosen on the
+evaluation images; we bound the optimism by showing the leading backends to be
+indistinguishable. Fourth, the matched subsets are small ($98$ and $95$ images
+from $25$ editions), which is why every comparison carries an interval. Fifth,
+the foundation-model comparison uses SAM3 off the shelf; a variant fine-tuned
+on administrative maps would be a stronger competitor, as would mask-capable multimodal models, and we tested neither; nor did we test an open-weight VLM as the reasoning backend, which a related map pipeline has shown to be feasible~\citep{wu2026georeferencing}. Finally, two of the four VLM deployments used here have since been withdrawn; their outputs are archived (Supplement~\ref{app:snapshots}).
+
+\paragraph{Future work.}
+The most pressing direction is to close the gap of Section~\ref{sec:res:real},
+and that section says how: not with more maps of the kind we have, but with the
+compositions they lack. Generating connected groups of adjacent counties as
+study areas, merging them under one fill with internal lines suppressed, and
+colouring by layers that cut across administrative units would put the failing
+case into the training distribution at no annotation cost. The $80$ published
+figures are a fixed test of whether it works. Second, the retrieval evaluation
+should be repeated on published figures. Third, a parallel dataset for another
+country would test geometric generalisation, which this paper cannot. Fourth,
+containment could be learned by the detector instead of imposed afterwards; a
+first attempt did not improve on the plain detector
+(Supplement~\ref{app:structured}).

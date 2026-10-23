@@ -1,0 +1,26 @@
+{
+  "method": "claude_only_township",
+  "model": "claude-opus-4-8",
+  "coord_decoding": "auto (ground-truth-free per-response detection)",
+  "coord_mode_counts": {
+    "pp": 85,
+    "nn": 10,
+    "np": 3,
+    "pn": 2
+  },
+  "n_images": 100,
+  "n_missing_or_api_error": 0,
+  "n_unparsable": 0,
+  "township": {
+    "macro_mean_iou": 0.16838889762162046,
+    "macro_iou_std": 0.11533957622659234,
+    "micro_mean_iou": 0.14257604428354004,
+    "recall@iou": 0.12297911992054951,
+    "precision@iou": 0.25036216761268004,
+    "top1_accuracy": 0.63,
+    "avg_false_positives_per_image": 0.96
+  },
+  "superseded_normalised_grid_decoding": {
+    "macro_mean_iou": 0.047075699116060035
+  }
+}

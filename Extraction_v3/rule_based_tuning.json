@@ -1,0 +1,605 @@
+{
+  "dev_size": 60,
+  "trials": [
+    {
+      "cfg": {
+        "conf_thr": 0.2,
+        "bg_frac": 0.5,
+        "area_k": 4.0,
+        "overlap_rule": "confidence"
+      },
+      "county_iou": 0.8083535148120374,
+      "township_iou": 0.6190507812676899,
+      "objective": 1.4274042960797273
+    },
+    {
+      "cfg": {
+        "conf_thr": 0.2,
+        "bg_frac": 0.5,
+        "area_k": 4.0,
+        "overlap_rule": "centroid"
+      },
+      "county_iou": 0.8320636717685681,
+      "township_iou": 0.634792294993325,
+      "objective": 1.466855966761893
+    },
+    {
+      "cfg": {
+        "conf_thr": 0.2,
+        "bg_frac": 0.5,
+        "area_k": 4.0,
+        "overlap_rule": "watershed"
+      },
+      "county_iou": 0.8234399713244971,
+      "township_iou": 0.6180747175734943,
+      "objective": 1.4415146888979913
+    },
+    {
+      "cfg": {
+        "conf_thr": 0.2,
+        "bg_frac": 0.5,
+        "area_k": 8.0,
+        "overlap_rule": "confidence"
+      },
+      "county_iou": 0.8152348349058728,
+      "township_iou": 0.6672911616147047,
+      "objective": 1.4825259965205775
+    },
+    {
+      "cfg": {
+        "conf_thr": 0.2,
+        "bg_frac": 0.5,
+        "area_k": 8.0,
+        "overlap_rule": "centroid"
+      },
+      "county_iou": 0.8390942909650206,
+      "township_iou": 0.6861605733972638,
+      "objective": 1.5252548643622843
+    },
+    {
+      "cfg": {
+        "conf_thr": 0.2,
+        "bg_frac": 0.5,
+        "area_k": 8.0,
+        "overlap_rule": "watershed"
+      },
+      "county_iou": 0.8336422954712431,
+      "township_iou": 0.6652191545617264,
+      "objective": 1.4988614500329696
+    },
+    {
+      "cfg": {
+        "conf_thr": 0.2,
+        "bg_frac": 0.5,
+        "area_k": 0.0,
+        "overlap_rule": "confidence"
+      },
+      "county_iou": 0.8201016543642673,
+      "township_iou": 0.6881437661636617,
+      "objective": 1.508245420527929
+    },
+    {
+      "cfg": {
+        "conf_thr": 0.2,
+        "bg_frac": 0.5,
+        "area_k": 0.0,
+        "overlap_rule": "centroid"
+      },
+      "county_iou": 0.8400784503715895,
+      "township_iou": 0.7112056762936005,
+      "objective": 1.55128412666519
+    },
+    {
+      "cfg": {
+        "conf_thr": 0.2,
+        "bg_frac": 0.5,
+        "area_k": 0.0,
+        "overlap_rule": "watershed"
+      },
+      "county_iou": 0.8328014476902373,
+      "township_iou": 0.6866926258990277,
+      "objective": 1.519494073589265
+    },
+    {
+      "cfg": {
+        "conf_thr": 0.2,
+        "bg_frac": 0.7,
+        "area_k": 4.0,
+        "overlap_rule": "confidence"
+      },
+      "county_iou": 0.8083535148120374,
+      "township_iou": 0.6190507812676899,
+      "objective": 1.4274042960797273
+    },
+    {
+      "cfg": {
+        "conf_thr": 0.2,
+        "bg_frac": 0.7,
+        "area_k": 4.0,
+        "overlap_rule": "centroid"
+      },
+      "county_iou": 0.8320636717685681,
+      "township_iou": 0.634792294993325,
+      "objective": 1.466855966761893
+    },
+    {
+      "cfg": {
+        "conf_thr": 0.2,
+        "bg_frac": 0.7,
+        "area_k": 4.0,
+        "overlap_rule": "watershed"
+      },
+      "county_iou": 0.8234399713244971,
+      "township_iou": 0.6180747175734943,
+      "objective": 1.4415146888979913
+    },
+    {
+      "cfg": {
+        "conf_thr": 0.2,
+        "bg_frac": 0.7,
+        "area_k": 8.0,
+        "overlap_rule": "confidence"
+      },
+      "county_iou": 0.8152348349058728,
+      "township_iou": 0.6672911616147047,
+      "objective": 1.4825259965205775
+    },
+    {
+      "cfg": {
+        "conf_thr": 0.2,
+        "bg_frac": 0.7,
+        "area_k": 8.0,
+        "overlap_rule": "centroid"
+      },
+      "county_iou": 0.8390942909650206,
+      "township_iou": 0.6861605733972638,
+      "objective": 1.5252548643622843
+    },
+    {
+      "cfg": {
+        "conf_thr": 0.2,
+        "bg_frac": 0.7,
+        "area_k": 8.0,
+        "overlap_rule": "watershed"
+      },
+      "county_iou": 0.8336422954712431,
+      "township_iou": 0.6652191545617264,
+      "objective": 1.4988614500329696
+    },
+    {
+      "cfg": {
+        "conf_thr": 0.2,
+        "bg_frac": 0.7,
+        "area_k": 0.0,
+        "overlap_rule": "confidence"
+      },
+      "county_iou": 0.8201016543642673,
+      "township_iou": 0.6881437661636617,
+      "objective": 1.508245420527929
+    },
+    {
+      "cfg": {
+        "conf_thr": 0.2,
+        "bg_frac": 0.7,
+        "area_k": 0.0,
+        "overlap_rule": "centroid"
+      },
+      "county_iou": 0.8400784503715895,
+      "township_iou": 0.7112056762936005,
+      "objective": 1.55128412666519
+    },
+    {
+      "cfg": {
+        "conf_thr": 0.2,
+        "bg_frac": 0.7,
+        "area_k": 0.0,
+        "overlap_rule": "watershed"
+      },
+      "county_iou": 0.8328014476902373,
+      "township_iou": 0.6866926258990277,
+      "objective": 1.519494073589265
+    },
+    {
+      "cfg": {
+        "conf_thr": 0.3,
+        "bg_frac": 0.5,
+        "area_k": 4.0,
+        "overlap_rule": "confidence"
+      },
+      "county_iou": 0.8240057681987377,
+      "township_iou": 0.6271319918384037,
+      "objective": 1.4511377600371413
+    },
+    {
+      "cfg": {
+        "conf_thr": 0.3,
+        "bg_frac": 0.5,
+        "area_k": 4.0,
+        "overlap_rule": "centroid"
+      },
+      "county_iou": 0.8387424682627207,
+      "township_iou": 0.634046600602224,
+      "objective": 1.4727890688649445
+    },
+    {
+      "cfg": {
+        "conf_thr": 0.3,
+        "bg_frac": 0.5,
+        "area_k": 4.0,
+        "overlap_rule": "watershed"
+      },
+      "county_iou": 0.8251342537425046,
+      "township_iou": 0.62825588002163,
+      "objective": 1.4533901337641346
+    },
+    {
+      "cfg": {
+        "conf_thr": 0.3,
+        "bg_frac": 0.5,
+        "area_k": 8.0,
+        "overlap_rule": "confidence"
+      },
+      "county_iou": 0.8262196377560734,
+      "township_iou": 0.6756556712624777,
+      "objective": 1.5018753090185513
+    },
+    {
+      "cfg": {
+        "conf_thr": 0.3,
+        "bg_frac": 0.5,
+        "area_k": 8.0,
+        "overlap_rule": "centroid"
+      },
+      "county_iou": 0.8532942716807143,
+      "township_iou": 0.6879148885696316,
+      "objective": 1.5412091602503457
+    },
+    {
+      "cfg": {
+        "conf_thr": 0.3,
+        "bg_frac": 0.5,
+        "area_k": 8.0,
+        "overlap_rule": "watershed"
+      },
+      "county_iou": 0.8397028791465624,
+      "township_iou": 0.677738613650474,
+      "objective": 1.5174414927970363
+    },
+    {
+      "cfg": {
+        "conf_thr": 0.3,
+        "bg_frac": 0.5,
+        "area_k": 0.0,
+        "overlap_rule": "confidence"
+      },
+      "county_iou": 0.8302446323353183,
+      "township_iou": 0.696596378731053,
+      "objective": 1.5268410110663713
+    },
+    {
+      "cfg": {
+        "conf_thr": 0.3,
+        "bg_frac": 0.5,
+        "area_k": 0.0,
+        "overlap_rule": "centroid"
+      },
+      "county_iou": 0.8547203543420243,
+      "township_iou": 0.7097702666551895,
+      "objective": 1.5644906209972138
+    },
+    {
+      "cfg": {
+        "conf_thr": 0.3,
+        "bg_frac": 0.5,
+        "area_k": 0.0,
+        "overlap_rule": "watershed"
+      },
+      "county_iou": 0.8403014013523615,
+      "township_iou": 0.6981380150681499,
+      "objective": 1.5384394164205113
+    },
+    {
+      "cfg": {
+        "conf_thr": 0.3,
+        "bg_frac": 0.7,
+        "area_k": 4.0,
+        "overlap_rule": "confidence"
+      },
+      "county_iou": 0.8240057681987377,
+      "township_iou": 0.6271319918384037,
+      "objective": 1.4511377600371413
+    },
+    {
+      "cfg": {
+        "conf_thr": 0.3,
+        "bg_frac": 0.7,
+        "area_k": 4.0,
+        "overlap_rule": "centroid"
+      },
+      "county_iou": 0.8387424682627207,
+      "township_iou": 0.634046600602224,
+      "objective": 1.4727890688649445
+    },
+    {
+      "cfg": {
+        "conf_thr": 0.3,
+        "bg_frac": 0.7,
+        "area_k": 4.0,
+        "overlap_rule": "watershed"
+      },
+      "county_iou": 0.8251342537425046,
+      "township_iou": 0.62825588002163,
+      "objective": 1.4533901337641346
+    },
+    {
+      "cfg": {
+        "conf_thr": 0.3,
+        "bg_frac": 0.7,
+        "area_k": 8.0,
+        "overlap_rule": "confidence"
+      },
+      "county_iou": 0.8262196377560734,
+      "township_iou": 0.6756556712624777,
+      "objective": 1.5018753090185513
+    },
+    {
+      "cfg": {
+        "conf_thr": 0.3,
+        "bg_frac": 0.7,
+        "area_k": 8.0,
+        "overlap_rule": "centroid"
+      },
+      "county_iou": 0.8532942716807143,
+      "township_iou": 0.6879148885696316,
+      "objective": 1.5412091602503457
+    },
+    {
+      "cfg": {
+        "conf_thr": 0.3,
+        "bg_frac": 0.7,
+        "area_k": 8.0,
+        "overlap_rule": "watershed"
+      },
+      "county_iou": 0.8397028791465624,
+      "township_iou": 0.677738613650474,
+      "objective": 1.5174414927970363
+    },
+    {
+      "cfg": {
+        "conf_thr": 0.3,
+        "bg_frac": 0.7,
+        "area_k": 0.0,
+        "overlap_rule": "confidence"
+      },
+      "county_iou": 0.8302446323353183,
+      "township_iou": 0.696596378731053,
+      "objective": 1.5268410110663713
+    },
+    {
+      "cfg": {
+        "conf_thr": 0.3,
+        "bg_frac": 0.7,
+        "area_k": 0.0,
+        "overlap_rule": "centroid"
+      },
+      "county_iou": 0.8547203543420243,
+      "township_iou": 0.7097702666551895,
+      "objective": 1.5644906209972138
+    },
+    {
+      "cfg": {
+        "conf_thr": 0.3,
+        "bg_frac": 0.7,
+        "area_k": 0.0,
+        "overlap_rule": "watershed"
+      },
+      "county_iou": 0.8403014013523615,
+      "township_iou": 0.6981380150681499,
+      "objective": 1.5384394164205113
+    },
+    {
+      "cfg": {
+        "conf_thr": 0.4,
+        "bg_frac": 0.5,
+        "area_k": 4.0,
+        "overlap_rule": "confidence"
+      },
+      "county_iou": 0.8165666264318067,
+      "township_iou": 0.6172163101811917,
+      "objective": 1.4337829366129984
+    },
+    {
+      "cfg": {
+        "conf_thr": 0.4,
+        "bg_frac": 0.5,
+        "area_k": 4.0,
+        "overlap_rule": "centroid"
+      },
+      "county_iou": 0.8212691772996236,
+      "township_iou": 0.6218942645631631,
+      "objective": 1.4431634418627866
+    },
+    {
+      "cfg": {
+        "conf_thr": 0.4,
+        "bg_frac": 0.5,
+        "area_k": 4.0,
+        "overlap_rule": "watershed"
+      },
+      "county_iou": 0.816863859516547,
+      "township_iou": 0.6191930216980119,
+      "objective": 1.4360568812145589
+    },
+    {
+      "cfg": {
+        "conf_thr": 0.4,
+        "bg_frac": 0.5,
+        "area_k": 8.0,
+        "overlap_rule": "confidence"
+      },
+      "county_iou": 0.8273224758056548,
+      "township_iou": 0.6636076582412909,
+      "objective": 1.4909301340469456
+    },
+    {
+      "cfg": {
+        "conf_thr": 0.4,
+        "bg_frac": 0.5,
+        "area_k": 8.0,
+        "overlap_rule": "centroid"
+      },
+      "county_iou": 0.8506073009132676,
+      "township_iou": 0.6722674366890581,
+      "objective": 1.5228747376023257
+    },
+    {
+      "cfg": {
+        "conf_thr": 0.4,
+        "bg_frac": 0.5,
+        "area_k": 8.0,
+        "overlap_rule": "watershed"
+      },
+      "county_iou": 0.8410061820550856,
+      "township_iou": 0.6665965198876728,
+      "objective": 1.5076027019427585
+    },
+    {
+      "cfg": {
+        "conf_thr": 0.4,
+        "bg_frac": 0.5,
+        "area_k": 0.0,
+        "overlap_rule": "confidence"
+      },
+      "county_iou": 0.8299553706027198,
+      "township_iou": 0.6826715657625197,
+      "objective": 1.5126269363652396
+    },
+    {
+      "cfg": {
+        "conf_thr": 0.4,
+        "bg_frac": 0.5,
+        "area_k": 0.0,
+        "overlap_rule": "centroid"
+      },
+      "county_iou": 0.8508805171842635,
+      "township_iou": 0.691779491976832,
+      "objective": 1.5426600091610956
+    },
+    {
+      "cfg": {
+        "conf_thr": 0.4,
+        "bg_frac": 0.5,
+        "area_k": 0.0,
+        "overlap_rule": "watershed"
+      },
+      "county_iou": 0.8431046736645309,
+      "township_iou": 0.6855388970482462,
+      "objective": 1.5286435707127772
+    },
+    {
+      "cfg": {
+        "conf_thr": 0.4,
+        "bg_frac": 0.7,
+        "area_k": 4.0,
+        "overlap_rule": "confidence"
+      },
+      "county_iou": 0.8165666264318067,
+      "township_iou": 0.6172163101811917,
+      "objective": 1.4337829366129984
+    },
+    {
+      "cfg": {
+        "conf_thr": 0.4,
+        "bg_frac": 0.7,
+        "area_k": 4.0,
+        "overlap_rule": "centroid"
+      },
+      "county_iou": 0.8212691772996236,
+      "township_iou": 0.6218942645631631,
+      "objective": 1.4431634418627866
+    },
+    {
+      "cfg": {
+        "conf_thr": 0.4,
+        "bg_frac": 0.7,
+        "area_k": 4.0,
+        "overlap_rule": "watershed"
+      },
+      "county_iou": 0.816863859516547,
+      "township_iou": 0.6191930216980119,
+      "objective": 1.4360568812145589
+    },
+    {
+      "cfg": {
+        "conf_thr": 0.4,
+        "bg_frac": 0.7,
+        "area_k": 8.0,
+        "overlap_rule": "confidence"
+      },
+      "county_iou": 0.8273224758056548,
+      "township_iou": 0.6636076582412909,
+      "objective": 1.4909301340469456
+    },
+    {
+      "cfg": {
+        "conf_thr": 0.4,
+        "bg_frac": 0.7,
+        "area_k": 8.0,
+        "overlap_rule": "centroid"
+      },
+      "county_iou": 0.8506073009132676,
+      "township_iou": 0.6722674366890581,
+      "objective": 1.5228747376023257
+    },
+    {
+      "cfg": {
+        "conf_thr": 0.4,
+        "bg_frac": 0.7,
+        "area_k": 8.0,
+        "overlap_rule": "watershed"
+      },
+      "county_iou": 0.8410061820550856,
+      "township_iou": 0.6665965198876728,
+      "objective": 1.5076027019427585
+    },
+    {
+      "cfg": {
+        "conf_thr": 0.4,
+        "bg_frac": 0.7,
+        "area_k": 0.0,
+        "overlap_rule": "confidence"
+      },
+      "county_iou": 0.8299553706027198,
+      "township_iou": 0.6826715657625197,
+      "objective": 1.5126269363652396
+    },
+    {
+      "cfg": {
+        "conf_thr": 0.4,
+        "bg_frac": 0.7,
+        "area_k": 0.0,
+        "overlap_rule": "centroid"
+      },
+      "county_iou": 0.8508805171842635,
+      "township_iou": 0.691779491976832,
+      "objective": 1.5426600091610956
+    },
+    {
+      "cfg": {
+        "conf_thr": 0.4,
+        "bg_frac": 0.7,
+        "area_k": 0.0,
+        "overlap_rule": "watershed"
+      },
+      "county_iou": 0.8431046736645309,
+      "township_iou": 0.6855388970482462,
+      "objective": 1.5286435707127772
+    }
+  ],
+  "selected": {
+    "conf_thr": 0.3,
+    "bg_frac": 0.5,
+    "area_k": 0.0,
+    "overlap_rule": "centroid"
+  }
+}

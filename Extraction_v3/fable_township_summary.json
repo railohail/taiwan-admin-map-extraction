@@ -1,0 +1,15 @@
+{
+  "method": "claude_only_township",
+  "model": "claude-fable-5-1",
+  "n_images": 100,
+  "n_api_errors": 0,
+  "township": {
+    "macro_mean_iou": 0.15275212265508614,
+    "macro_iou_std": 0.1194348980546996,
+    "micro_mean_iou": 0.12656058430696762,
+    "recall@iou": 0.11319376533987914,
+    "precision@iou": 0.23538667496806975,
+    "top1_accuracy": 0.6,
+    "avg_false_positives_per_image": 0.84
+  }
+}

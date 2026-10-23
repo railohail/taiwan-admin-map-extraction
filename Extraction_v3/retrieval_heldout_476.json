@@ -1,0 +1,68 @@
+{
+  "collection": "all476",
+  "n_images": 476,
+  "n_base_editions": 28,
+  "k": 10,
+  "min_relevant": 3,
+  "queries": [
+    "新竹縣",
+    "桃園市",
+    "新北市",
+    "臺北市",
+    "宜蘭縣",
+    "基隆市",
+    "苗栗縣",
+    "臺中市",
+    "花蓮縣",
+    "新竹市",
+    "南投縣",
+    "彰化縣",
+    "雲林縣",
+    "高雄市",
+    "嘉義縣",
+    "臺東縣",
+    "嘉義市",
+    "臺南市",
+    "屏東縣"
+  ],
+  "results": {
+    "keyword (title)": {
+      "queries": 19,
+      "nDCG@10": 0.4614642411417314,
+      "spearman": 0.6086558542772891,
+      "MAP": 0.4887339755785992
+    },
+    "keyword (mentions)": {
+      "queries": 19,
+      "nDCG@10": 0.4033488270224287,
+      "spearman": 0.8070687774101111,
+      "MAP": 0.720960009418309
+    },
+    "detector-only": {
+      "queries": 19,
+      "nDCG@10": 0.7209860007622314,
+      "spearman": 0.8655695911265271,
+      "MAP": 0.8110828215386929
+    }
+  },
+  "comparisons": {
+    "keyword (title) vs keyword (mentions)": {
+      "diff": 0.05811541411930271,
+      "ci95": [
+        -0.05655129554919248,
+        0.16772646502446514
+      ],
+      "significant": false,
+      "n_queries": 19
+    },
+    "detector-only vs keyword (mentions)": {
+      "diff": 0.3176371737398027,
+      "ci95": [
+        0.22957843854611068,
+        0.41302002621786343
+      ],
+      "significant": true,
+      "n_queries": 19
+    }
+  }
+}

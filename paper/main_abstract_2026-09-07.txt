@@ -1,0 +1,21 @@
+\begin{abstract}
+Map images are searchable only through the text that accompanies them, which
+records \emph{whether} a place is shown, never \emph{how much}. We extract
+administrative regions---county and township---directly from map content,
+pairing a fine-tuned detection transformer with a vision--language model (VLM)
+that reasons over its output, trained on $141$ base map editions expanded to
+$\approx$86{,}000 annotated images. The pipeline works: county IoU rises from
+$0.74$ to $0.79$, and ranking figures by the detector's extracted areas beats an
+oracle place-name baseline in-domain ($0.98$ vs.\ $0.68$ nDCG@$10$). Its
+controls are the more transferable result. A rule-based baseline reproduces the
+entire reduction in spurious regions, leaving only county boundary attribution
+($+0.061$ IoU) attributable to vision--language reasoning. Refinement silently
+degrades hierarchical containment, from $99.8\%$ to $98.3\%$ of township area
+inside its parent, so $98.3\%$ misleads when reported alone; a deterministic
+projection restores it exactly and for free. Direct VLM extraction is weak
+($0.15$--$0.36$ county IoU) partly because of its output protocol, whose own
+ceiling, $0.589$, still trails the detector. A
+segmentation foundation model with an oracle namer reaches $0.338$: its
+proposals do not follow administrative boundaries. And richer place-name
+metadata buys retrieval recall, but not ranking.
+\end{abstract}

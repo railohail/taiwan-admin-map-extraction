@@ -1,0 +1,182 @@
+% =====================================================================
+% DATASET — polished 2026-07-03; all numbers verified against the build
+% (141 editions, 85,800 train / 476 valid, COCO joint-seg annotations,
+% random per-edition 80/20 split with zero edition overlap).
+% =====================================================================
+\section{Dataset}
+\label{sec:dataset}
+
+We construct a large-scale Taiwanese administrative map dataset in which every
+image is densely annotated at two hierarchical levels---county (縣市) and
+township (鄉鎮市區)---to train and evaluate the detector of
+Section~\ref{sec:method:detector}. Because no public dataset pairs Taiwanese map
+imagery with hierarchical region masks, we build one procedurally from official
+cartographic sources, following the GIS-based data-augmentation paradigm of
+\citet{hu2022enriching}: rather than manually labelling map figures, we render
+and augment labelled training images from official shapefiles. We extend that
+paradigm in three ways relevant to our task---annotations at two nested
+administrative levels rather than a single coarse label, per-instance
+segmentation masks rather than image-level classes, and multi-scale windowed
+sampling that exposes the model to the partial, variably-zoomed views typical of
+real figures.
+
+\subsection{Base Sources}
+\label{sec:dataset:sources}
+The raster basis is a collection of $141$ high-resolution base map
+images, an average of roughly six distinct map editions per county (the
+editions are not distributed evenly: some sheets cover a county and its
+constituent city together, so per-county counts range from three to nine).
+Critically, these editions span a roughly three-decade temporal range:
+the corpus includes editions dated as early as $1982$ alongside editions from
+the late $2010$s (e.g.\ Republic-of-China year $106$, i.e.\ $2017$), as well as
+multiple official Ministry of the Interior (MOI) map series. Over this period,
+Taiwanese cartographic conventions---colour schemes, label typography, and even
+some township boundary definitions---have shifted, so the corpus exposes the
+model to substantial stylistic variation. This is deliberate: it forces the
+model to recognise regions from visual cues that remain consistent across eras
+(shape, relative position, adjacency) rather than overfitting to a single
+cartographic style.
+
+Region geometry comes from the official MOI administrative boundary shapefiles:
+a county layer of $22$ units and a township layer of $368$ units, each carrying
+a stable identifier and the county$\to$township parent relationship used to
+build the label hierarchy. From these vectors we derive, for every image, exact
+polygon annotations registered to the raster.
+
+\subsection{Multi-Scale Windowed Sampling}
+\label{sec:dataset:sampling}
+Academic figures rarely show a complete, centred administrative map; they show
+cropped, partial, and variably-zoomed views. To expose the model to this
+variation, we sample each base map with multiple windows rather than using a
+single global view. Windows are taken at several scales and framings---full
+extent, near-full ($95\%$), and asymmetric crops (e.g.\ $80\%\times50\%$ and
+$50\%\times80\%$)---and tiled across the image so that administrative regions
+appear at different positions, scales, and degrees of truncation. Region
+polygons are clipped to each window and their coordinates re-expressed in the
+window frame; windows exceeding a maximum side length are downscaled
+to $800$\,px. We additionally support a per-county crop mode with a
+configurable edge buffer for single-region views.
+
+\subsection{Boundary-Preserving Augmentation}
+\label{sec:dataset:aug}
+Augmentation must enlarge appearance diversity \emph{without} distorting the
+geometric boundaries that define a region's identity---the very cue the model
+must learn~\citep{baranwal2026barebones}. The same principle motivated
+\citet{hu2022enriching} to binarise map images so the model attends to shape
+rather than colour; rather than discard colour outright, we retain it and instead
+vary it in geometry-preserving ways. We therefore favour photometric and
+boundary-aware augmentations:
+\begin{itemize}
+  \item \textbf{Hue/colour jitter} in HSV space (hue shift $\pm0.3$ on the
+  $[0,1]$ normalised hue circle, i.e.\ up to $\pm108^{\circ}$; saturation
+  $\times[0.8,1.2]$, value $\times[0.9,1.1]$), which alters cartographic colour
+  conventions while leaving every pixel's location---and hence every
+  boundary---unchanged.
+  \item \textbf{Grayscale conversion}, removing colour entirely so the model
+  must rely on shape and structure, again geometry-preserving.
+  \item \textbf{Style variants.} We additionally render each map in
+  abstracted styles---line drawings (boundaries only) and filled
+  silhouettes---which strip texture and colour to expose pure regional shape.
+  These approximate the diverse renderings of real figures while preserving the
+  exact boundaries.
+  \item \textbf{Boundary-aware noise injection.} We add Gaussian, salt-and-pepper,
+  speckle, Perlin, and textured noise, but modulate its intensity by distance to
+  the region boundary: an inner buffer (radius $5$--$12$\,px) is excluded and a
+  per-region distance transform applies an exponential fall-off toward edges, so
+  noise corrupts region interiors without smearing the boundaries.
+\end{itemize}
+Geometry-altering transforms are used sparingly: we apply small in-plane
+rotations ($\pm30^{\circ}$) whose polygons are exactly re-transformed and
+re-clipped to the image, but we deliberately avoid non-rigid warps that would
+falsify boundary shape. On the training split the augmentations are composed
+(noise $\times$ hue $\times$ rotation), while validation/test images use the
+clean, un-augmented view. The final training set merges
+the colour maps with their style variants (grayscale, line-drawing, and
+silhouette renderings); Section~\ref{sec:res:detector} shows that adding these
+variants improves performance on real colour maps.
+
+\subsection{Hierarchical Annotation}
+\label{sec:dataset:anno}
+Every image receives two aligned annotation layers: a county layer ($L_0$, $22$
+classes) and a township layer ($L_1$, $368$ classes), each stored as
+per-instance segmentation polygons in COCO format, with both levels stored in
+a single joint annotation file. The parent county of every township is recorded
+from the shapefile attribute table, giving the explicit county--township
+containment structure consumed by the hierarchy-guided refinement operations
+(Section~\ref{sec:method:refine}).
+
+\paragraph{Label provenance and validation.}
+No mask in this dataset is drawn by hand. Every label is the official shapefile
+geometry carried into image coordinates by the registration of its base map, and
+every derived image inherits its labels from that one transform. Annotation
+quality is therefore registration quality. We quantify it on the independent
+set of published figures, where the map outline stands against a plain ground
+and can be measured: the shapefile outline lies a median of $1.0$ pixel from the
+printed edge (Section~\ref{sec:res:real}, Appendix~\ref{app:real}). The same
+measure is uninformative on the base map sheets themselves, whose dense linework
+places an edge near every pixel; there the evidence is indirect, namely that a
+detector trained on these labels reproduces held-out editions at $0.77$ county
+IoU, which labels misregistered by more than a few pixels would not permit. An
+audit of the labels during this work found one systematic error, townships that
+share a name across counties being merged, which was corrected before any
+reported experiment.
+
+\subsection{Statistics}
+\label{sec:dataset:stats}
+The full pipeline yields $85{,}800$ training and $476$ validation images
+spanning $22$ counties and $368$ townships. These counts should be read for what
+they are: they are windowed crops and augmentations derived from $141$ source
+map editions, of which $113$ fall in the training split and $28$ in the
+validation split. The image counts therefore measure the size of the generated
+training signal, not the amount of independent cartographic variation available;
+the edition counts measure the latter, and they are the numbers against which the
+generalisation claim in Section~\ref{sec:results} should be judged. We state both
+throughout rather than leading with the larger one.
+
+We split at the level of source map
+editions rather than augmented images: each edition is randomly assigned to
+training or validation (an $80/20$ ratio with a fixed seed), and every windowed
+crop and augmentation of an edition inherits its assignment; we verified that no
+base map appears in both splits. Because the editions span the full temporal
+range of the corpus, this edition-level split ensures the model is validated on
+map editions---and thus cartographic styles---it never saw during training,
+rather than on near-duplicate augmentations of training images.
+
+Two limits of this design should be stated explicitly. First, the split is
+random across editions rather than directional in time, so it supports a claim
+about held-out \emph{editions} spanning three decades, not a claim that a model
+trained on older maps transfers to newer ones. Second, and more importantly,
+every one of the $22$ county shapes and $368$ township shapes appears in both
+splits: only the cartographic \emph{rendering} is held out, never the geometry.
+A model can therefore satisfy this benchmark by memorising the shape of Taiwan,
+which is precisely the failure mode we attribute to VLMs in
+Section~\ref{sec:intro}. We return to this asymmetry in
+Section~\ref{sec:conclusion}.
+% NOTE FOR EXPERIMENTS (Path A): this edition-level split IS the primary
+% evaluation — held-out editions test cross-era generalisation, the paper's
+% headline claim. A small real-academic-figure set is used as a SECONDARY,
+% honest evaluation to characterise the domain gap (a stated limitation /
+% motivation for the ongoing figure-like-augmentation work).
+
+\begin{table}[t]
+\centering
+\caption{Dataset summary. The image counts are \emph{derived}: they are windowed
+crops and augmentations of a much smaller set of distinct base map editions,
+which is the quantity that governs how much genuinely independent cartographic
+variation the dataset contains.}
+\label{tab:dataset}
+\begin{tabular}{lr}
+\toprule
+Property & Value \\
+\midrule
+County classes ($L_0$)        & 22 \\
+Township classes ($L_1$)      & 368 \\
+\textbf{Distinct base map editions (train / val)} & \textbf{113 / 28} \\
+Temporal span                 & $\approx$1982--2017 ($\sim$3 decades) \\
+Annotated images after augmentation (train / val) & 85,800 / 476 \\
+Window scales / framings      & 4 \\
+Split                          & edition-level, 80 / 20, disjoint \\
+Annotation                    & per-instance polygons, 2 levels \\
+\bottomrule
+\end{tabular}
+\end{table}
