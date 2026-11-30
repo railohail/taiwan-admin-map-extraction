@@ -1,0 +1,14 @@
+{
+ "coordinate_grid": false,
+ "coordinate_ticks": false,
+ "frame_bars": false,
+ "coordinate_labels": [],
+ "usable": false,
+ "other_aids": [
+  "Compass rose with cardinal directions",
+  "Legend identifies 臺中市行政區界 (Taichung City administrative boundaries)"
+ ],
+ "note": "No printed coordinate values or graduated coordinate frame are visible. The gray lines are administrative boundaries, not a coordinate grid.",
+ "image": "data_2272_37672",
+ "control": false
+}

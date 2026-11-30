@@ -1,0 +1,5 @@
+{
+ "choice": "B",
+ "counties": [],
+ "why": "The main map shows only 雲林縣. Its township labels are all 雲林縣 townships: 麥寮, 崙背, 二崙, 西螺, 莿桐, 林內, 斗六, 古坑, 虎尾, 土庫, 元長, 四湖, 口湖, 水林, 北港 and others. Option B names 雲林縣 alone, and its outline traces the printed coast and county edge closely (0.23 px). Option A adds 嘉義縣 and its outline is clearly misaligned. Option F wrongly includes 嘉義縣."
+}

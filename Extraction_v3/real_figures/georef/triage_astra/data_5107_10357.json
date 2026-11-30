@@ -1,0 +1,15 @@
+{
+ "coordinate_grid": false,
+ "coordinate_ticks": false,
+ "frame_bars": false,
+ "coordinate_labels": [],
+ "usable": false,
+ "other_aids": [
+  "Inset locator map of Taiwan with a highlighted area",
+  "Chinese place names, including Taichung, Changhua, Nantou, and Miaoli",
+  "Coastline and administrative boundaries"
+ ],
+ "note": "No printed coordinate values are visible. The map cannot be georeferenced from coordinates printed on this figure.",
+ "image": "data_5107_10357",
+ "control": false
+}

@@ -1,0 +1,7 @@
+{
+ "choice": "revise",
+ "counties": [
+  "臺北市"
+ ],
+ "why": "The main map shows only Taipei City's districts (北投, 士林, 內湖, 南港, 文山, 大安, etc.); the surrounding New Taipei area is a blank basemap neighbour. B names only 臺北市 but its outline is badly misaligned with the printed boundary. A and C add or substitute 新北市, and C's Taipei outline does not match. F's Taipei region roughly fits but also labels the blank surroundings as 新北市."
+}

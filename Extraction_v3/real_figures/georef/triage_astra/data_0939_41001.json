@@ -1,0 +1,16 @@
+{
+ "coordinate_grid": false,
+ "coordinate_ticks": false,
+ "frame_bars": false,
+ "coordinate_labels": [],
+ "usable": false,
+ "other_aids": [
+  "Chinese place names on the map",
+  "Inset locator map of Taiwan with the study area highlighted",
+  "Scale bar labeled 0, 5, 10 Kilometers",
+  "North arrow"
+ ],
+ "note": "No printed coordinate values are visible. Diagonal background hatching is not a coordinate grid, and the alternating scale bar is not a graduated map frame.",
+ "image": "data_0939_41001",
+ "control": false
+}

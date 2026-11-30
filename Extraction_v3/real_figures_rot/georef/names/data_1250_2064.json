@@ -1,0 +1,7 @@
+{
+ "counties": [
+  "臺南市"
+ ],
+ "partial": true,
+ "note": "The main map shows the townships of former 臺南縣 (now part of 臺南市), with 1990 population classes. Former 臺南市 is left blank to the southwest, so only part of current 臺南市 is drawn. Identified from the township shape and population pattern (e.g., 永康 as the darkest unit); there is no explicit label."
+}

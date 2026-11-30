@@ -1,0 +1,10 @@
+{
+ "counties": [
+  "桃園市",
+  "新北市",
+  "臺北市",
+  "基隆市"
+ ],
+ "partial": true,
+ "note": "The main map appears to show northern Taiwan, from the Taoyuan coast in the west to the northeastern cape near Sandiaojiao in the east. It includes the Taipei basin, the north coast and Keelung. The southern mountainous districts seem omitted (e.g. Taoyuan's Fuxing, New Taipei's Wulai), so coverage is likely partial. The identification is inferred from the map's shape and scale, since no boundaries are labelled."
+}

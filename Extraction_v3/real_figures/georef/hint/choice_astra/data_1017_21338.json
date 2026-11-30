@@ -1,0 +1,9 @@
+{
+ "choice": "revise",
+ "counties": [
+  "桃園市",
+  "新竹縣",
+  "宜蘭縣"
+ ],
+ "why": "The main map depicts the Shimen Reservoir catchment, spanning 桃園市、新竹縣 and 宜蘭縣, rather than Chiayi or the other proposed counties. 新北市 is labelled in a blank neighbouring area. The magenta overlays do not follow the mapped outer boundary, and E incorrectly includes blank neighbours and the legend."
+}

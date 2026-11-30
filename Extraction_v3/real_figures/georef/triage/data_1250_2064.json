@@ -1,0 +1,17 @@
+{
+ "coordinate_grid": false,
+ "coordinate_ticks": false,
+ "frame_bars": false,
+ "coordinate_labels": [],
+ "usable": false,
+ "other_aids": [
+  "scale bar (0-5-10 km)",
+  "north arrow",
+  "administrative district boundaries",
+  "legend (population classes, school establishment)",
+  "year label 1990年"
+ ],
+ "note": "Choropleth map of district populations and school locations, likely in Taiwan. No coordinate grid, ticks or coordinate labels are printed and no place names are shown, so it cannot be georeferenced from printed coordinates. Only the district outline shapes could be used for matching.",
+ "image": "data_1250_2064",
+ "control": false
+}

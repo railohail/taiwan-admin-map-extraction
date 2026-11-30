@@ -1,0 +1,7 @@
+{
+ "counties": [
+  "桃園市"
+ ],
+ "partial": true,
+ "note": "The main map appears to show the northern plateau of Taoyuan at village level. The black no-data area at the top-middle seems to be the airport area, and the southeastern mountain district (Fuxing) seems to be largely cut off or marked as no data, so Taoyuan is only partly drawn. The identification is inferred from the coastline shape and scale; the map has no place names."
+}

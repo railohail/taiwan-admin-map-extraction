@@ -1,0 +1,9 @@
+{
+ "choice": "revise",
+ "counties": [
+  "新北市",
+  "臺北市",
+  "基隆市"
+ ],
+ "why": "The main map draws the whole Taipei area, with 台北市 as a unit inside the old Taipei County (新北市), and its northeast coast is continuous. In A and B the magenta outline turns inland in the northeast, leaving out ground the figure fills, which matches the shape of 基隆市. So 基隆市 is drawn but not named in any option. F treats everything as 新北市 alone."
+}

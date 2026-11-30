@@ -1,0 +1,15 @@
+{
+ "coordinate_grid": false,
+ "coordinate_ticks": false,
+ "frame_bars": false,
+ "coordinate_labels": [],
+ "usable": false,
+ "other_aids": [
+  "scale bar",
+  "north arrow",
+  "administrative boundaries"
+ ],
+ "note": "The map shows administrative boundaries (Miaoli County, Taiwan) with numbered points representing school codes, a north arrow, and a 0-10 km scale bar, but lacks any coordinate grid, ticks, or labels.",
+ "image": "data_1258_15356",
+ "control": false
+}

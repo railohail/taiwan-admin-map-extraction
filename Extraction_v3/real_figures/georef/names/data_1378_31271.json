@@ -1,0 +1,12 @@
+{
+ "counties": [
+  "嘉義縣",
+  "嘉義市",
+  "臺南市",
+  "高雄市",
+  "屏東縣",
+  "臺東縣"
+ ],
+ "partial": false,
+ "note": "Southern Taiwan: Chiayi County with Chiayi City, Tainan (old county plus city), Kaohsiung (old county plus city), Pingtung with Liuqiu island, and Taitung with Green Island and Orchid Island."
+}

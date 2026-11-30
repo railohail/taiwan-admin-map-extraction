@@ -1,0 +1,17 @@
+{
+ "coordinate_grid": false,
+ "coordinate_ticks": false,
+ "frame_bars": false,
+ "coordinate_labels": [],
+ "usable": false,
+ "other_aids": [
+  "place names (三灣鄉, 頭份鎮, 新竹縣 峨眉鄉, 造橋鄉, 頭屋鄉, 獅潭鄉, 南庄鄉, village names such as 內灣村, 銅鏡村, 三灣村, 北埔村, 頂寮村, 永和村, 員林村, 南富村, 獅山村, 大坪村, 大河村, 田美村, 東村, 西村, 東河村, 南江村)",
+  "road numbers (Provincial Highway 3, County Road 124, township roads 苗5, 苗14, 苗17, 苗17-1, 苗17-2, 苗17-3, 苗18, 苗19, 苗19-1, 苗20, 苗20-2, 苗20-3, 苗21)",
+  "administrative boundaries (county, township, village)",
+  "legend",
+  "scale bar (0–2 公里)"
+ ],
+ "note": "Map of Sanwan Township, Miaoli County, Taiwan, showing village boundaries and roads. It has no graticule, tick marks, graduated frame, or printed coordinate values. It could only be georeferenced using place names, road numbers and boundary shapes.",
+ "image": "data_2216_2167",
+ "control": false
+}

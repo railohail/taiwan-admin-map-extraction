@@ -1,0 +1,15 @@
+{
+ "coordinate_grid": false,
+ "coordinate_ticks": false,
+ "frame_bars": false,
+ "coordinate_labels": [],
+ "usable": false,
+ "other_aids": [
+  "north arrow",
+  "scale bar",
+  "administrative boundaries"
+ ],
+ "note": "No coordinates, grid, or tick marks are present on the map; only a north arrow, scale bar, and administrative boundaries (former Tainan County/City) are shown.",
+ "image": "data_1250_2064",
+ "control": false
+}

@@ -1,0 +1,16 @@
+{
+ "coordinate_grid": false,
+ "coordinate_ticks": false,
+ "frame_bars": false,
+ "coordinate_labels": [],
+ "usable": false,
+ "other_aids": [
+  "north arrow",
+  "place names in legend (士林區, 台北市)",
+  "road network",
+  "administrative boundaries"
+ ],
+ "note": "No coordinate grid, ticks, or labels are present. The dotted pattern is an ArcView layout background grid, not geographic coordinates.",
+ "image": "data_1430_32821",
+ "control": false
+}

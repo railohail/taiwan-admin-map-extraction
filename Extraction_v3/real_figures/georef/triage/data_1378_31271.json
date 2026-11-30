@@ -1,0 +1,11 @@
+{
+ "coordinate_grid": false,
+ "coordinate_ticks": false,
+ "frame_bars": false,
+ "coordinate_labels": [],
+ "usable": false,
+ "other_aids": [],
+ "note": "A dot-distribution outline map of southern Taiwan with administrative boundaries. It has no grid, ticks, coordinate labels, place names, scale bar, north arrow or inset map, so it cannot be georeferenced from printed coordinates.",
+ "image": "data_1378_31271",
+ "control": false
+}

@@ -1,0 +1,7 @@
+{
+ "choice": "revise",
+ "counties": [
+  "臺北市"
+ ],
+ "why": "The main map draws only 臺北市, with its district boundaries; 新北市 is blank surrounding context. A and B are misaligned, while E incorrectly includes the surrounding area as 新北市."
+}

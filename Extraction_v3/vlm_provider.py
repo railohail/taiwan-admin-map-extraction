@@ -109,21 +109,30 @@ class _Gemini:
     """Byte-identical to the original hardcoded call path."""
     name = "gemini"
     model_id = GEMINI_MODEL
+    # API_KEY's project ran out of credit in 2026-11; GEMINI_API is the live key
+    key_vars = ("GEMINI_API", "API_KEY", "GOOGLE_API_KEY")
 
     def __init__(self):
-        api_key = os.environ.get("API_KEY") or os.environ.get("GOOGLE_API_KEY")
+        api_key = next((os.environ[k] for k in self.key_vars if os.environ.get(k)), None)
         if not api_key or "YOUR_API_KEY" in api_key:
-            raise ValueError("Missing API_KEY for Gemini")
+            raise ValueError(f"Missing {self.key_vars[0]} for {self.model_id}")
         import google.generativeai as genai
         genai.configure(api_key=api_key)
         self._m = genai.GenerativeModel(
-            GEMINI_MODEL,
+            self.model_id,
             generation_config={"temperature": 0, "response_mime_type": "application/json"},
         )
 
     def generate(self, parts):
         resp = self._m.generate_content([_to_pil(p) for p in parts])
         return resp.text or ""
+
+
+class _Argon(_Gemini):
+    """Gemini 4 Argon, same API and call shape as the paper's Gemini path."""
+    name = "argon"
+    model_id = "gemini-4-argon"
+    key_vars = ("GEMINI_API", "GEMINI_API_KEY")
 
 
 class _Claude:
@@ -229,13 +238,49 @@ class _Opus5(_Fable51):
     model_id = "claude-opus-5"
 
 
+class _Opus55(_Fable51):
+    name = "opus55"
+    model_id = "claude-opus-5-5"
+
+
 class _Sonnet5(_Fable51):
     name = "sonnet5"
     model_id = "claude-sonnet-5"
 
 
+class _Astra:
+    """GPT-6 Astra-1 on its own Foundry resource. Served through the Responses
+    API on the OpenAI-compatible v1 path, so it does not share _GPT's call."""
+    name = "astra"
+    model_id = "gpt-6-astra-1"
+    endpoint = "https://railohail-resource.services.ai.azure.com/openai/v1"
+
+    def __init__(self):
+        api_key = os.environ.get("AZURE_API_ASTRA")
+        if not api_key or "YOUR_API_KEY" in api_key:
+            raise ValueError("Missing AZURE_API_ASTRA for Astra")
+        from openai import OpenAI
+        self._c = OpenAI(base_url=self.endpoint, api_key=api_key, timeout=600.0)
+
+    def generate(self, parts):
+        content = []
+        for p in parts:
+            if isinstance(p, str):
+                content.append({"type": "input_text", "text": p})
+            else:
+                content.append({"type": "input_image",
+                                "image_url": "data:image/png;base64," + _png_b64(p)})
+        resp = self._c.responses.create(
+            model=self.model_id,
+            input=[{"role": "user", "content": content}],
+            text={"format": {"type": "json_object"}},
+            max_output_tokens=MAX_TOKENS,
+        )
+        return extract_json_object(resp.output_text or "")
+
+
 _REGISTRY = {"gemini": _Gemini, "claude": _Claude, "fable": _Fable, "gpt": _GPT,
-             "fable51": _Fable51, "opus5": _Opus5, "sonnet5": _Sonnet5}
+             "fable51": _Fable51, "opus5": _Opus5, "opus55": _Opus55, "astra": _Astra, "argon": _Argon, "sonnet5": _Sonnet5}
 _CACHE = {}
 
 
@@ -274,6 +319,7 @@ def generate(parts, name=None, retries=4, base_delay=5.0):
             transient = any(k in msg for k in (
                 "RemoteProtocolError", "overloaded", "Overloaded", "APIConnectionError",
                 "APITimeoutError", "ReadTimeout", "IncompleteRead", "502", "503", "529",
+                "429", "ResourceExhausted",
             ))
             if not transient or attempt == retries - 1:
                 raise

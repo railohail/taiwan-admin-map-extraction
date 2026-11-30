@@ -1,0 +1,7 @@
+{
+ "counties": [
+  "臺北市"
+ ],
+ "partial": true,
+ "note": "The main map shows part of Taipei City, centred on Shilin District (士林區), with buffer zones around fire stations, plus neighbouring districts (Beitou, Zhongshan, Neihu, etc.) drawn from the Taipei City district boundary layer (北市區界圖). The yellow areas appear to be other Taipei districts. No counties outside Taipei City are drawn."
+}

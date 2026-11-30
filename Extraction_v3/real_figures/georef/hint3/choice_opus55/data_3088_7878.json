@@ -1,0 +1,7 @@
+{
+ "choice": "revise",
+ "counties": [
+  "桃園市"
+ ],
+ "why": "The main map shows a single county with a coastline to the northwest, dense urban road networks in the centre, and mountainous no-data districts to the southeast. This shape and its scale of about 35–40 km match 桃園市, though the identification is inferred from the outline and scale. No option fits. A outlines 彰化縣, whose coast faces west rather than north, so the shape does not match. B–F place Taipei, New Taipei, Keelung or Taichung outlines over parts of the map, and none of them follow its outer edge. G's regions cut across the printed boundaries, with labels that do not fit them."
+}

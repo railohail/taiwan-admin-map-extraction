@@ -1,0 +1,15 @@
+{
+ "coordinate_grid": false,
+ "coordinate_ticks": false,
+ "frame_bars": false,
+ "coordinate_labels": [],
+ "usable": false,
+ "other_aids": [
+  "District place names, including 北投區, 士林區, 內湖區, 松山區 and 文山區",
+  "District boundaries",
+  "Road network and river courses"
+ ],
+ "note": "No printed coordinate values are visible. The border is not a graduated map frame; no scale bar, north arrow or inset locator map is visible.",
+ "image": "data_5579_19288",
+ "control": false
+}

@@ -1,0 +1,8 @@
+{
+ "choice": "revise",
+ "counties": [
+  "新北市",
+  "桃園市"
+ ],
+ "why": "The map depicts townships and districts across northern Taoyuan City (Xinwu, Guanyin, Dayuan, Luzhu, Guishan, Taoyuan, Bade, Zhongli, Pingzhen, Yangmei, Longtan, Daxi) and western New Taipei City (Bali, Linkou, Wugu, Taishan, Xinzhuang, Shulin, Yingge, Sanxia, etc.), without Taipei City. All provided options are misaligned or include the wrong set of counties."
+}

@@ -1,0 +1,17 @@
+{
+ "coordinate_grid": false,
+ "coordinate_ticks": false,
+ "frame_bars": false,
+ "coordinate_labels": [],
+ "usable": false,
+ "other_aids": [
+  "north arrow",
+  "scale bar (0-4 mi)",
+  "station place names (e.g. 美濃, 楠梓, 仁武, 大寮, 林園, 前鎮, 前金, 鳳山, 左營, 小港)",
+  "legend of monitoring stations",
+  "administrative boundary outline (Kaohsiung area, Taiwan)"
+ ],
+ "note": "No printed coordinates, grid, or ticks; only place names, scale bar and north arrow could aid locating the map.",
+ "image": "data_7179_21435",
+ "control": false
+}

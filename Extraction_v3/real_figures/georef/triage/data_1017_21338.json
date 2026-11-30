@@ -1,0 +1,17 @@
+{
+ "coordinate_grid": false,
+ "coordinate_ticks": false,
+ "frame_bars": false,
+ "coordinate_labels": [],
+ "usable": false,
+ "other_aids": [
+  "place names: 新北市, 新竹縣, 宜蘭縣",
+  "scale bar (0-10 Kilometers)",
+  "north arrow",
+  "township boundaries (台灣鄉鎮界)",
+  "Shihmen Reservoir catchment outline"
+ ],
+ "note": "No printed coordinates, grid lines, or ticks on the frame. The numbers along the bottom belong to the scale bar. Location could only be inferred from the county names and the Shihmen Reservoir watershed shape.",
+ "image": "data_1017_21338",
+ "control": false
+}

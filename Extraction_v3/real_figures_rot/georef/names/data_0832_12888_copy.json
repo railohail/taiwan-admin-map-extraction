@@ -1,0 +1,9 @@
+{
+ "counties": [
+  "臺北市",
+  "新北市",
+  "基隆市"
+ ],
+ "partial": false,
+ "note": "The main map shows the Taipei metropolitan area (Taipei City, former Taipei County, and likely Keelung City), drawn rotated, with 1997 convenience-store distribution symbols. Keelung's inclusion is uncertain; it is inferred from the outline of the northeastern tip."
+}

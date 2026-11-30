@@ -1,0 +1,16 @@
+{
+ "coordinate_grid": false,
+ "coordinate_ticks": false,
+ "frame_bars": false,
+ "coordinate_labels": [],
+ "usable": false,
+ "other_aids": [
+  "township place names (Yunlin County, Taiwan: 麥寮, 崙背, 二崙, 西螺, 莿桐, 林內, 台西, 褒忠, 虎尾, 斗六, 東勢鄉, 土庫, 斗南, 元長, 大埤, 古坑, 四湖, 北港, 口湖, 水林)",
+  "scale bar (0-5 公里)",
+  "north arrow (北)",
+  "administrative boundaries"
+ ],
+ "note": "The map has a plain frame with no printed coordinates, ticks, or graticule. It could only be georeferenced from the township boundaries and names, which identify Yunlin County, Taiwan.",
+ "image": "data_6910_37350",
+ "control": false
+}

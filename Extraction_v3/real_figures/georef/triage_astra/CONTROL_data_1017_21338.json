@@ -1,0 +1,25 @@
+{
+ "coordinate_grid": true,
+ "coordinate_ticks": false,
+ "frame_bars": false,
+ "coordinate_labels": [
+  "121.20E",
+  "121.30E",
+  "121.40E",
+  "121.50E",
+  "24.80N",
+  "24.70N",
+  "24.60N",
+  "24.50N",
+  "24.40N"
+ ],
+ "usable": true,
+ "other_aids": [
+  "Place names: 新北市, 新竹縣, 宜蘭縣",
+  "Kilometre scale bar",
+  "Compass rose with north indicated"
+ ],
+ "note": "Multiple readable longitude and latitude labels locate grid lines on both axes. Another longitude label at the upper-right edge is cropped and cannot be read completely. No separate coordinate ticks or alternating graduated frame are visible.",
+ "image": "CONTROL_data_1017_21338",
+ "control": true
+}

@@ -1,0 +1,5 @@
+{
+ "choice": "B",
+ "counties": [],
+ "why": "The main map shows the four coastal districts of Taoyuan City (新屋, 觀音, 大園, 蘆竹), so the correct county is 桃園市. Option B is the only option naming 桃園市. Its alignment is imperfect: the outline does not sit on the printed coastline or edges. Option A (嘉義縣) and the detector regions in F (嘉義縣, 臺中市, 嘉義市, 臺南市, 新北市) name the wrong counties, so B is the best available choice."
+}

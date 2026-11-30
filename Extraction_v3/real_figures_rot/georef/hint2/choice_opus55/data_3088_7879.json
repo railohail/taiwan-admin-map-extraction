@@ -1,0 +1,7 @@
+{
+ "choice": "revise",
+ "counties": [
+  "桃園市"
+ ],
+ "why": "The main map shows a single county matching Taoyuan: a northwest-facing coastline, a no-data mountainous southeast (Fuxing), and a width of about 45 km. Option C names Taoyuan but its outline is rotated and does not follow the figure's coast or outer edges. Options A, B and D bring in the wrong counties. Option F follows the outer edge but splits the area into Taoyuan and New Taipei, which is also the wrong set. The correct set is Taoyuan alone, though since C names it, this revise is borderline under the rules."
+}

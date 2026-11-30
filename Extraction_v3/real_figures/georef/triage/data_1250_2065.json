@@ -1,0 +1,15 @@
+{
+ "coordinate_grid": false,
+ "coordinate_ticks": false,
+ "frame_bars": false,
+ "coordinate_labels": [],
+ "usable": false,
+ "other_aids": [
+  "scale bar (0-5-10 km)",
+  "north arrow",
+  "district boundaries (appears to be northern Taiwan, Taipei/Keelung area)"
+ ],
+ "note": "Choropleth map of population growth 1955-1970 with school locations; no printed coordinates, grid, or ticks. The 1955-1970 label is a time period, not a coordinate. Only a scale bar and north arrow are present.",
+ "image": "data_1250_2065",
+ "control": false
+}

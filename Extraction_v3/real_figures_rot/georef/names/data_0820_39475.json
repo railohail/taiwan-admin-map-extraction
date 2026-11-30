@@ -1,0 +1,9 @@
+{
+ "counties": [
+  "臺北市",
+  "新北市",
+  "基隆市"
+ ],
+ "partial": true,
+ "note": "Best-guess reading of the 1997 store-cluster grid map: the shape matches the Taipei metropolitan area. The dense black cluster in the centre is read as Taipei City. The western lobe and the northern bump are read as plain or coastal parts of 新北市. The eastern tail is read as Keelung and the northeast coast. Southern mountain townships of 新北市 (e.g. Wulai, Pinglin) appear to be left out, so the drawing is partial. No county labels are shown, so these identifications rest on outline shape alone."
+}

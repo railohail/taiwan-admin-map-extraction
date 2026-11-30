@@ -1,0 +1,8 @@
+{
+ "choice": "revise",
+ "counties": [
+  "屏東縣",
+  "臺東縣"
+ ],
+ "why": "The main map shows the Paiwan distribution in eastern Pingtung and southern Taitung; Kaohsiung is not part of the mapped distribution. All options incorrectly include 高雄市, and their overlays fail to follow the printed coastlines and outer boundaries."
+}

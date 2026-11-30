@@ -1,0 +1,8 @@
+{
+ "counties": [
+  "臺北市",
+  "新北市"
+ ],
+ "partial": false,
+ "note": "The main map appears to show the Taipei metropolitan area: Taipei City at the centre, where the dense clusters are, surrounded by former Taipei County (now 新北市). Keelung (基隆市) may also be included near the northeast coast, but no separate boundary is clearly visible, so it is not listed."
+}

@@ -1,0 +1,15 @@
+{
+ "coordinate_grid": false,
+ "coordinate_ticks": false,
+ "frame_bars": false,
+ "coordinate_labels": [],
+ "usable": false,
+ "other_aids": [
+  "place names (臺南縣, 臺南市, 高雄縣, 高雄市, 屏東縣, 臺南測候站, 高雄測候站, 恆春測候站)",
+  "north arrow",
+  "scale bar (0, 25, 50km)"
+ ],
+ "note": "The map shows administrative boundaries of southern Taiwan (Tainan, Kaohsiung, Pingtung) with a scale bar and north arrow, but lacks any coordinate grid, ticks, or labels.",
+ "image": "data_5980_40539",
+ "control": false
+}

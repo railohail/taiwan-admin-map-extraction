@@ -1,0 +1,15 @@
+{
+ "coordinate_grid": false,
+ "coordinate_ticks": false,
+ "frame_bars": false,
+ "coordinate_labels": [],
+ "usable": false,
+ "other_aids": [
+  "north arrow",
+  "scale bar",
+  "distinctive administrative boundary (Nantou County, Taiwan)"
+ ],
+ "note": "No coordinate grid, ticks, or labels are present on the map.",
+ "image": "data_3257_34242",
+ "control": false
+}

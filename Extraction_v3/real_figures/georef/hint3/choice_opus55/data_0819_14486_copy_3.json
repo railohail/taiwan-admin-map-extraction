@@ -1,0 +1,8 @@
+{
+ "choice": "revise",
+ "counties": [
+  "嘉義市",
+  "嘉義縣"
+ ],
+ "why": "The main map has a western coast and narrows to the east. A dense hotspot cluster sits in the middle-north of the map, which fits Chiayi County with Chiayi City inside it. Every option, including B, which names these counties, draws its magenta outline as a tiny shape near the compass rose rather than on the map's boundaries, so none is aligned."
+}

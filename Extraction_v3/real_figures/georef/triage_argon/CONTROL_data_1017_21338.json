@@ -1,0 +1,26 @@
+{
+ "coordinate_grid": true,
+ "coordinate_ticks": false,
+ "frame_bars": false,
+ "coordinate_labels": [
+  "121.20E",
+  "121.30E",
+  "121.40E",
+  "121.50E",
+  "24.80N",
+  "24.70N",
+  "24.60N",
+  "24.50N",
+  "24.40N"
+ ],
+ "usable": true,
+ "other_aids": [
+  "place names (新北市, 新竹縣, 宜蘭縣, 石門水庫集水區)",
+  "scale bar",
+  "north arrow",
+  "administrative boundaries (台灣鄉鎮界)"
+ ],
+ "note": "Clear coordinate grid with decimal degree labels along the top (longitude) and left (latitude) edges.",
+ "image": "CONTROL_data_1017_21338",
+ "control": true
+}

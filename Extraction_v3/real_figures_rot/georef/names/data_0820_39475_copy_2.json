@@ -1,0 +1,10 @@
+{
+ "counties": [
+  "臺北市",
+  "新北市",
+  "基隆市",
+  "桃園市"
+ ],
+ "partial": false,
+ "note": "The main map appears to show the greater Taipei–Taoyuan region (Taipei City, former Taipei County, Keelung, Taoyuan), with clusters over Taipei City and over the Taoyuan and Zhongli urban areas. This is inferred from the outline and the scale bar (about 127 km wide); the map has no county labels."
+}

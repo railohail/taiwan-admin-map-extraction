@@ -1,0 +1,14 @@
+{
+ "coordinate_grid": false,
+ "coordinate_ticks": false,
+ "frame_bars": false,
+ "coordinate_labels": [],
+ "usable": false,
+ "other_aids": [
+  "scale bar",
+  "administrative boundaries"
+ ],
+ "note": "The map has no coordinate grid, frame, or coordinate labels. Only a legend, a scale bar (0 to 10 Km), and administrative boundaries are present.",
+ "image": "data_3086_30567",
+ "control": false
+}

@@ -1,0 +1,16 @@
+{
+ "coordinate_grid": false,
+ "coordinate_ticks": false,
+ "frame_bars": false,
+ "coordinate_labels": [],
+ "usable": false,
+ "other_aids": [
+  "scale bar (0, 2.5, 5, 10 Kilometers)",
+  "north arrow",
+  "place name in title (高雄市 / Kaohsiung City)",
+  "administrative boundaries"
+ ],
+ "note": "No coordinate grid, ticks, or labels are present. The map shows administrative sub-divisions of Kaohsiung City with a north arrow and scale bar, and appears slightly skewed.",
+ "image": "data_2006_41407",
+ "control": false
+}

@@ -1,0 +1,14 @@
+{
+ "coordinate_grid": false,
+ "coordinate_ticks": false,
+ "frame_bars": false,
+ "coordinate_labels": [],
+ "usable": false,
+ "other_aids": [
+  "North arrow at upper left",
+  "Partially cropped scale bar at lower left"
+ ],
+ "note": "No printed coordinate values or coordinate frame are visible. Legend numbers are not coordinates.",
+ "image": "data_0820_39475_copy",
+ "control": false
+}

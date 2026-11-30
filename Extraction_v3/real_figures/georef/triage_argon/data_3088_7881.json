@@ -1,0 +1,13 @@
+{
+ "coordinate_grid": false,
+ "coordinate_ticks": false,
+ "frame_bars": false,
+ "coordinate_labels": [],
+ "usable": false,
+ "other_aids": [
+  "scale bar"
+ ],
+ "note": "Choropleth map showing administrative boundaries with a legend and scale bar (0, 5, 10 Km), but no coordinate system or frame.",
+ "image": "data_3088_7881",
+ "control": false
+}

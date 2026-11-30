@@ -1,0 +1,15 @@
+{
+ "coordinate_grid": false,
+ "coordinate_ticks": false,
+ "frame_bars": false,
+ "coordinate_labels": [],
+ "usable": false,
+ "other_aids": [
+  "north arrow",
+  "legend with layer names (台北市交通路網圖.shp, 北市區界圖.shp, 士林區65歲以上老年人事發位置.shp, 消防分隊駐地.shp)",
+  "road network and district boundaries of Taipei (Shilin District)"
+ ],
+ "note": "The background has a regular dot pattern, but it carries no coordinate labels, and there are no ticks or graduated frame. The values 800-4000 are buffer distance classes in the legend, not coordinates. Locating the map would require matching the Taipei Shilin district boundaries and roads.",
+ "image": "data_1430_32821",
+ "control": false
+}

@@ -1,0 +1,10 @@
+{
+ "counties": [
+  "臺中市",
+  "苗栗縣",
+  "彰化縣",
+  "南投縣"
+ ],
+ "partial": true,
+ "note": "Main map shows old 台中縣 and 台中市 (both now 臺中市), plus southern 苗栗縣, 彰化縣, and western/northern 南投縣. All four are only partially drawn except possibly 彰化縣, which is mostly shown. Red boxes mark the study areas."
+}

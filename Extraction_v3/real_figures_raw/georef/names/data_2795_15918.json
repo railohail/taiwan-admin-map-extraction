@@ -1,0 +1,8 @@
+{
+ "counties": [
+  "新北市",
+  "臺北市"
+ ],
+ "partial": false,
+ "note": "The main map draws the former Taipei County (now 新北市) townships, with 臺北市 shown as a shaded unit. Keelung (基隆市) does not appear as a distinct study-area unit; this is uncertain because the northeast polygons are unlabeled. Labels use pre-2010 township names."
+}

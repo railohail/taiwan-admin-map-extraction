@@ -1,0 +1,13 @@
+{
+ "coordinate_grid": false,
+ "coordinate_ticks": false,
+ "frame_bars": false,
+ "coordinate_labels": [],
+ "usable": false,
+ "other_aids": [
+  "scale bar"
+ ],
+ "note": "No coordinates, grid, or frame present; only a partial scale bar (0 5) is visible in the bottom right corner.",
+ "image": "data_0814_33043",
+ "control": false
+}

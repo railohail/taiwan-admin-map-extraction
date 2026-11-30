@@ -1,0 +1,16 @@
+{
+ "coordinate_grid": false,
+ "coordinate_ticks": false,
+ "frame_bars": false,
+ "coordinate_labels": [],
+ "usable": false,
+ "other_aids": [
+  "north arrow",
+  "partial scale bar text ('ometers')",
+  "administrative district boundaries",
+  "legend (Chinese text, 2007 convenience store dominance)"
+ ],
+ "note": "No printed coordinates, ticks, or grid; map shows district boundaries (likely Taiwan region) with legend and north arrow only.",
+ "image": "data_0832_12888",
+ "control": false
+}

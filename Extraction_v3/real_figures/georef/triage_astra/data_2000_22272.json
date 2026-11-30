@@ -1,0 +1,15 @@
+{
+ "coordinate_grid": false,
+ "coordinate_ticks": false,
+ "frame_bars": false,
+ "coordinate_labels": [],
+ "usable": false,
+ "other_aids": [
+  "Title identifies 高屏地區 (Kaohsiung–Pingtung region)",
+  "Scale bar labeled 0, 5, 10, 20 Kilometers",
+  "North arrow labeled N"
+ ],
+ "note": "No printed coordinates are visible. The segmented outer border is not a graduated coordinate frame; internal lines delineate administrative areas.",
+ "image": "data_2000_22272",
+ "control": false
+}

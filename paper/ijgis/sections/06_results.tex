@@ -268,24 +268,25 @@ therefore classed as drawn, not drawn, or ambiguous from its fill coverage and
 the ink along its outline; drawn units are ground truth, clipped to the part the
 figure shows; predicting a unit that is not drawn is a false positive; ambiguous
 units count neither way. All $80$ decisions were then checked by eye. Four
-figures, faint outline-only maps, have no unambiguous county and contribute only
-to the false-positive counts.
+figures show part of a single county that the rule cannot decide, and were
+assigned by hand: three draw the former Taichung City, whose drawn area is its
+eight districts taken from the township shapefile, and one draws part of
+高雄市. Every figure therefore has at least one county to score.
 
 \paragraph{The gap is large, and it has one cause.}
 Table~\ref{tab:real} reports the detector, the rule-based control, and the full
 pipeline, none of them tuned on these figures. Detector county IoU falls from
-$0.736$ in-domain to $0.442$, and spurious counties rise from $0.06$ to $1.55$
-per image. The loss is not spread evenly. On the $41$ figures that show a single
-county the detector reaches $0.687$, close to its in-domain score, with legends
-and thematic colour laid over the map. On the $16$ figures that show four or
-more counties it reaches $0.041$.
+$0.736$ in-domain to $0.431$, and spurious counties rise from $0.06$ to $1.55$
+per image. The loss is not spread evenly. On the $45$ figures that show a single
+county the detector reaches $0.644$, with legends and thematic colour laid over
+the map. On the $16$ figures that show four or more counties it reaches $0.041$.
 
 \paragraph{Parts that are recognised alone are not recognised in combination.}
 The obvious reading, that some counties are simply harder than others, is wrong.
 Twelve counties occur in this set both as the sole subject of a figure and as
-one of several. Averaged over those twelve, the detector scores $0.68$ IoU when
+one of several. Averaged over those twelve, the detector scores $0.62$ IoU when
 the county stands alone and $0.08$ when it is drawn together with its
-neighbours; it recovers the county at $\mathrm{IoU}\geq0.5$ in $71\%$ of the
+neighbours; it recovers the county at $\mathrm{IoU}\geq0.5$ in $67\%$ of the
 solitary instances and $6\%$ of the combined ones. 雲林縣 scores $0.97$ alone and
 $0.00$ in combination, 臺南市 $0.87$ and $0.08$, 桃園市 $0.64$ and $0.06$. The
 same model, shown the same shapes, loses them when they are assembled. Region
@@ -336,13 +337,13 @@ the largest predicted county is the largest drawn county. The pipeline uses the 
 \toprule
  & Cty IoU & Cty FP/img & Exact set & Top-1 & Twn IoU \\
 \midrule
-Detector            & 0.442 & 1.55 & 0.20 & 0.49 & 0.317 \\
-\quad $95\%$ CI     & [0.32, 0.56] & [1.18, 1.94] & [0.11, 0.30] & [0.34, 0.64] & [0.22, 0.42] \\
-Detector + rules    & 0.331 & 0.83 & 0.25 & 0.42 & 0.292 \\
-Full pipeline       & 0.433 & \textbf{0.71} & \textbf{0.37} & \textbf{0.54} & 0.314 \\
+Detector            & 0.431 & 1.55 & 0.20 & 0.48 & 0.307 \\
+\quad $95\%$ CI     & [0.31, 0.55] & [1.18, 1.95] & [0.11, 0.30] & [0.33, 0.63] & [0.21, 0.41] \\
+Detector + rules    & 0.324 & 0.83 & 0.25 & 0.41 & 0.283 \\
+Full pipeline       & 0.422 & \textbf{0.71} & \textbf{0.36} & \textbf{0.53} & 0.305 \\
 \midrule
 \multicolumn{6}{l}{\emph{Detector county IoU by number of counties drawn}} \\
-1 county ($n=41$)   & 0.687 & & & & \\
+1 county ($n=45$)   & 0.644 & & & & \\
 2--3 ($n=19$)       & 0.253 & & & & \\
 4 or more ($n=16$)  & 0.041 & & & & \\
 \bottomrule
@@ -350,8 +351,8 @@ Full pipeline       & 0.433 & \textbf{0.71} & \textbf{0.37} & \textbf{0.54} & 0.
 \end{table}
 
 \paragraph{Refinement cleans the output but cannot repair it.}
-The full pipeline leaves county IoU where the detector put it ($-0.009$, CI
-$[-0.029,+0.009]$) and does so in every stratum ($0.671$, $0.251$, $0.040$). It
+The full pipeline leaves county IoU where the detector put it ($-0.008$, CI
+$[-0.028,+0.009]$) and does so in every stratum ($0.630$, $0.251$, $0.040$). It
 does remove more than half of the spurious counties ($-0.84$ per image, CI
 $[-1.21,-0.49]$) and nearly doubles the share of figures whose set of counties
 is exactly right. This is the in-domain division of labour again, with one
@@ -359,10 +360,12 @@ difference: the county-level boundary gain of Section~\ref{sec:res:refine} does
 not carry over. The refinement stages filter and reassign masks the detector has
 already produced; when four counties arrive as one shape there is no boundary to
 reassign. The rule-based control, tuned in-domain, is actively harmful here
-($-0.112$ county IoU, CI $[-0.186,-0.043]$): its area-consistency and
+($-0.107$ county IoU, CI $[-0.179,-0.043]$): its area-consistency and
 background tests discard correct detections on figures whose layout they were
-not tuned for. The remedy for the merged-silhouette failure therefore lies in
-the training data, not in the reasoning stage.
+not tuned for. Within this architecture, the remedy for the merged-silhouette
+failure therefore lies in the training data, not in the reasoning stage;
+Section~\ref{sec:res:georef} tests a route that does not depend on the
+detector's masks.
 
 \paragraph{What the training distribution is missing.}
 The finding is specific enough to say what should be generated, which
@@ -410,24 +413,24 @@ figure draws, the most favourable reading for a one-label method.}
 \small
 \begin{tabular}{lccccc}
 \toprule
- & \multicolumn{4}{c}{Published figures ($n=76$)} & Generated \\
+ & \multicolumn{4}{c}{Published figures ($n=80$)} & Generated \\
  & All & 1 county & 2--3 & 4+ & ($n=98$) \\
 \midrule
-\citeauthor{hu2022enriching}, ResNet-50              & 0.16 & 0.24 & 0.05 & 0.06 & 0.00 \\
-\citeauthor{hu2022enriching}, ResNet-50, no rotation & 0.17 & 0.22 & 0.11 & 0.13 & 0.00 \\
-\citeauthor{hu2022enriching}, Inception-v3           & 0.28 & 0.32 & 0.26 & 0.19 & 0.11 \\
-\quad lenient                                        & 0.34 & 0.32 & 0.47 & 0.25 & 0.13 \\
+\citeauthor{hu2022enriching}, ResNet-50              & 0.15 & 0.22 & 0.05 & 0.06 & 0.00 \\
+\citeauthor{hu2022enriching}, ResNet-50, no rotation & 0.16 & 0.20 & 0.11 & 0.12 & 0.00 \\
+\citeauthor{hu2022enriching}, Inception-v3           & 0.26 & 0.29 & 0.26 & 0.19 & 0.11 \\
+\quad lenient                                        & 0.33 & 0.29 & 0.47 & 0.25 & 0.13 \\
 \midrule
-Detector (ours)       & 0.49 & 0.68 & 0.37 & 0.13 & \textbf{0.98} \\
-Full pipeline (ours)  & \textbf{0.54} & \textbf{0.78} & 0.37 & 0.13 & --- \\
+Detector (ours)       & 0.48 & 0.64 & 0.37 & 0.12 & \textbf{0.98} \\
+Full pipeline (ours)  & \textbf{0.53} & \textbf{0.73} & 0.37 & 0.12 & --- \\
 \bottomrule
 \end{tabular}
 \end{table}
 
-On published figures the detector identifies the main county in $49\%$ of cases
-and the pipeline in $54\%$, against $28\%$ for the strongest classifier, and
+On published figures the detector identifies the main county in $48\%$ of cases
+and the pipeline in $53\%$, against $26\%$ for the strongest classifier, and
 the margin is widest where the task matches the classifier's assumptions best:
-single-county figures, $68\%$ against $32\%$. On our generated sheet maps the
+single-county figures, $64\%$ against $29\%$. On our generated sheet maps the
 classifier collapses, and the reason is structural, not a matter of training:
 thresholding a full-colour sheet that fills the page does not yield a
 silhouette, and the classifier assigns nearly every sheet to the same class. The
@@ -435,5 +438,124 @@ method presumes one region on a plain ground; a detector does not. On figures
 with four or more counties both approaches fail and the difference between them
 is one or two figures. Beyond this one question the classifier has no answer to
 give: it cannot report a second county, a township, or an area.
+
+\subsection{Registering Figures to the Shapefile: An Exploratory Test}
+\label{sec:res:georef}
+A figure that can be registered to geographic coordinates needs no learned
+boundary: the shapefile supplies it, even where the figure prints none. We
+therefore asked whether registration could be automated on these figures. This
+test was designed after the results above, on the same $80$ figures, and is
+exploratory. Models saw only pixels; each figure's stored transform was used for
+scoring, never as input.
+
+\paragraph{Printed coordinates are absent.}
+Recent work georeferences maps by having a VLM read a printed grid or frame
+\citep{gis2026mapclub} or by matching street names to a reference database
+\citep{wu2026georeferencing}. The first route needs coordinates on the figure.
+Both Claude Opus~5.5 and GPT-6 Astra-1, inspecting each figure at twice its
+resolution, found none on any of the $80$, and both found them on all six
+positive controls to which we added a labelled graticule. Published thematic
+figures carry scale bars and north arrows instead, so this route does not apply
+to the present set.
+
+\paragraph{Outline matching.}
+Registration can instead use shape. A VLM names the counties drawn; a program
+searches the scale and translation of their shapefile outlines, first by overlap
+with the extracted map body and then by chamfer distance to the printed ink; the
+aligned shapefile then gives the masks. We then tested a selection stage. Up to
+five county sets, drawn from the two VLMs' independent answers and the detector,
+are aligned and overlaid on the figure, shuffled, with the unfiltered detector
+output as one more option. A VLM chooses among them or names different counties,
+which triggers one further alignment.
+
+\begin{table}[t]
+\centering
+\caption{Exploratory registration on published figures. County IoU is shown
+overall and by number of counties drawn ($n=80$; $45$, $19$ and $16$). ``Exact''
+and ``Top-1'' are as in Table~\ref{tab:real}; ``Area err.'' is the mean absolute
+error of each drawn county's share of the figure; FP is spurious counties per
+image. ``Aligned'' uses one VLM's county names; ``Selected'' adds the
+selection stage with that VLM as selector. Figures were already registered and
+warped, so these are upper bounds; the text reports the same test on rotated and
+stretched copies.}
+\label{tab:georef}
+\footnotesize
+\begin{tabular}{lcccccccc}
+\toprule
+ & All & 1 & 2--3 & 4+ & Exact & Top-1 & Area err. & FP \\
+\midrule
+Detector                  & 0.431 & 0.644 & 0.253 & 0.041 & 0.20 & 0.48 & 0.148 & 1.55 \\
+Aligned, Opus~5.5         & 0.560 & 0.762 & 0.281 & 0.323 & 0.70 & 0.79 & 0.098 & \textbf{0.11} \\
+Aligned, Astra-1          & 0.550 & 0.740 & 0.266 & 0.356 & \textbf{0.74} & 0.80 & 0.103 & 0.18 \\
+Selected, Astra-1         & 0.585 & 0.773 & 0.310 & 0.384 & 0.70 & 0.79 & 0.092 & 0.18 \\
+Selected, Opus~5.5        & \textbf{0.643} & \textbf{0.831} & \textbf{0.404} & \textbf{0.399} & 0.73 & \textbf{0.86} & \textbf{0.065} & \textbf{0.11} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Results.}
+Selection with Opus~5.5 reaches $0.643$ county IoU (CI $[0.54, 0.74]$), against
+$0.431$ for the detector (difference $+0.212$, CI $[+0.14, +0.29]$) and $0.560$
+for alignment without selection ($+0.083$, CI $[+0.04, +0.13]$;
+Table~\ref{tab:georef}). On figures of four or more counties it reaches $0.399$
+against $0.041$. The selector matters: with the same options Astra-1 reaches
+$0.585$, not distinguishable from alignment without selection, and the best
+available option averages $0.671$. An earlier variant that offered only
+detector-derived county sets, with the detector's labels written into the
+prompt, gave no significant gain ($0.543$ with Opus~5.5, $0.575$ with Astra-1).
+The result does not depend on one selector: when the blind lists of Gemini~4
+Argon are added to the options, Argon and Opus~5.5 as selectors both reach
+$0.633$ (difference $0.000$, CI $[-0.05,+0.04]$), and Astra-1 reaches $0.587$.
+Argon also finds no printed coordinates on the $80$ figures and all of them on
+the six controls.
+
+Failures remain: $14$ of $80$ figures score below $0.2$. Both VLMs misname a
+family of figures of northern Taiwan, and no option is then correct; on one
+figure the selector chose $0.10$ with $0.85$ on offer.
+Replacing individual inputs with ground truth shows where the loss lies. True
+county names alone give $0.656$, and a perfect body alone gives no gain. With true
+names, body and boundary together the score is $0.810$, and $19$ figures still
+remain below $0.6$, so the search itself also limits the result.
+
+\paragraph{Orientation and aspect.}
+The figures above are the warped outputs of manual registration, already
+north-up at the correct aspect ratio, which hands shape matching two parameters
+for free. We therefore rotated each figure by a random angle in
+$[-10^\circ,10^\circ]$ and stretched it horizontally by a factor in
+$[0.90,1.12]$, which spans the aspect difference between the TWD97 grid and a
+degree grid over Taiwan; ground-truth masks were warped identically. Matching
+then also searches rotation and aspect. The detector is unaffected ($0.433$).
+Alignment with one VLM's names falls from $0.560$ to $0.463$ when only scale and
+translation are searched and recovers to $0.512$ with the wider search, no longer
+clearly above the detector ($+0.079$, CI $[-0.00,+0.17]$). Selection with
+Opus~5.5 holds: $0.613$ (CI $[0.51,0.71]$), $+0.180$ over the detector (CI
+$[+0.11,+0.26]$), with $0.399$ against $0.056$ on figures of four or more counties.
+Part of the drop from $0.643$ is the scoring itself, since warping the masks
+lowers the score of the exact transform from $0.968$ to $0.936$.
+
+\paragraph{Original, unregistered images.}
+For $40$ of the figures we hold the original image the registration started
+from. Matching each original to its registered version (SIFT features and a
+RANSAC affine, median residual $0.3$--$1.0$ pixels) carries the ground truth
+over without new annotation; every transfer was checked by eye. The originals
+differ from the registered images by a median rotation of $0.4^\circ$ (at most
+$6.5^\circ$) and a median aspect ratio of $1.09$, the TWD97 against degree-grid
+difference the perturbation above was built to cover. On them selection reaches
+$0.757$ against $0.671$ for the detector, a difference that is no longer
+significant ($+0.086$, CI $[-0.00,+0.18]$); on the same $40$ figures in registered
+form it is $+0.126$ (CI $[+0.04,+0.23]$), and selection loses $0.030$ (CI
+$[-0.07,+0.00]$) on the originals. Two of these $40$ figures show four or more
+counties, so this set cannot test the failure of composition that the method is
+meant to address.
+
+\paragraph{What these numbers do not show.}
+Three things limit this result. The unregistered test is either synthetic or,
+on real originals, small and dominated by single-county figures. Ground truth
+derives from the same shapefile, so correct alignment reproduces its boundaries
+by construction, which favours this method over the detector. And the method was
+designed on these figures. We therefore read the result as a hypothesis, not as
+a replacement for the pipeline: it points to a route around the failure of
+composition that does not require new training data, and it awaits a test on
+figures that were never registered.
 
 

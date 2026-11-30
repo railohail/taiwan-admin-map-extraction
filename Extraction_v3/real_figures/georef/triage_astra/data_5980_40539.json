@@ -1,0 +1,17 @@
+{
+ "coordinate_grid": false,
+ "coordinate_ticks": false,
+ "frame_bars": false,
+ "coordinate_labels": [],
+ "usable": false,
+ "other_aids": [
+  "Place names: 臺南縣, 臺南市, 高雄縣, 高雄市, 屏東縣",
+  "Marked weather stations: 臺南測候站, 高雄測候站, 恆春測候站",
+  "Scale bar labeled 0, 25, 50km",
+  "North arrow",
+  "Coastline and administrative boundaries"
+ ],
+ "note": "No coordinates are printed. The map has a plain black border, not a graduated frame; scale-bar numbers are distances, not coordinates.",
+ "image": "data_5980_40539",
+ "control": false
+}

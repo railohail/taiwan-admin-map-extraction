@@ -1,0 +1,13 @@
+{
+ "choice": "revise",
+ "counties": [
+  "新北市",
+  "臺北市",
+  "基隆市",
+  "桃園市",
+  "新竹市",
+  "新竹縣",
+  "宜蘭縣"
+ ],
+ "why": "The main map also draws Taoyuan, Hsinchu City, and Keelung, which all options omit. The magenta outlines do not consistently follow the printed coastline and county boundaries; E also extends into blank space and includes the legend."
+}

@@ -1,0 +1,9 @@
+{
+ "counties": [
+  "新北市",
+  "臺北市",
+  "基隆市"
+ ],
+ "partial": false,
+ "note": "The main map appears to show the Taipei metropolitan area at township/district level (1997 store-count spatial clusters). The black high-high clusters sit in the central core, which looks like Taipei City, surrounded by the former Taipei County (now 新北市). Keelung on the northeast coast is assumed to be included as part of the metropolitan unit, but this is less certain. The map appears rotated, so identification relies on overall shape."
+}

@@ -1,0 +1,15 @@
+{
+ "coordinate_grid": false,
+ "coordinate_ticks": false,
+ "frame_bars": false,
+ "coordinate_labels": [],
+ "usable": false,
+ "other_aids": [
+  "place names (Taipei administrative districts: 北投區, 士林區, 內湖區, 大同區, 中山區, 松山區, 萬華區, 中正區, 大安區, 信義區, 南港區, 文山區)",
+  "administrative boundaries",
+  "road network and terrain basemap"
+ ],
+ "note": "No coordinate grid, ticks, or coordinate labels are present. However, the map clearly shows the administrative districts of Taipei City over a detailed basemap, allowing georeferencing by boundary matching.",
+ "image": "data_5579_19289",
+ "control": false
+}

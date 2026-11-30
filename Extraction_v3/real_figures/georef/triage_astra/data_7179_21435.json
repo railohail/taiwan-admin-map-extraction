@@ -1,0 +1,15 @@
+{
+ "coordinate_grid": false,
+ "coordinate_ticks": false,
+ "frame_bars": false,
+ "coordinate_labels": [],
+ "usable": false,
+ "other_aids": [
+  "Chinese place-name labels",
+  "Scale bar labeled 0 and 4 mi",
+  "North arrow"
+ ],
+ "note": "No printed coordinate values are visible. The plain border has no coordinate ticks or graduated frame bars.",
+ "image": "data_7179_21435",
+ "control": false
+}

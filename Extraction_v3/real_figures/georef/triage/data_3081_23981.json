@@ -1,0 +1,16 @@
+{
+ "coordinate_grid": false,
+ "coordinate_ticks": false,
+ "frame_bars": false,
+ "coordinate_labels": [],
+ "usable": false,
+ "other_aids": [
+  "place names (Taoyuan districts: 林口, 龜山, 桃園, 中壢, 大園, 觀音, 新屋, 楊梅, 龍潭, 大溪, 石門, 南崁, 蘆竹, etc.)",
+  "scale bar (0-5-10 Km)",
+  "legend",
+  "administrative boundaries"
+ ],
+ "note": "Map of Taoyuan, Taiwan showing urban planning and non-urban industrial zones. No graticule, ticks, or printed coordinates. It could be located only from the place names and boundaries.",
+ "image": "data_3081_23981",
+ "control": false
+}

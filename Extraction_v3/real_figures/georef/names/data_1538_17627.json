@@ -1,0 +1,10 @@
+{
+ "counties": [
+  "臺北市",
+  "新北市",
+  "基隆市",
+  "桃園市"
+ ],
+ "partial": false,
+ "note": "The main map shows northern Taiwan around the Taipei metropolitan area, divided into townships, with concentric rings centred on Taipei City. The western township polygons appear to be Taoyuan. The northeast cape and the small offshore island are uncertain. Yilan is assumed not to be included, based on the shape of the coastline."
+}

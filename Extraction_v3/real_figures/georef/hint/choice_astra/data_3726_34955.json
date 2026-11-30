@@ -1,0 +1,8 @@
+{
+ "choice": "revise",
+ "counties": [
+  "新北市",
+  "臺北市"
+ ],
+ "why": "The main map includes New Taipei and the outlined, terrain-shaded Taipei City with labelled districts. Keelung is the blank northeastern notch and should be excluded. C follows the outer coastline well but omits Taipei City; A, B, and E incorrectly include Keelung."
+}

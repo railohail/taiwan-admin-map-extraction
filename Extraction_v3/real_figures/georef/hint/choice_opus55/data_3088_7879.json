@@ -1,0 +1,9 @@
+{
+ "choice": "revise",
+ "counties": [
+  "臺北市",
+  "新北市",
+  "桃園市"
+ ],
+ "why": "The main map shows a dense dark-blue core of small units, which looks like Taipei City. It is surrounded by New Taipei districts, with Taoyuan's fine-grained area to the west. None of the options names Taipei City. Options A–C have outlines that do not follow the printed coastline or outer edges, and B adds Hsinchu County over the legend. E's tinted regions do cover the map outline, but they label only New Taipei and Taoyuan, so the counties should be revised."
+}

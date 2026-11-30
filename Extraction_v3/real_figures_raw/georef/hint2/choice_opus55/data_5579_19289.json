@@ -1,0 +1,7 @@
+{
+ "choice": "revise",
+ "counties": [
+  "臺北市"
+ ],
+ "why": "The main map shows only Taipei City (臺北市), shaded with its districts: 北投, 士林, 內湖, 大同, 中山, 松山, 萬華, 信義, 南港 and 文山. The surrounding New Taipei area is unshaded basemap. A and B include 新北市, which the map does not draw, and their outlines do not follow the shaded boundary. C names 臺北市 correctly, but its outline is far off in scale and position and does not trace the printed edge. F's region fits the shaded shape but is labelled 新北市 and also tints the whole frame. No option is both correctly named and aligned, so this needs re-georeferencing as 臺北市."
+}

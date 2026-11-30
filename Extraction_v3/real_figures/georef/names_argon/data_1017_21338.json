@@ -1,0 +1,10 @@
+{
+ "counties": [
+  "桃園市",
+  "新竹縣",
+  "宜蘭縣",
+  "新北市"
+ ],
+ "partial": true,
+ "note": "The map shows the Shihmen Reservoir catchment area (石門水庫集水區), primarily covering Fuxing, Daxi, and Longtan districts of Taoyuan City, Jianshi and Guanxi townships of Hsinchu County, Datong Township of Yilan County, and a small boundary portion of Sanxia District in New Taipei City."
+}

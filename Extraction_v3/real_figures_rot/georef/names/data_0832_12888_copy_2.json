@@ -1,0 +1,10 @@
+{
+ "counties": [
+  "臺北市",
+  "新北市",
+  "基隆市",
+  "桃園市"
+ ],
+ "partial": false,
+ "note": "The main map appears to show northern Taiwan: the Taipei basin (Taipei City and the former Taipei County, now New Taipei) in the centre, Keelung at the northeast tip, and Taoyuan to the west. These identifications are inferred from the map's outline and the store clusters. The southern edge is partly hidden by the legend, so whether any county is cut off cannot be confirmed."
+}

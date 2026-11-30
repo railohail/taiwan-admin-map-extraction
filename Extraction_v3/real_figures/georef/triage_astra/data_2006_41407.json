@@ -1,0 +1,15 @@
+{
+ "coordinate_grid": false,
+ "coordinate_ticks": false,
+ "frame_bars": false,
+ "coordinate_labels": [],
+ "usable": false,
+ "other_aids": [
+  "Place name 高雄市 (Kaohsiung City) in the title",
+  "Scale bar labeled in kilometers",
+  "North arrow marked N"
+ ],
+ "note": "No printed coordinate values are visible. Internal lines delineate mapped areas, not a coordinate grid; the outer border is not a graduated coordinate frame.",
+ "image": "data_2006_41407",
+ "control": false
+}

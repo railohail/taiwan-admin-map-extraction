@@ -1,0 +1,18 @@
+{
+ "coordinate_grid": false,
+ "coordinate_ticks": false,
+ "frame_bars": false,
+ "coordinate_labels": [],
+ "usable": false,
+ "other_aids": [
+  "place name: 台中市 (Taichung City)",
+  "place name: 大坑風景區 (Dakeng Scenic Area)",
+  "unit labels 單元一 through 單元十四",
+  "scale bar (km)",
+  "north arrow",
+  "legend"
+ ],
+ "note": "No printed coordinates, grid, or ticks; the map shows Taichung City planning units with only place names, a scale bar and a north arrow for locating it.",
+ "image": "data_1450_18833",
+ "control": false
+}

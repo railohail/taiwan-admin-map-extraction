@@ -1,0 +1,15 @@
+{
+ "coordinate_grid": false,
+ "coordinate_ticks": false,
+ "frame_bars": false,
+ "coordinate_labels": [],
+ "usable": false,
+ "other_aids": [
+  "north arrow",
+  "scale bar (0, 2.5, 5 KM)",
+  "district boundaries (shape resembles Taipei City)"
+ ],
+ "note": "No printed coordinates, ticks, or graticule. The map shows only district outlines with a north arrow and scale bar, so it cannot be georeferenced from printed coordinates. The outline appears to be Taipei City and could be matched by shape.",
+ "image": "data_7077_40192",
+ "control": false
+}

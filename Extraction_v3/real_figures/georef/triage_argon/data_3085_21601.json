@@ -1,0 +1,14 @@
+{
+ "coordinate_grid": false,
+ "coordinate_ticks": false,
+ "frame_bars": false,
+ "coordinate_labels": [],
+ "usable": false,
+ "other_aids": [
+  "scale bar",
+  "administrative boundaries"
+ ],
+ "note": "Choropleth map of administrative units (Taoyuan, Taiwan) with a legend and a scale bar (0, 5, 10 Km), but no coordinate grid, frame, or coordinate labels.",
+ "image": "data_3085_21601",
+ "control": false
+}

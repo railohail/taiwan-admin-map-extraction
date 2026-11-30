@@ -1,0 +1,16 @@
+{
+ "coordinate_grid": false,
+ "coordinate_ticks": false,
+ "frame_bars": false,
+ "coordinate_labels": [],
+ "usable": false,
+ "other_aids": [
+  "inset locator map of Taiwan",
+  "scale bar (0-40 公里)",
+  "north arrow",
+  "administrative boundaries"
+ ],
+ "note": "Rainfall map of central Taiwan with no printed coordinates; only an inset locator, scale bar and north arrow are present.",
+ "image": "data_0492_32258_2",
+ "control": false
+}

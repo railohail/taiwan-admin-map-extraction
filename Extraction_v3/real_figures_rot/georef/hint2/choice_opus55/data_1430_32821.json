@@ -1,0 +1,5 @@
+{
+ "choice": "B",
+ "counties": [],
+ "why": "The main map draws only Taipei City districts (legend 北市區界圖); the white areas around it are blank New Taipei neighbours. B names only 臺北市, and its outline roughly follows the red/yellow Taipei extent, though alignment is loose (about 17 px). A and C include 新北市, and their lines cut across the interior of the red Taipei area rather than following its edges. F does not separate the counties correctly."
+}

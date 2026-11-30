@@ -1,0 +1,16 @@
+{
+ "coordinate_grid": false,
+ "coordinate_ticks": false,
+ "frame_bars": false,
+ "coordinate_labels": [],
+ "usable": false,
+ "other_aids": [
+  "Place names: 三星鄉, 羅東鎮, 五結鄉, 冬山鄉, 蘇澳鎮",
+  "Inset locator map of Taiwan with a highlighted area",
+  "Scale bar labeled 0, 10, 20km",
+  "Compass rose"
+ ],
+ "note": "No printed coordinate values are visible. The outer border is plain, not a graduated map frame.",
+ "image": "data_2435_10647",
+ "control": false
+}

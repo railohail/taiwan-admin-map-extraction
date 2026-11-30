@@ -1,0 +1,13 @@
+{
+ "choice": "revise",
+ "counties": [
+  "苗栗縣",
+  "臺中市",
+  "彰化縣",
+  "南投縣",
+  "雲林縣",
+  "嘉義縣",
+  "嘉義市"
+ ],
+ "why": "The inset and the main map show central-western Taiwan. From north to south it runs Miaoli, Taichung, Changhua with Nantou to the east, then Yunlin, then Chiayi County with the Chiayi City enclave drawn as the small polygon in the south. None of options A-D names these counties, and their outlines do not sit on the printed boundaries. Option E's regions cover the map but carry the wrong labels (Taipei, Pingtung)."
+}

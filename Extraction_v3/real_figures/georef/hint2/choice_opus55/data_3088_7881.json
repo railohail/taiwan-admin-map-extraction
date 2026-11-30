@@ -1,0 +1,5 @@
+{
+ "choice": "A",
+ "counties": [],
+ "why": "The main map shows a single county at village level: a curved northwest coastline running to an eastern inland edge, with a Nodata patch in the southeast. That matches 桃園市. Option A outlines 桃園市 alone and follows the coast and outer edges fairly well (6.03 px, the lowest distance), though its eastern edge cuts through the shaded area. Option B's 臺北市 is the wrong county. Options C and D split the map into several counties that are not drawn. F's detector regions are mislabelled and misaligned."
+}

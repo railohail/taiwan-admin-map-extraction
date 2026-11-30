@@ -1,0 +1,17 @@
+{
+ "coordinate_grid": false,
+ "coordinate_ticks": false,
+ "frame_bars": false,
+ "coordinate_labels": [],
+ "usable": false,
+ "other_aids": [
+  "scale bar (0-5-10 km)",
+  "north arrow",
+  "administrative district boundaries",
+  "title 96學年",
+  "legend"
+ ],
+ "note": "Thematic map of township or district boundaries with proportional green circles. No graticule, ticks, or coordinate labels are printed. The figure could only be located by matching the boundary shapes.",
+ "image": "data_1256_8304",
+ "control": false
+}

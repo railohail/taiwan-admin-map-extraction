@@ -1,0 +1,15 @@
+{
+ "coordinate_grid": false,
+ "coordinate_ticks": false,
+ "frame_bars": false,
+ "coordinate_labels": [],
+ "usable": false,
+ "other_aids": [
+  "north arrow",
+  "scale bar",
+  "administrative boundaries"
+ ],
+ "note": "The map has no coordinate grid, tick marks, or coordinate labels. It shows administrative districts (northern Taiwan) with a scale bar and north arrow.",
+ "image": "data_1539_2905",
+ "control": false
+}

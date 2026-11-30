@@ -1,0 +1,8 @@
+{
+ "counties": [
+  "臺北市",
+  "新北市"
+ ],
+ "partial": true,
+ "note": "Low-confidence identification. The main map seems to show a metropolitan study area of about 35 km across, made up of village-level (里) units. This guess is based on the outline shape and the 10 km scale bar only; no place names are visible. Neighbouring counties may be included only in part."
+}

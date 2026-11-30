@@ -1,0 +1,15 @@
+{
+ "coordinate_grid": false,
+ "coordinate_ticks": false,
+ "frame_bars": false,
+ "coordinate_labels": [],
+ "usable": false,
+ "other_aids": [
+  "north arrow",
+  "scale bar",
+  "administrative boundaries"
+ ],
+ "note": "The map shows administrative boundaries (Northern Taiwan), concentric circles, a north arrow, a legend, and a scale bar, but no coordinate labels or ticks.",
+ "image": "data_1538_17627",
+ "control": false
+}

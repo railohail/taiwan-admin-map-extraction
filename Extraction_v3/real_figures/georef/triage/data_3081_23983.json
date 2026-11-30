@@ -1,0 +1,15 @@
+{
+ "coordinate_grid": false,
+ "coordinate_ticks": false,
+ "frame_bars": false,
+ "coordinate_labels": [],
+ "usable": false,
+ "other_aids": [
+  "scale bar (0-5-10 Km)",
+  "legend of population density change (人口密度變遷, 人/公頃)",
+  "administrative boundary shapes (appears to be Taoyuan, Taiwan villages)"
+ ],
+ "note": "Choropleth map with no graticule, ticks, or printed coordinates. Only a scale bar and a legend are present, so it cannot be georeferenced from printed coordinates.",
+ "image": "data_3081_23983",
+ "control": false
+}

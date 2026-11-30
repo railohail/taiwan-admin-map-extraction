@@ -1,0 +1,16 @@
+{
+ "coordinate_grid": false,
+ "coordinate_ticks": false,
+ "frame_bars": false,
+ "coordinate_labels": [],
+ "usable": false,
+ "other_aids": [
+  "north arrow",
+  "scale bar (Kilometers)",
+  "legend (1997, spatial clusters of stores, grid 0.217 sq.km)",
+  "administrative district boundaries"
+ ],
+ "note": "Gray study-area map with district outlines and black high-high cluster cells. No graticule, ticks, or printed coordinate values are visible. Only a north arrow, a partial scale bar and a Chinese legend are present.",
+ "image": "data_0820_39475",
+ "control": false
+}

@@ -1,0 +1,10 @@
+{
+ "counties": [
+  "臺北市",
+  "新北市",
+  "基隆市",
+  "桃園市"
+ ],
+ "partial": false,
+ "note": "The main map appears to show the northern Taiwan metropolitan area (Taipei City, New Taipei, Keelung and Taoyuan) by township and district. Identification is inferred from the outline because the figure is rotated and low resolution. Hot-spot clusters sit in central Taipei."
+}

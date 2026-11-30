@@ -1,0 +1,8 @@
+{
+ "counties": [
+  "臺北市",
+  "新北市"
+ ],
+ "partial": false,
+ "note": "The main map shows Taipei City, enclosed by New Taipei City, with internal boundaries outlined. Keelung City appears as the blank notch on the northeast coast between 萬里 and 汐止 and is not drawn. Both drawn counties appear in full."
+}

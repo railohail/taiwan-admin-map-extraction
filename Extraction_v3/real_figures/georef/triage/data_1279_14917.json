@@ -1,0 +1,17 @@
+{
+ "coordinate_grid": false,
+ "coordinate_ticks": false,
+ "frame_bars": false,
+ "coordinate_labels": [],
+ "usable": false,
+ "other_aids": [
+  "place names: 台東縣, 屏東縣",
+  "scale bar (0-10-20 kilometers)",
+  "north arrow",
+  "legend of Paiwan subgroups (paqaljuqalju, paumaumaq, raval, seqalju, tjaquvul, vucul)",
+  "recognizable southern Taiwan coastline and county/village boundaries"
+ ],
+ "note": "No printed coordinates, grid lines, or tick marks appear on the plain frame, so the map cannot be georeferenced from coordinates. It could still be located from the southern Taiwan outline (Pingtung and Taitung counties) and the administrative boundaries.",
+ "image": "data_1279_14917",
+ "control": false
+}

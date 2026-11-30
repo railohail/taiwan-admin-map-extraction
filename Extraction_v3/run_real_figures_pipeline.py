@@ -48,7 +48,7 @@ SNAPS = {
 def main():
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[1])
     ap.add_argument("--root", default=os.path.join(V3_DIR, "real_figures"))
-    ap.add_argument("--out_root", default=os.path.join(V3_DIR, "results_v3", "real_figures_pipeline_fable"))
+    ap.add_argument("--out_root", default=os.path.join(V3_DIR, "results_v3", "real_figures_pipeline_fable51"))
     ap.add_argument("--shard", type=int, default=0)
     ap.add_argument("--of", type=int, default=1)
     ap.add_argument("--limit", type=int, default=0)

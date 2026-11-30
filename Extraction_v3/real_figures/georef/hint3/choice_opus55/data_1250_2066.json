@@ -1,0 +1,5 @@
+{
+ "choice": "B",
+ "counties": [],
+ "why": "The main map shows 臺南市 (former 臺南縣) on its own. Option B's 臺南市 outline follows the printed coast and outer edges closely, at 1.31 px. Option A names the wrong county, and its 苗栗縣 outline does not fit the map. Option G gets the area right, but it spills into the legend and scale-bar area at the bottom left, so it does not cover the map cleanly."
+}

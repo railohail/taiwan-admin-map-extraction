@@ -1,0 +1,8 @@
+{
+ "choice": "revise",
+ "counties": [
+  "嘉義縣",
+  "嘉義市"
+ ],
+ "why": "The main map most likely shows Chiayi County, which is elongated east–west, with an enclosed dense urban cluster in the centre that would be Chiayi City. None of options A–C outline this extent; their magenta outlines cover only parts of the map. E's detector region roughly covers the map, but it is labelled with the wrong counties (it includes 基隆市) and misses the southeast."
+}

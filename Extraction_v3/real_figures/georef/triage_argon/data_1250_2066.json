@@ -1,0 +1,15 @@
+{
+ "coordinate_grid": false,
+ "coordinate_ticks": false,
+ "frame_bars": false,
+ "coordinate_labels": [],
+ "usable": false,
+ "other_aids": [
+  "north arrow",
+  "scale bar",
+  "administrative boundaries"
+ ],
+ "note": "No coordinates, grid, or tick marks are present on the map frame.",
+ "image": "data_1250_2066",
+ "control": false
+}

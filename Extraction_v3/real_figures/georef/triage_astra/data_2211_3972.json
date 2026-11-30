@@ -1,0 +1,17 @@
+{
+ "coordinate_grid": false,
+ "coordinate_ticks": false,
+ "frame_bars": false,
+ "coordinate_labels": [],
+ "usable": false,
+ "other_aids": [
+  "Place names, including 桃園市, 新屋區, 觀音區, 大園區, and 蘆竹區",
+  "桃園國際機場 and named industrial areas, ports, and streams",
+  "Inset locator map with shaded districts",
+  "Scale bar labeled 0, 2, 4, 6, 8, 10公里",
+  "North arrow"
+ ],
+ "note": "No printed coordinate values are visible. The plain map border is not a graduated frame; the alternating black-and-white bar at the bottom is a distance scale.",
+ "image": "data_2211_3972",
+ "control": false
+}

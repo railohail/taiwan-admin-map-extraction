@@ -1,0 +1,9 @@
+{
+ "counties": [
+  "基隆市",
+  "新北市",
+  "臺北市"
+ ],
+ "partial": false,
+ "note": "The map depicts the Taipei-Keelung metropolitan area, including Taipei City, New Taipei City (formerly Taipei County), and Keelung City (the unlabeled polygon located between Wanli, Xizhi, and Ruifang)."
+}

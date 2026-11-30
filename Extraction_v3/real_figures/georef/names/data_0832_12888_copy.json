@@ -1,0 +1,10 @@
+{
+ "counties": [
+  "桃園市",
+  "新北市",
+  "臺北市",
+  "基隆市"
+ ],
+ "partial": true,
+ "note": "The main map appears to show the Taipei–Taoyuan metropolitan area. The dense central cluster is likely 臺北市, inside 新北市, with 基隆市 to the northeast and 桃園市 to the west. The southern mountain districts (e.g. Fuxing, Wulai) seem to be missing, so the coverage looks partial. This reading is inferred from the outline shape and is uncertain."
+}

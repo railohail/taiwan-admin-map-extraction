@@ -1,0 +1,7 @@
+{
+ "counties": [
+  "南投縣"
+ ],
+ "partial": false,
+ "note": "The main map shows only Nantou County (南投縣), outlined by the 南投縣界 boundary. The labels 臺中盆地 and 八卦臺地 are landform names that lie inside the Nantou boundary, not separate counties. Neighbouring counties are left blank. The inset locator map is ignored."
+}

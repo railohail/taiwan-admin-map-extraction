@@ -1,0 +1,7 @@
+{
+ "choice": "revise",
+ "counties": [
+  "桃園市"
+ ],
+ "why": "The map depicts the northern/western townships of Taoyuan City (桃園市), excluding Fuxing District in the southeast. Options A and B try to fit the entire county boundary (including Fuxing District) into the partial map, causing severe misalignment, while Option G falsely detects the legend whitespace as Hsinchu County (新竹縣)."
+}

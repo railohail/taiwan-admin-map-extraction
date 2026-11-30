@@ -1,0 +1,13 @@
+{
+ "coordinate_grid": false,
+ "coordinate_ticks": false,
+ "frame_bars": false,
+ "coordinate_labels": [],
+ "usable": false,
+ "other_aids": [
+  "scale bar"
+ ],
+ "note": "Black region map with yellow/orange patches; only a small 0-5 scale bar is present. No coordinate grid, ticks, labels, place names, north arrow or inset map.",
+ "image": "data_0814_33043",
+ "control": false
+}

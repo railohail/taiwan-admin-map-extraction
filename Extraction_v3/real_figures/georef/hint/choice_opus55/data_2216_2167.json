@@ -1,0 +1,7 @@
+{
+ "choice": "revise",
+ "counties": [
+  "苗栗縣"
+ ],
+ "why": "The main map shows 三灣鄉 and part of 南庄鄉 in 苗栗縣. Its neighbours (頭份鎮, 造橋鄉, 頭屋鄉, 獅潭鄉) are also in 苗栗縣, and 新竹縣 峨眉鄉 is only a blank neighbour. None of the options names 苗栗縣 as the sole mapped county: they label the area 嘉義縣, 新北市 or 基隆市, which is wrong."
+}

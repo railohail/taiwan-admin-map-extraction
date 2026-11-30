@@ -1,0 +1,9 @@
+{
+ "choice": "revise",
+ "counties": [
+  "新北市",
+  "臺北市",
+  "基隆市"
+ ],
+ "why": "The main map's outline looks like greater Taipei. The long diagonal southwest edge matches the Taoyuan border, the top bulge matches the north cape, the eastern tail matches the Sandiao cape, and the southern bulge matches Wulai. Option C names these counties, but its outline is drawn too small and does not sit on the printed coast or outer edges. A and B (Yunlin), D (Taichung) and F (Yunlin/Hsinchu labels) name the wrong counties."
+}

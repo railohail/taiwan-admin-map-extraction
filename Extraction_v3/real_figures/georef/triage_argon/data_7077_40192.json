@@ -1,0 +1,15 @@
+{
+ "coordinate_grid": false,
+ "coordinate_ticks": false,
+ "frame_bars": false,
+ "coordinate_labels": [],
+ "usable": false,
+ "other_aids": [
+  "north arrow",
+  "scale bar",
+  "administrative boundaries"
+ ],
+ "note": "The map shows administrative boundaries (Taipei City districts) with a north arrow and a 5 km scale bar, but lacks any coordinate grid, ticks, or coordinate labels.",
+ "image": "data_7077_40192",
+ "control": false
+}

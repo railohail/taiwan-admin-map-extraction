@@ -1,0 +1,15 @@
+{
+ "coordinate_grid": false,
+ "coordinate_ticks": false,
+ "frame_bars": false,
+ "coordinate_labels": [],
+ "usable": false,
+ "other_aids": [
+  "scale bar",
+  "north arrow",
+  "place names (Taichung districts/planning areas in Chinese, e.g., 大坑風景區, 台中工業區)"
+ ],
+ "note": "Frameless administrative/planning map of former provincial Taichung City with no coordinate grid, ticks, or coordinate labels.",
+ "image": "data_1448_9708",
+ "control": false
+}

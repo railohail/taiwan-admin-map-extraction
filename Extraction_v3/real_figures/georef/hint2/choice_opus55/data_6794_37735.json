@@ -1,0 +1,7 @@
+{
+ "choice": "revise",
+ "counties": [
+  "高雄市"
+ ],
+ "why": "The main map shows only Kaohsiung City (高雄市) and its districts, from 那瑪夏 to 林園. Option A names the right county, but its outline is mis-scaled: it cuts through the western coastal districts and leaves out 林園. Option B adds 臺南市, which only fits the inset locator map, and its Kaohsiung outline is also misaligned. Option F also labels 臺南市 over the inset area. None of the options is both correctly named and aligned."
+}

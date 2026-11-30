@@ -1,0 +1,14 @@
+{
+ "coordinate_grid": false,
+ "coordinate_ticks": false,
+ "frame_bars": false,
+ "coordinate_labels": [],
+ "usable": false,
+ "other_aids": [
+  "North arrow labeled N",
+  "Scale bar labeled 0, 2.5, 5 KM"
+ ],
+ "note": "No printed coordinate values are visible. The internal lines are irregular boundaries, not a coordinate grid.",
+ "image": "data_7077_40192",
+ "control": false
+}

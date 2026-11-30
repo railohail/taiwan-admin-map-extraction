@@ -1,0 +1,17 @@
+{
+ "coordinate_grid": false,
+ "coordinate_ticks": false,
+ "frame_bars": false,
+ "coordinate_labels": [],
+ "usable": false,
+ "other_aids": [
+  "place names: 新北市, 新竹縣, 宜蘭縣",
+  "inset locator map",
+  "scale bar (0-12 Kilometers)",
+  "north arrow",
+  "legend naming 石門水庫集水區 (Shihmen Reservoir catchment)"
+ ],
+ "note": "No printed coordinates; the map shows the Shihmen Reservoir catchment in Taiwan, which could be located only from place names, the inset map and the catchment outline.",
+ "image": "data_1011_6884",
+ "control": false
+}

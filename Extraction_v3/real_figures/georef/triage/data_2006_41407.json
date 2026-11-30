@@ -1,0 +1,17 @@
+{
+ "coordinate_grid": false,
+ "coordinate_ticks": false,
+ "frame_bars": false,
+ "coordinate_labels": [],
+ "usable": false,
+ "other_aids": [
+  "title naming Kaohsiung City (高雄市) and the 2002 survey date",
+  "scale bar (0-2.5-5-10 Kilometers)",
+  "north arrow",
+  "legend of average larval density classes",
+  "recognizable district outlines and coastline of Kaohsiung harbor"
+ ],
+ "note": "This is a choropleth map of Kaohsiung City showing dengue vector larval density in September 2002. No coordinate grid, ticks, graduated frame or coordinate labels are printed, so it cannot be georeferenced from coordinates on the figure. It could only be georeferenced by matching the coastline and harbor shape. The image is slightly rotated or skewed.",
+ "image": "data_2006_41407",
+ "control": false
+}

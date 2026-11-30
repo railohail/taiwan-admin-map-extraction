@@ -1,0 +1,31 @@
+{
+ "coordinate_grid": true,
+ "coordinate_ticks": false,
+ "frame_bars": false,
+ "coordinate_labels": [
+  "120.90E",
+  "121.00E",
+  "121.10E",
+  "121.20E",
+  "121.30E",
+  "121.40E",
+  "121.50E",
+  "121.60E",
+  "25.10N",
+  "25.00N",
+  "24.90N",
+  "24.80N",
+  "24.70N",
+  "24.60N"
+ ],
+ "usable": true,
+ "other_aids": [
+  "Chinese place names",
+  "Inset locator map of Taiwan with a red highlighted box",
+  "Scale bar labeled Km",
+  "Compass rose"
+ ],
+ "note": "Multiple readable longitude and latitude labels align with grid lines across the map. No degree symbols are printed in the coordinate labels.",
+ "image": "CONTROL_data_3127_41055",
+ "control": true
+}

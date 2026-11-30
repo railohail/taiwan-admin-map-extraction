@@ -1,0 +1,15 @@
+{
+ "coordinate_grid": false,
+ "coordinate_ticks": false,
+ "frame_bars": false,
+ "coordinate_labels": [],
+ "usable": false,
+ "other_aids": [
+  "north arrow",
+  "scale bar",
+  "administrative boundaries"
+ ],
+ "note": "No coordinate grid, ticks, or labels are printed on the figure. It only includes a north arrow, a scale bar (0-10 km), and administrative boundaries.",
+ "image": "data_1250_2065",
+ "control": false
+}

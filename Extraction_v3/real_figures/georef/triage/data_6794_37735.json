@@ -1,0 +1,16 @@
+{
+ "coordinate_grid": false,
+ "coordinate_ticks": false,
+ "frame_bars": false,
+ "coordinate_labels": [],
+ "usable": false,
+ "other_aids": [
+  "district place names (Kaohsiung City districts, e.g. 那瑪夏區, 桃源區, 茂林區, 甲仙區, 旗山區, 鳳山區, 小港區, 林園區)",
+  "inset overview map of Kaohsiung",
+  "north arrow/compass rose",
+  "legend"
+ ],
+ "note": "Choropleth map of Kaohsiung City districts with no printed coordinates, graticule, ticks, or scale bar; it could only be georeferenced using district boundaries and names.",
+ "image": "data_6794_37735",
+ "control": false
+}

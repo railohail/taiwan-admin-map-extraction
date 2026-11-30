@@ -1,0 +1,7 @@
+{
+ "counties": [
+  "桃園市"
+ ],
+ "partial": true,
+ "note": "The main map appears to show the former 桃園縣 (now 桃園市) at village level, with the coast to the northwest. Most of the mountainous southern district (復興) seems omitted or cut off; only the black no-data area at the southeast edge appears. No neighbouring counties are drawn."
+}

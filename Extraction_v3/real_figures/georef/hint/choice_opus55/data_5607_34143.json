@@ -1,0 +1,8 @@
+{
+ "choice": "revise",
+ "counties": [
+  "臺北市",
+  "新北市"
+ ],
+ "why": "The main map draws Taipei City's districts plus neighbouring New Taipei districts: the west lobe across the river, the southern lobe and the eastern lobe. Option A's Taipei outline fits only the inner part, and Option E labels the whole area as Taipei alone, so both miss 新北市."
+}

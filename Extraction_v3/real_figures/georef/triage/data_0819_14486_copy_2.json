@@ -1,0 +1,16 @@
+{
+ "coordinate_grid": false,
+ "coordinate_ticks": false,
+ "frame_bars": false,
+ "coordinate_labels": [],
+ "usable": false,
+ "other_aids": [
+  "north arrow",
+  "scale bar (meters)",
+  "legend (1997 year-end store count spatial clustering, township units)",
+  "recognizable outline of northern Taiwan (Taipei area) with township boundaries"
+ ],
+ "note": "No printed coordinates. The map shows township polygons with LISA cluster results. It could only be georeferenced by matching the administrative boundary shapes.",
+ "image": "data_0819_14486_copy_2",
+ "control": false
+}

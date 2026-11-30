@@ -1,0 +1,16 @@
+{
+ "coordinate_grid": false,
+ "coordinate_ticks": false,
+ "frame_bars": false,
+ "coordinate_labels": [],
+ "usable": false,
+ "other_aids": [
+  "inset locator map",
+  "scale bar",
+  "north arrow",
+  "administrative boundaries"
+ ],
+ "note": "No coordinates, grid, or tick marks are present. The map shows central Taiwan with county boundaries, an inset map of Taiwan, a scale bar, and a north arrow.",
+ "image": "data_0492_32258_2",
+ "control": false
+}

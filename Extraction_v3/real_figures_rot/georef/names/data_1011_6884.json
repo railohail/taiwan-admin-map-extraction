@@ -1,0 +1,8 @@
+{
+ "counties": [
+  "桃園市",
+  "新竹縣"
+ ],
+ "partial": true,
+ "note": "The main map body draws the Shimen Reservoir (石門水庫) catchment. It covers part of 桃園市 (Fuxing area) and part of 新竹縣 (Jianshi area, in the southern section of the catchment). 新北市 and 宜蘭縣 are only labelled as neighbours outside the study area, and the 新竹縣 label itself sits outside the shaded catchment. The inset locator map is ignored."
+}

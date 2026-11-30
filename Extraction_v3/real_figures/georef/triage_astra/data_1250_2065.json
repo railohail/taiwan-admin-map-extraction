@@ -1,0 +1,14 @@
+{
+ "coordinate_grid": false,
+ "coordinate_ticks": false,
+ "frame_bars": false,
+ "coordinate_labels": [],
+ "usable": false,
+ "other_aids": [
+  "Scale bar (0–10 km)",
+  "North arrow"
+ ],
+ "note": "No printed coordinate values are visible. The plain map border is not a graduated coordinate frame.",
+ "image": "data_1250_2065",
+ "control": false
+}

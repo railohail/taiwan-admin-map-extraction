@@ -1,0 +1,8 @@
+{
+ "counties": [
+  "屏東縣",
+  "臺東縣"
+ ],
+ "partial": true,
+ "note": "Main map shows the Paiwan tribal distribution across Pingtung County (屏東縣) and the southern part of Taitung County (臺東縣), with village-level polygons colored by Paiwan subgroup. Only part of Taitung County is drawn, and Pingtung appears only in part (its eastern mountain and southern area)."
+}

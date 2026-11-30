@@ -1,0 +1,14 @@
+{
+ "coordinate_grid": false,
+ "coordinate_ticks": false,
+ "frame_bars": false,
+ "coordinate_labels": [],
+ "usable": false,
+ "other_aids": [
+  "Compass rose with north arrow",
+  "Scale bar labeled 0, 5, 10, 20 Kilometers"
+ ],
+ "note": "No printed coordinate values are visible. Numbers in the legend and on the scale bar are not coordinates.",
+ "image": "data_3257_34242",
+ "control": false
+}

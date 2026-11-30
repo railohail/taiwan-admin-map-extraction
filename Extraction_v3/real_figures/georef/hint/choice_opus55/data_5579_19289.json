@@ -1,0 +1,7 @@
+{
+ "choice": "revise",
+ "counties": [
+  "臺北市"
+ ],
+ "why": "The main map shades only Taipei City's districts (北投, 士林, 內湖, 大同, 松山, 萬華, 文山, 南港). The surrounding New Taipei area is unshaded basemap, so it counts as a blank neighbour. Options A and E add 新北市, and A's Taipei outline is misaligned. Option B names only 新北市. No option names 臺北市 alone."
+}

@@ -1,0 +1,17 @@
+{
+ "coordinate_grid": false,
+ "coordinate_ticks": false,
+ "frame_bars": false,
+ "coordinate_labels": [],
+ "usable": false,
+ "other_aids": [
+  "Taiwan inset locator map with the mapped county outlined",
+  "Chinese geographic labels",
+  "Nantou County boundary identified in the legend",
+  "Scale bar in kilometers",
+  "Compass rose with north indicated"
+ ],
+ "note": "No printed coordinate values, coordinate grid, or coordinate ticks are visible. The scale bar numbers are distances, not coordinates.",
+ "image": "data_3251_11347",
+ "control": false
+}

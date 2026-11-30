@@ -1,0 +1,196 @@
+image,county,confidence,pixels,ground_truth,iou
+data_0492_32258_1.png,新北市,0.572,46748,not in figure,
+data_0492_32258_1.png,雲林縣,0.547,2019,drawn,0.0
+data_0492_32258_1.png,彰化縣,,0,drawn (missed),0.0
+data_0492_32258_1.png,南投縣,,0,drawn (missed),0.0
+data_0492_32258_1.png,臺中市,,0,drawn (missed),0.0
+data_0492_32258_1.png,苗栗縣,,0,drawn (missed),0.0
+data_0492_32258_1.png,嘉義縣,,0,drawn (missed),0.0
+data_0492_32258_2.png,雲林縣,0.564,2194,drawn,0.0
+data_0492_32258_2.png,彰化縣,,0,drawn (missed),0.0
+data_0492_32258_2.png,南投縣,,0,drawn (missed),0.0
+data_0492_32258_2.png,臺中市,,0,drawn (missed),0.0
+data_0492_32258_2.png,苗栗縣,,0,drawn (missed),0.0
+data_0492_32258_2.png,嘉義縣,,0,drawn (missed),0.0
+data_0814_33043.png,桃園市,0.919,13839,drawn,0.896
+data_0814_33043.png,新北市,0.953,12552,ignored,
+data_0814_33043.png,臺北市,0.814,3037,drawn,0.644
+data_0814_33043.png,基隆市,,0,drawn (missed),0.0
+data_0814_33043_copy.png,桃園市,0.951,14189,drawn,0.932
+data_0814_33043_copy.png,新北市,0.972,13931,ignored,
+data_0814_33043_copy.png,臺北市,0.918,3964,drawn,0.8
+data_0814_33043_copy.png,基隆市,0.961,2301,drawn,0.948
+data_0819_14486_copy.png,桃園市,0.95,12536,drawn,0.94
+data_0819_14486_copy.png,臺北市,0.781,4053,drawn,0.863
+data_0819_14486_copy.png,基隆市,0.634,2057,drawn,0.863
+data_0819_14486_copy.png,新北市,0.721,1108,drawn,0.059
+data_0819_14486_copy_2.png,桃園市,0.956,12222,drawn,0.932
+data_0819_14486_copy_2.png,新北市,0.961,11655,ignored,
+data_0819_14486_copy_2.png,臺北市,0.892,3599,drawn,0.806
+data_0819_14486_copy_2.png,基隆市,0.846,1969,drawn,0.873
+data_0819_14486_copy_3.png,桃園市,0.965,12179,drawn,0.942
+data_0819_14486_copy_3.png,新北市,0.959,11462,ignored,
+data_0819_14486_copy_3.png,臺北市,0.792,3932,drawn,0.847
+data_0819_14486_copy_3.png,基隆市,0.727,2208,drawn,0.661
+data_0820_39475.png,桃園市,0.809,15687,drawn,0.76
+data_0820_39475.png,新北市,0.614,11488,drawn,0.638
+data_0820_39475.png,臺北市,0.634,5073,drawn,0.632
+data_0820_39475.png,基隆市,,0,drawn (missed),0.0
+data_0820_39475_copy.png,桃園市,0.938,13258,drawn,0.885
+data_0820_39475_copy.png,新北市,0.84,12789,drawn,0.617
+data_0820_39475_copy.png,臺北市,0.638,4754,drawn,0.636
+data_0820_39475_copy.png,基隆市,,0,drawn (missed),0.0
+data_0820_39475_copy_2.png,桃園市,0.952,12073,drawn,0.928
+data_0820_39475_copy_2.png,新北市,0.927,11535,ignored,
+data_0820_39475_copy_2.png,臺北市,0.704,4242,drawn,0.795
+data_0820_39475_copy_2.png,基隆市,0.591,1755,drawn,0.522
+data_0832_12888.png,新北市,0.901,11945,drawn,0.566
+data_0832_12888.png,桃園市,0.893,10346,drawn,0.818
+data_0832_12888.png,臺北市,0.747,4055,drawn,0.764
+data_0832_12888.png,基隆市,,0,drawn (missed),0.0
+data_0832_12888_copy.png,桃園市,0.923,11799,drawn,0.945
+data_0832_12888_copy.png,新北市,0.953,11400,drawn,0.654
+data_0832_12888_copy.png,臺北市,0.809,3837,drawn,0.807
+data_0832_12888_copy.png,基隆市,0.786,2102,drawn,0.819
+data_0832_12888_copy_2.png,桃園市,0.927,12025,drawn,0.925
+data_0832_12888_copy_2.png,新北市,0.916,12200,drawn,0.497
+data_0832_12888_copy_2.png,臺北市,0.504,3807,drawn,0.772
+data_0832_12888_copy_2.png,基隆市,,0,drawn (missed),0.0
+data_0832_12888_copy_3.png,新北市,0.754,13111,drawn,0.435
+data_0832_12888_copy_3.png,桃園市,0.813,10639,drawn,0.847
+data_0832_12888_copy_3.png,基隆市,,0,drawn (missed),0.0
+data_0832_12888_copy_3.png,臺北市,,0,drawn (missed),0.0
+data_0833_20839.png,桃園市,0.813,42707,drawn,0.855
+data_0833_20839.png,新北市,0.836,47867,drawn,0.458
+data_0833_20839.png,臺北市,0.501,15627,drawn,0.738
+data_0833_20839.png,基隆市,,0,drawn (missed),0.0
+data_0936_23336.png,臺東縣,,0,drawn (missed),0.0
+data_0939_41001.png,高雄市,,0,drawn (missed),0.0
+data_0939_41001.png,臺東縣,,0,drawn (missed),0.0
+data_0939_41001.png,花蓮縣,,0,drawn (missed),0.0
+data_0939_41002.png,高雄市,,0,drawn (missed),0.0
+data_0939_41002.png,臺東縣,,0,drawn (missed),0.0
+data_0939_41002.png,花蓮縣,,0,drawn (missed),0.0
+data_0984_618.png,宜蘭縣,,0,drawn (missed),0.0
+data_1011_6884.png,宜蘭縣,0.754,289777,drawn,0.059
+data_1011_6884.png,新北市,,0,drawn (missed),0.0
+data_1011_6884.png,桃園市,,0,drawn (missed),0.0
+data_1017_21338.png,宜蘭縣,,0,drawn (missed),0.0
+data_1017_21338.png,桃園市,,0,drawn (missed),0.0
+data_1017_21338.png,新竹縣,,0,drawn (missed),0.0
+data_1250_2064.png,臺南市,0.966,70305,drawn,0.958
+data_1250_2065.png,臺南市,0.956,68917,drawn,0.956
+data_1250_2066.png,臺南市,0.94,69378,drawn,0.96
+data_1250_2072.png,臺南市,0.952,70024,drawn,0.968
+data_1256_8304.png,臺南市,0.966,70375,drawn,0.967
+data_1258_15356.png,臺南市,0.966,131685,drawn,0.971
+data_1279_14917.png,屏東縣,0.761,140425,drawn,0.598
+data_1279_14917.png,臺東縣,,0,drawn (missed),0.0
+data_1378_31271.png,屏東縣,,0,drawn (missed),0.0
+data_1378_31271.png,臺南市,,0,drawn (missed),0.0
+data_1378_31271.png,嘉義縣,,0,drawn (missed),0.0
+data_1378_31271.png,高雄市,,0,drawn (missed),0.0
+data_1378_31271.png,臺東縣,,0,drawn (missed),0.0
+data_1430_32821.png,臺北市,0.927,118592,drawn,0.838
+data_1448_9708.png,臺中市,0.928,157693,drawn,0.946
+data_1448_9709.png,臺中市,0.748,127948,drawn,0.791
+data_1450_18833.png,新北市,0.691,185774,not in figure,
+data_1450_18833.png,臺中市,,0,drawn (missed),0.0
+data_1538_17627.png,宜蘭縣,,0,drawn (missed),0.0
+data_1538_17627.png,基隆市,,0,drawn (missed),0.0
+data_1538_17627.png,臺北市,,0,drawn (missed),0.0
+data_1538_17627.png,新北市,,0,drawn (missed),0.0
+data_1538_17627.png,桃園市,,0,drawn (missed),0.0
+data_1538_17627.png,新竹市,,0,drawn (missed),0.0
+data_1538_17627.png,新竹縣,,0,drawn (missed),0.0
+data_1539_2905.png,宜蘭縣,,0,drawn (missed),0.0
+data_1539_2905.png,基隆市,,0,drawn (missed),0.0
+data_1539_2905.png,臺北市,,0,drawn (missed),0.0
+data_1539_2905.png,新北市,,0,drawn (missed),0.0
+data_1539_2905.png,桃園市,,0,drawn (missed),0.0
+data_1539_2905.png,新竹市,,0,drawn (missed),0.0
+data_1539_2905.png,新竹縣,,0,drawn (missed),0.0
+data_2000_22272.png,高雄市,0.684,51359,drawn,0.492
+data_2000_22272.png,屏東縣,0.665,51359,drawn,0.454
+data_2000_22273.png,高雄市,0.692,53448,drawn,0.492
+data_2000_22273.png,屏東縣,0.578,53448,drawn,0.46
+data_2006_41407.png,高雄市,0.702,73687,drawn,0.813
+data_2211_3972.png,桃園市,,0,drawn (missed),0.0
+data_2216_2167.png,嘉義縣,0.53,288720,not in figure,
+data_2216_2167.png,苗栗縣,,0,drawn (missed),0.0
+data_2228_3200.png,苗栗縣,,0,drawn (missed),0.0
+data_2249_33739.png,臺北市,0.983,94455,drawn,0.949
+data_2272_37672.png,臺中市,0.98,100786,drawn,0.939
+data_2435_10647.png,宜蘭縣,0.938,86854,drawn,0.8
+data_2795_15918.png,新北市,0.961,116572,drawn,0.785
+data_2795_15918.png,臺北市,0.887,17598,drawn,0.885
+data_2795_15918.png,基隆市,0.861,8851,drawn,0.926
+data_2808_11133.png,新北市,0.987,122547,drawn,0.873
+data_2808_11133.png,基隆市,0.97,8720,drawn,0.945
+data_2808_11133.png,臺北市,,0,drawn (missed),0.0
+data_3081_23980.png,桃園市,0.879,62383,drawn,0.871
+data_3081_23981.png,桃園市,0.979,69403,drawn,0.945
+data_3081_23982.png,桃園市,0.842,70846,drawn,0.967
+data_3081_23983.png,桃園市,0.573,22550,drawn,0.295
+data_3081_23983.png,新北市,0.531,18039,not in figure,
+data_3081_23983.png,基隆市,0.801,5105,not in figure,
+data_3081_23983.png,新竹縣,,0,drawn (missed),0.0
+data_3085_21600.png,桃園市,0.648,17057,drawn,0.231
+data_3085_21601.png,桃園市,,0,drawn (missed),0.0
+data_3086_30567.png,桃園市,,0,drawn (missed),0.0
+data_3088_7878.png,桃園市,,0,drawn (missed),0.0
+data_3088_7879.png,基隆市,0.602,4530,not in figure,
+data_3088_7879.png,桃園市,,0,drawn (missed),0.0
+data_3088_7879.png,新竹縣,,0,drawn (missed),0.0
+data_3088_7880.png,桃園市,0.58,19918,drawn,0.264
+data_3088_7880.png,基隆市,0.838,5506,not in figure,
+data_3088_7881.png,桃園市,0.575,16069,drawn,0.228
+data_3088_7881.png,基隆市,0.849,5217,not in figure,
+data_3089_23879.png,桃園市,0.713,20030,drawn,0.276
+data_3089_23879.png,基隆市,0.555,5715,not in figure,
+data_3127_41055.png,桃園市,0.962,66360,drawn,0.936
+data_3133_1315.png,桃園市,0.666,21560,drawn,0.199
+data_3251_11347.png,高雄市,0.53,178576,not in figure,
+data_3251_11347.png,南投縣,,0,drawn (missed),0.0
+data_3257_34242.png,南投縣,,0,drawn (missed),0.0
+data_3263_29465.png,南投縣,0.979,357410,drawn,0.987
+data_3354_1192.png,新竹市,,0,drawn (missed),0.0
+data_3726_34955.png,新北市,0.797,113652,drawn,0.822
+data_3726_34955.png,宜蘭縣,,0,drawn (missed),0.0
+data_3726_34955.png,基隆市,,0,drawn (missed),0.0
+data_3726_34955.png,臺北市,,0,drawn (missed),0.0
+data_3726_34955.png,桃園市,,0,drawn (missed),0.0
+data_3932_5154.png,桃園市,0.985,70363,drawn,0.895
+data_5107_10357.png,高雄市,0.546,198907,not in figure,
+data_5107_10357.png,宜蘭縣,0.503,198907,not in figure,
+data_5107_10357.png,彰化縣,,0,drawn (missed),0.0
+data_5107_10357.png,南投縣,,0,drawn (missed),0.0
+data_5107_10357.png,臺中市,,0,drawn (missed),0.0
+data_5107_10357.png,苗栗縣,,0,drawn (missed),0.0
+data_5578_33629.png,臺北市,0.962,72550,drawn,0.975
+data_5578_33629.png,新北市,0.551,66674,drawn,0.27
+data_5578_33629.png,基隆市,,0,drawn (missed),0.0
+data_5579_19288.png,臺北市,0.958,73014,drawn,0.976
+data_5579_19288.png,基隆市,,0,drawn (missed),0.0
+data_5579_19288.png,新北市,,0,drawn (missed),0.0
+data_5579_19289.png,臺北市,0.941,72233,drawn,0.968
+data_5579_19289.png,基隆市,,0,drawn (missed),0.0
+data_5579_19289.png,新北市,,0,drawn (missed),0.0
+data_5607_34143.png,臺北市,0.511,61320,drawn,0.745
+data_5664_8070.png,雲林縣,0.61,3694,not in figure,
+data_5664_8070.png,基隆市,,0,drawn (missed),0.0
+data_5980_40539.png,高雄市,0.682,54042,drawn,0.33
+data_5980_40539.png,雲林縣,,0,drawn (missed),0.0
+data_5980_40539.png,屏東縣,,0,drawn (missed),0.0
+data_5980_40539.png,臺南市,,0,drawn (missed),0.0
+data_5980_40539.png,嘉義縣,,0,drawn (missed),0.0
+data_5980_40539.png,臺東縣,,0,drawn (missed),0.0
+data_5980_40539.png,花蓮縣,,0,drawn (missed),0.0
+data_5980_40539.png,澎湖縣,,0,drawn (missed),0.0
+data_6794_37735.png,高雄市,0.801,94533,drawn,0.929
+data_6868_31227.png,南投縣,0.506,110556,drawn,0.648
+data_6910_37350.png,雲林縣,0.983,184743,drawn,0.974
+data_6928_17773.png,雲林縣,0.983,151821,drawn,0.963
+data_7077_40192.png,臺北市,0.988,65947,drawn,0.965
+data_7179_21435.png,高雄市,,0,drawn (missed),0.0
+kaoshung.png,高雄市,0.979,166546,drawn,0.94

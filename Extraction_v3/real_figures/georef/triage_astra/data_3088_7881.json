@@ -1,0 +1,13 @@
+{
+ "coordinate_grid": false,
+ "coordinate_ticks": false,
+ "frame_bars": false,
+ "coordinate_labels": [],
+ "usable": false,
+ "other_aids": [
+  "Scale bar labeled 0, 5, 10 Km"
+ ],
+ "note": "No printed coordinates are visible. The fine crosshatching is a thematic fill pattern, not a coordinate grid; other lines delineate mapped boundaries.",
+ "image": "data_3088_7881",
+ "control": false
+}

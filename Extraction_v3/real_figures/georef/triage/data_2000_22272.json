@@ -1,0 +1,17 @@
+{
+ "coordinate_grid": false,
+ "coordinate_ticks": false,
+ "frame_bars": false,
+ "coordinate_labels": [],
+ "usable": false,
+ "other_aids": [
+  "title naming Kaohsiung-Pingtung region (高屏地區)",
+  "scale bar (0-20 Kilometers)",
+  "north arrow",
+  "recognizable outline of Kaohsiung and Pingtung, southern Taiwan",
+  "township boundaries"
+ ],
+ "note": "Choropleth map of dengue vector larval density, September 2002. No graticule, ticks, or printed coordinates; only a scale bar and north arrow. Could be georeferenced by matching township boundaries and coastline.",
+ "image": "data_2000_22272",
+ "control": false
+}

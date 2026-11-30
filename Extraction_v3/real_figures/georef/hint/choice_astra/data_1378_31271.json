@@ -1,0 +1,12 @@
+{
+ "choice": "revise",
+ "counties": [
+  "嘉義市",
+  "嘉義縣",
+  "屏東縣",
+  "臺南市",
+  "臺東縣",
+  "高雄市"
+ ],
+ "why": "The main map also draws Chiayi County, its enclosed Chiayi City, and Pingtung County, with plotted points rather than blank neighbours. B follows the printed boundaries well but omits these areas. E incorrectly labels the entire multi-county region as Taitung and Kaohsiung."
+}

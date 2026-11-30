@@ -1,0 +1,27 @@
+{
+ "coordinate_grid": true,
+ "coordinate_ticks": false,
+ "frame_bars": false,
+ "coordinate_labels": [
+  "120.00E",
+  "120.25E",
+  "120.50E",
+  "120.75E",
+  "121.00E",
+  "121.25E",
+  "23.50N",
+  "23.25N",
+  "23.00N",
+  "22.75N",
+  "22.50N"
+ ],
+ "usable": true,
+ "other_aids": [
+  "north arrow",
+  "scale bar",
+  "place names"
+ ],
+ "note": "Clear coordinate grid with decimal degree labels along the top and left edges.",
+ "image": "CONTROL_data_7179_21435",
+ "control": true
+}

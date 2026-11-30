@@ -1,0 +1,14 @@
+{
+ "coordinate_grid": false,
+ "coordinate_ticks": false,
+ "frame_bars": false,
+ "coordinate_labels": [],
+ "usable": false,
+ "other_aids": [
+  "north arrow",
+  "scale bar"
+ ],
+ "note": "The figure shows an elevation/topography map (likely Lanyang Plain / Yilan County, Taiwan) with a north arrow and a scale bar at the bottom, but no coordinate grid, ticks, or labels.",
+ "image": "data_0984_618",
+ "control": false
+}

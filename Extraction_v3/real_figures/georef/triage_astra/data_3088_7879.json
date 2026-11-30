@@ -1,0 +1,13 @@
+{
+ "coordinate_grid": false,
+ "coordinate_ticks": false,
+ "frame_bars": false,
+ "coordinate_labels": [],
+ "usable": false,
+ "other_aids": [
+  "Scale bar labeled 0, 5, 10 Km"
+ ],
+ "note": "No printed coordinates are visible. Internal boundary lines and legend hatching are not a coordinate grid.",
+ "image": "data_3088_7879",
+ "control": false
+}

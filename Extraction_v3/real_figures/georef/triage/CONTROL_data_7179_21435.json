@@ -1,0 +1,29 @@
+{
+ "coordinate_grid": true,
+ "coordinate_ticks": false,
+ "frame_bars": false,
+ "coordinate_labels": [
+  "120.00E",
+  "120.25E",
+  "120.50E",
+  "120.75E",
+  "121.00E",
+  "121.25E",
+  "23.50N",
+  "23.25N",
+  "23.00N",
+  "22.75N",
+  "22.50N"
+ ],
+ "usable": true,
+ "other_aids": [
+  "north arrow",
+  "scale bar (0-4 mi)",
+  "Chinese station place names (e.g., 林園, 大寮, 仁武, 楠梓, 美濃)",
+  "legend of monitoring stations",
+  "outline of Kaohsiung county/city boundary"
+ ],
+ "note": "A decimal-degree graticule spans the map, with longitude labels along the top (120.00E-121.25E) and latitude labels on the left (22.50N-23.50N). This gives enough control points on both axes. The map shows the Kaohsiung area of Taiwan.",
+ "image": "CONTROL_data_7179_21435",
+ "control": true
+}

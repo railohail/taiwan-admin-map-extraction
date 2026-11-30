@@ -1,0 +1,26 @@
+{
+ "coordinate_grid": true,
+ "coordinate_ticks": false,
+ "frame_bars": false,
+ "coordinate_labels": [
+  "121.20E",
+  "121.30E",
+  "121.40E",
+  "121.50E",
+  "24.80N",
+  "24.70N",
+  "24.60N",
+  "24.50N",
+  "24.40N"
+ ],
+ "usable": true,
+ "other_aids": [
+  "place names: 新竹縣, 新北市, 宜蘭縣",
+  "scale bar (Kilometers)",
+  "north arrow",
+  "legend for Shihmen Reservoir catchment land use zones"
+ ],
+ "note": "Graticule lines with decimal-degree labels on the top (longitude) and left (latitude) edges. A fifth longitude label at the right edge is cut off ('121'). The latitude labels are partly overlapped by the frame line, appearing as '24|80N' etc., but they still read as 24.80N–24.40N. The figure can be georeferenced from the grid intersections.",
+ "image": "CONTROL_data_1017_21338",
+ "control": true
+}

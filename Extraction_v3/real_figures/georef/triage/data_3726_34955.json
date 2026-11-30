@@ -1,0 +1,17 @@
+{
+ "coordinate_grid": false,
+ "coordinate_ticks": false,
+ "frame_bars": false,
+ "coordinate_labels": [],
+ "usable": false,
+ "other_aids": [
+  "place names (淡水, 陽明山, 萬里, 士林, 林口, 菜寮, 中山, 汐止, 松山, 新莊, 萬華, 古亭, 板橋, 土城, 新店, 宜蘭)",
+  "inset locator map of Taiwan",
+  "scale bar (0-20 km)",
+  "north arrow/compass rose",
+  "station locations"
+ ],
+ "note": "Map of Taipei/New Taipei with monitoring stations; no printed coordinates, ticks, or graticule.",
+ "image": "data_3726_34955",
+ "control": false
+}

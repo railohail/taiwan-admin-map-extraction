@@ -1,0 +1,16 @@
+{
+ "coordinate_grid": false,
+ "coordinate_ticks": false,
+ "frame_bars": false,
+ "coordinate_labels": [],
+ "usable": false,
+ "other_aids": [
+  "north arrow",
+  "scale bar (0-20 Kilometers)",
+  "legend referencing 2009 Typhoon Morakot landslides",
+  "distinctive study-area boundary shape (Taiwan region)"
+ ],
+ "note": "No coordinate grid, ticks, or labels printed; only a scale bar, north arrow and legend. The map could be located by matching the boundary shape, but it cannot be georeferenced from printed coordinates.",
+ "image": "data_3257_34242",
+ "control": false
+}

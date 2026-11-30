@@ -1,0 +1,8 @@
+{
+ "choice": "revise",
+ "counties": [
+  "桃園市",
+  "新竹縣"
+ ],
+ "why": "The main map shows the Shimen Reservoir catchment (石門水庫集水區) in northern Taiwan. It covers mainly 桃園市 (Fuxing) and the upper 新竹縣 (Jianshi). 新北市 and 宜蘭縣 are only labelled as blank neighbours. Every option names southern counties (高雄、臺南、嘉義、花蓮), which is wrong."
+}

@@ -1,0 +1,15 @@
+{
+ "coordinate_grid": false,
+ "coordinate_ticks": false,
+ "frame_bars": false,
+ "coordinate_labels": [],
+ "usable": false,
+ "other_aids": [
+  "Chinese place and area names",
+  "Scale bar at upper right",
+  "North arrow at upper right"
+ ],
+ "note": "No printed coordinates are visible. Lines within the map delineate areas rather than a coordinate grid; numbered area labels and scale-bar values are not coordinates.",
+ "image": "data_1448_9708",
+ "control": false
+}

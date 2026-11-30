@@ -1,0 +1,10 @@
+{
+ "counties": [
+  "苗栗縣",
+  "臺中市",
+  "彰化縣",
+  "南投縣"
+ ],
+ "partial": true,
+ "note": "Main map shows the old 台中縣 and 台中市 (now 臺中市) in full. Only parts of the surrounding counties are drawn: southern 苗栗縣 (e.g. 通霄鎮, 苑裡鎮, 三義鄉, 大湖鄉, 卓蘭鎮), most of 彰化縣, and northern/western 南投縣 (e.g. 草屯鎮, 南投市, 國姓鄉, 埔里鎮, 仁愛鄉)."
+}

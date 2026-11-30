@@ -1,0 +1,14 @@
+{
+ "coordinate_grid": false,
+ "coordinate_ticks": false,
+ "frame_bars": false,
+ "coordinate_labels": [],
+ "usable": false,
+ "other_aids": [
+  "scale bar",
+  "administrative boundaries"
+ ],
+ "note": "No coordinates, grid, or frame are present. Only administrative boundaries, point data, and a partial scale bar ('0 5') at the bottom right.",
+ "image": "data_0814_33043_copy",
+ "control": false
+}

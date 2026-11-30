@@ -1,0 +1,14 @@
+{
+ "coordinate_grid": false,
+ "coordinate_ticks": false,
+ "frame_bars": false,
+ "coordinate_labels": [],
+ "usable": false,
+ "other_aids": [
+  "North arrow in the upper-left corner",
+  "Partially cropped scale bar along the bottom-left edge"
+ ],
+ "note": "No printed coordinate values are visible. The pale internal boundary lines are not a coordinate grid.",
+ "image": "data_0832_12888_copy",
+ "control": false
+}

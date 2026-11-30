@@ -1,0 +1,13 @@
+{
+ "coordinate_grid": false,
+ "coordinate_ticks": false,
+ "frame_bars": false,
+ "coordinate_labels": [],
+ "usable": false,
+ "other_aids": [
+  "north arrow"
+ ],
+ "note": "No printed coordinates or graduated map frame are visible. Partially clipped text at the lower left appears to be a distance-unit label, but no readable scale values are visible.",
+ "image": "data_0832_12888",
+ "control": false
+}

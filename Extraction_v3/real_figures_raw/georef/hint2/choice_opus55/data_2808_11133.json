@@ -1,0 +1,5 @@
+{
+ "choice": "A",
+ "counties": [],
+ "why": "The main map shows Taipei County (新北市) with Taipei City (台北市) drawn and labelled as its own enclosed unit. Option A's outlines follow the printed coastline and outer edges closely (0.32 px) and trace the Taipei City boundary. Option B omits Taipei City. Option F tags everything as 新北市 and does not separate Taipei City. The unlabelled northeastern area outside A's outline (the Keelung area) is treated as a blank neighbour."
+}

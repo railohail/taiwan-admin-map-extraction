@@ -2381,17 +2381,19 @@
    "H": 465,
    "W": 780,
    "body_frac": 0.41058726220016545,
-   "n_county": 0,
-   "n_township": 0,
-   "counties": {},
-   "how": {},
-   "ignore_counties": [
-    "臺中市"
-   ],
+   "n_county": 1,
+   "n_township": 8,
+   "counties": {
+    "臺中市": 0.4316
+   },
+   "how": {
+    "臺中市": "manual"
+   },
+   "ignore_counties": [],
    "undrawn_counties": [
     "彰化縣"
    ],
-   "n_ignore_township": 20,
+   "n_ignore_township": 1,
    "detail": {
     "彰化縣": {
      "area_frac": 0.005,
@@ -2405,7 +2407,7 @@
      "cover": 0.413,
      "outline": 0.0,
      "vis_frac": 0.166,
-     "state": "ignore"
+     "state": "drawn"
     }
    }
   },
@@ -2416,17 +2418,19 @@
    "H": 445,
    "W": 767,
    "body_frac": 0.31405007104873794,
-   "n_county": 0,
-   "n_township": 0,
-   "counties": {},
-   "how": {},
-   "ignore_counties": [
-    "臺中市"
-   ],
+   "n_county": 1,
+   "n_township": 8,
+   "counties": {
+    "臺中市": 0.4521
+   },
+   "how": {
+    "臺中市": "manual"
+   },
+   "ignore_counties": [],
    "undrawn_counties": [
     "彰化縣"
    ],
-   "n_ignore_township": 19,
+   "n_ignore_township": 0,
    "detail": {
     "彰化縣": {
      "area_frac": 0.005,
@@ -2440,7 +2444,7 @@
      "cover": 0.316,
      "outline": 0.0,
      "vis_frac": 0.159,
-     "state": "ignore"
+     "state": "drawn"
     }
    }
   },
@@ -2451,16 +2455,19 @@
    "H": 483,
    "W": 805,
    "body_frac": 0.16234713166930287,
-   "n_county": 0,
-   "n_township": 0,
-   "counties": {},
-   "how": {},
+   "n_county": 1,
+   "n_township": 8,
+   "counties": {
+    "臺中市": 0.4121
+   },
+   "how": {
+    "臺中市": "manual"
+   },
    "ignore_counties": [],
    "undrawn_counties": [
-    "彰化縣",
-    "臺中市"
+    "彰化縣"
    ],
-   "n_ignore_township": 0,
+   "n_ignore_township": 1,
    "detail": {
     "彰化縣": {
      "area_frac": 0.01,
@@ -2474,7 +2481,7 @@
      "cover": 0.164,
      "outline": 0.0,
      "vis_frac": 0.173,
-     "state": "undrawn"
+     "state": "drawn"
     }
    }
   },
@@ -2907,16 +2914,19 @@
    "H": 703,
    "W": 454,
    "body_frac": 0.2811612911311497,
-   "n_county": 0,
-   "n_township": 0,
-   "counties": {},
-   "how": {},
+   "n_county": 1,
+   "n_township": 9,
+   "counties": {
+    "高雄市": 0.2188
+   },
+   "how": {
+    "高雄市": "manual"
+   },
    "ignore_counties": [
-    "屏東縣",
-    "高雄市"
+    "屏東縣"
    ],
    "undrawn_counties": [],
-   "n_ignore_township": 31,
+   "n_ignore_township": 8,
    "detail": {
     "屏東縣": {
      "area_frac": 0.025,
@@ -2930,7 +2940,7 @@
      "cover": 0.385,
      "outline": 0.596,
      "vis_frac": 0.216,
-     "state": "ignore"
+     "state": "drawn"
     }
    }
   },

@@ -1,0 +1,15 @@
+{
+ "coordinate_grid": false,
+ "coordinate_ticks": false,
+ "frame_bars": false,
+ "coordinate_labels": [],
+ "usable": false,
+ "other_aids": [
+  "north arrow",
+  "scale bar",
+  "administrative boundaries"
+ ],
+ "note": "The map has no coordinate grid, ticks, or labels. It only shows administrative boundaries, a north arrow, a partially cut-off scale bar at the bottom left, and a legend in Chinese.",
+ "image": "data_0832_12888_copy",
+ "control": false
+}

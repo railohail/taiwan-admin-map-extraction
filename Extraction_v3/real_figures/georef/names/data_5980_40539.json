@@ -1,0 +1,9 @@
+{
+ "counties": [
+  "臺南市",
+  "高雄市",
+  "屏東縣"
+ ],
+ "partial": false,
+ "note": "Main map shows 臺南縣, 臺南市, 高雄縣, 高雄市, 屏東縣 (pre-2010 divisions); 臺南縣+臺南市 -> 臺南市, 高雄縣+高雄市 -> 高雄市. Weather stations marked: 臺南, 高雄, 恆春. Small island off coast is 小琉球 (屏東縣)."
+}

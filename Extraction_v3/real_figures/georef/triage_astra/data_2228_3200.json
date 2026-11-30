@@ -1,0 +1,16 @@
+{
+ "coordinate_grid": false,
+ "coordinate_ticks": false,
+ "frame_bars": false,
+ "coordinate_labels": [],
+ "usable": false,
+ "other_aids": [
+  "Place names including 新竹縣, 三灣鄉, 南庄鄉, 峨眉鄉, 頭份鎮, 造橋鄉, 頭屋鄉, and 獅潭鄉",
+  "Named villages and administrative boundaries",
+  "Road network with route labels including 3 and 124",
+  "Scale bar labeled 0 and 2公里"
+ ],
+ "note": "No printed coordinate values are visible. The outer border is not a graduated black-and-white frame. Road numbers and scale-bar values are not coordinates.",
+ "image": "data_2228_3200",
+ "control": false
+}

@@ -1,0 +1,18 @@
+{
+ "coordinate_grid": false,
+ "coordinate_ticks": false,
+ "frame_bars": false,
+ "coordinate_labels": [],
+ "usable": false,
+ "other_aids": [
+  "north arrow",
+  "scale bar",
+  "inset locator map",
+  "place names (e.g., 海端鄉, 桃源鄉, 卓溪鄉, 池上鄉, 鹿野鄉, 延平鄉)",
+  "administrative boundaries",
+  "weather station IDs"
+ ],
+ "note": "No coordinate grid, ticks, or labels are printed on the map.",
+ "image": "data_0936_23336",
+ "control": false
+}

@@ -1,0 +1,10 @@
+{
+ "choice": "revise",
+ "counties": [
+  "基隆市",
+  "新北市",
+  "桃園市",
+  "臺北市"
+ ],
+ "why": "The main map looks like northern Taiwan: Taoyuan in the southwest, New Taipei wrapping around, a northern tip, Keelung toward the northeast, and the black hot-spot districts in central Taipei. Option B names these counties, but its outlines cover only the lower-left part of the map rather than the full outline. Options A, C, E and G name the wrong counties (Chiayi, Taichung). Option D's outlines are also misplaced, and it omits Taoyuan."
+}

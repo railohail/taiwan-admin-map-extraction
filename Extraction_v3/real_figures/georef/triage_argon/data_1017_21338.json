@@ -1,0 +1,16 @@
+{
+ "coordinate_grid": false,
+ "coordinate_ticks": false,
+ "frame_bars": false,
+ "coordinate_labels": [],
+ "usable": false,
+ "other_aids": [
+  "place names (新北市, 新竹縣, 宜蘭縣, 石門水庫集水區)",
+  "administrative boundaries (台灣鄉鎮界)",
+  "scale bar (0 to 10 Kilometers)",
+  "north arrow"
+ ],
+ "note": "No coordinate grid, ticks, or labels are printed on the figure. Georeferencing would require matching the Shimen Reservoir catchment and township boundaries.",
+ "image": "data_1017_21338",
+ "control": false
+}

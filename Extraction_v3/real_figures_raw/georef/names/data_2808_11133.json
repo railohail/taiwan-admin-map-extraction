@@ -1,0 +1,8 @@
+{
+ "counties": [
+  "新北市",
+  "臺北市"
+ ],
+ "partial": false,
+ "note": "The main map shows the former Taipei County (now 新北市) by township, including 淡水鎮, 三芝鄉, 石門鄉, 板橋市, 三重市, 新店市, 三峽鎮 and 烏來鄉. Taipei City (臺北市) is drawn as a single labelled unit. Keelung (基隆市) does not appear as a labelled unit; it may be left as a gap on the northeast coast, so it is not counted."
+}

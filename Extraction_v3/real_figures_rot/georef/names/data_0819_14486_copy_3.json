@@ -1,0 +1,9 @@
+{
+ "counties": [
+  "基隆市",
+  "新北市",
+  "臺北市"
+ ],
+ "partial": false,
+ "note": "The main map shows the greater Taipei area at village (村里) level. It includes Taipei City, the former Taipei County (now New Taipei City), and Keelung City, which appears as the northeastern extension. All three units appear to be drawn in full."
+}

@@ -1,0 +1,15 @@
+{
+ "coordinate_grid": false,
+ "coordinate_ticks": false,
+ "frame_bars": false,
+ "coordinate_labels": [],
+ "usable": false,
+ "other_aids": [
+  "north arrow",
+  "scale bar",
+  "administrative boundary shape (Northern Taiwan: Taipei, New Taipei, Keelung, Taoyuan)"
+ ],
+ "note": "No coordinate grid, ticks, or labels are present on the map.",
+ "image": "data_0820_39475",
+ "control": false
+}

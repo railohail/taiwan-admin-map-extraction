@@ -1,0 +1,8 @@
+{
+ "choice": "revise",
+ "counties": [
+  "彰化縣",
+  "臺中市"
+ ],
+ "why": "All provided options align the shapefile to the compass rose in the top-left corner instead of the map, and none identify the correct combination of counties shown, which is Taichung City (臺中市) and Changhua County (彰化縣)."
+}

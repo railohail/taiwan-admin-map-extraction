@@ -1,0 +1,5 @@
+{
+ "choice": "G",
+ "counties": [],
+ "why": "The figure shows Taipei City (臺北市). Options A, B, and C are all severely misaligned because the alignment was thrown off by the detector including the blank background on the right as New Taipei City. Option G's region for 臺北市 accurately traces the boundary of Taipei City on the map."
+}

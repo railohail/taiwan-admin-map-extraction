@@ -1,0 +1,8 @@
+{
+ "counties": [
+  "桃園市",
+  "新竹縣"
+ ],
+ "partial": true,
+ "note": "The main map shows the Shimen Reservoir catchment. It covers part of Taoyuan City (mainly Fuxing District, plus Daxi and Longtan) and part of Hsinchu County (Jianshi and Wufeng). This attribution comes from knowledge of the catchment, since the map does not draw county boundaries inside the study area. 新北市 and 宜蘭縣 are only named as blank neighbours outside the study area, and the 新竹縣 label sits on the blank area outside it."
+}

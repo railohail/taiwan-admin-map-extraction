@@ -1,0 +1,25 @@
+{
+ "coordinate_grid": true,
+ "coordinate_ticks": false,
+ "frame_bars": false,
+ "coordinate_labels": [
+  "120.50E",
+  "120.75E",
+  "121.00E",
+  "121.25E",
+  "24.25N",
+  "24.00N",
+  "23.75N",
+  "23.50N"
+ ],
+ "usable": true,
+ "other_aids": [
+  "Chinese place names and administrative boundaries",
+  "Inset locator map of Taiwan",
+  "0–30 km scale bar",
+  "Compass rose with north arrow"
+ ],
+ "note": "Coordinate labels overlap the heavy frame, but multiple values on both axes are readable and locatable. The rightmost longitude label is cropped.",
+ "image": "CONTROL_data_6868_31227",
+ "control": true
+}

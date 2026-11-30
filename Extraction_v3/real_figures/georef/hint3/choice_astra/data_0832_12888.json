@@ -1,0 +1,7 @@
+{
+ "choice": "revise",
+ "counties": [
+  "臺南市"
+ ],
+ "why": "The main map depicts 臺南市. None of the named overlays matches its full outline, including the northern projection, eastern extension, and western coastline. G also incorrectly includes the legend as part of its region."
+}

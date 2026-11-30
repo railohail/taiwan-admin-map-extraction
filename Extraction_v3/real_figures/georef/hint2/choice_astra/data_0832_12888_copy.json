@@ -1,0 +1,4 @@
+{
+ "choice": "B",
+ "why": "The main map shows 桃園市、新北市、臺北市 and 基隆市. B includes this full county set and is the closest available overlay, though its western and eastern outer edges are imperfectly aligned. A omits 桃園市; C, D and F have incorrect county labels, and F also includes the legend as a region."
+}

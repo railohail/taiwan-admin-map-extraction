@@ -1,0 +1,7 @@
+{
+ "choice": "revise",
+ "counties": [
+  "臺東縣"
+ ],
+ "why": "The main map shows 海端鄉 (villages 利稻, 霧鹿, 廣原, 海端, 崁頂, 加拿), with neighbouring 池上鄉, 延平鄉, 鹿野鄉 and 卓溪鄉, so the county is 臺東縣. Option A names 臺東縣, but its outline does not follow the printed boundary. Options B, C and D trace shapes but name counties far from this area (嘉義縣, 新竹市, etc.). G's region covers the township correctly, but its labels name the wrong counties."
+}

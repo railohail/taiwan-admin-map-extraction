@@ -1,0 +1,15 @@
+{
+ "coordinate_grid": false,
+ "coordinate_ticks": false,
+ "frame_bars": false,
+ "coordinate_labels": [],
+ "usable": false,
+ "other_aids": [
+  "North arrow",
+  "Scale bar labeled 0, 5, 10 km",
+  "Internal administrative boundaries"
+ ],
+ "note": "No printed coordinate values are visible. The outer border is not an alternating black-and-white graduated frame; the scale-bar and legend numbers are not coordinates.",
+ "image": "data_1256_8304",
+ "control": false
+}

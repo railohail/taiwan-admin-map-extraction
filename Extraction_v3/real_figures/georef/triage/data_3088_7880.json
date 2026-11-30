@@ -1,0 +1,15 @@
+{
+ "coordinate_grid": false,
+ "coordinate_ticks": false,
+ "frame_bars": false,
+ "coordinate_labels": [],
+ "usable": false,
+ "other_aids": [
+  "scale bar (0-5-10 Km)",
+  "legend with Chinese title (人口密度變遷, population density change)",
+  "administrative boundary shapes (likely a Taiwan county, e.g. Taoyuan)"
+ ],
+ "note": "No coordinate grid, ticks, or labels are printed on the map. The only numbers are on the scale bar and legend classes. Locating it would require matching the boundary shapes.",
+ "image": "data_3088_7880",
+ "control": false
+}

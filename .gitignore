@@ -47,3 +47,13 @@ Extraction_v3/real_figures/qa/
 # Built PDFs (rebuild from source)
 paper/**/*.pdf
 paper/*.pdf
+
+# 2026-11 georeferencing / robustness outputs: keep scripts, CSV/JSON results; drop figure images
+Extraction_v3/archive_gt_2026-11-22/
+Extraction_v3/review_poor_figures/
+Extraction_v3/real_figures_raw/images/
+Extraction_v3/real_figures_rot/images/
+Extraction_v3/real_figures*/**/*.png
+Extraction_v3/real_figures*/**/*.jpg
+Extraction_v3/real_figures*/**/*.jpeg
+!Extraction_v3/real_figures/pred/*.png

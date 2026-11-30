@@ -1,0 +1,14 @@
+{
+ "coordinate_grid": false,
+ "coordinate_ticks": false,
+ "frame_bars": false,
+ "coordinate_labels": [],
+ "usable": false,
+ "other_aids": [
+  "Chinese place-name labels, including 林口, 龍潭, 大溪, and 石門",
+  "Scale bar labeled 0, 5, 10 Km"
+ ],
+ "note": "No printed coordinates or coordinate frame are visible. The scale-bar numbers are distances, not coordinates.",
+ "image": "data_3081_23981",
+ "control": false
+}

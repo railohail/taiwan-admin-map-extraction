@@ -1,0 +1,16 @@
+{
+ "coordinate_grid": false,
+ "coordinate_ticks": false,
+ "frame_bars": false,
+ "coordinate_labels": [],
+ "usable": false,
+ "other_aids": [
+  "north arrow",
+  "scale bar (partially visible, bottom left)",
+  "administrative district boundaries",
+  "legend (1997 convenience store chain advantage areas)"
+ ],
+ "note": "Map of a Taiwanese city/county with district boundaries and store-advantage polygons; no coordinate grid, ticks, or labels are printed. A partial scale bar and a north arrow are present.",
+ "image": "data_0832_12888_copy",
+ "control": false
+}

@@ -1,0 +1,10 @@
+{
+ "counties": [
+  "南投縣",
+  "彰化縣",
+  "臺中市",
+  "苗栗縣"
+ ],
+ "partial": true,
+ "note": "The main map shows Taichung City (merged from Taichung City and Taichung County), Changhua County, and parts of Miaoli County and Nantou County, with two red bounding boxes indicating specific study areas."
+}

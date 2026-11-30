@@ -1,0 +1,10 @@
+{
+ "counties": [
+  "基隆市",
+  "新北市",
+  "桃園市",
+  "臺北市"
+ ],
+ "partial": true,
+ "note": "The map covers the Taipei-Keelung-Taoyuan metropolitan area, omitting the southern mountainous districts of Fuxing (in Taoyuan City) and Wulai (in New Taipei City)."
+}

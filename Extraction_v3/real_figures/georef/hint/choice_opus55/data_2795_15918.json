@@ -1,0 +1,5 @@
+{
+ "choice": "B",
+ "counties": [],
+ "why": "The main map shows Taipei County (新北市) with Taipei City (臺北市) drawn as the shaded, labelled regional-centre area inside it. Option B names both counties, and its outline follows the printed outer boundary and the Taipei City border. Option A omits 臺北市, and the detector's region in E has a ragged edge that runs off the coastline."
+}

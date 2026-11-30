@@ -118,6 +118,32 @@ def map_body(rgb, sea=None, tol=18):
     return ~background, ink.astype(bool)
 
 
+# Partial views of a single county that the automatic rule cannot decide (too
+# little of the county lies in view, and the cut edges carry no printed
+# boundary). Checked by eye and assigned by hand, 2026-11-22; ground truth is the
+# drawn part of that county, as for any other filled unit.
+# The drawn part comes from the figure, not from the fill rule: "outline" figures
+# are dashed outlines on a white page, so the outline is closed first and the
+# region it encloses is taken; "fill" keeps the largest piece of the map body,
+# which drops a title band or legend standing apart from the map.
+# The three outline maps draw the former Taichung City (before the 2010 merger),
+# so their drawn area is exactly its eight districts, taken from the township
+# shapefile through the figure's registration; their dashed outlines do not
+# close well enough for the fill rule.
+OLD_TAICHUNG_CITY = ["中區", "東區", "南區", "西區", "北區", "西屯區", "南屯區", "北屯區"]
+MANUAL_DRAWN = {
+    "data_1448_9708": (["臺中市"], ("towns", OLD_TAICHUNG_CITY)),
+    "data_1448_9709": (["臺中市"], ("towns", OLD_TAICHUNG_CITY)),
+    "data_1450_18833": (["臺中市"], ("towns", OLD_TAICHUNG_CITY)),
+    "data_2006_41407": (["高雄市"], "fill"),
+}
+
+
+def largest(mask):
+    n, lab, st, _ = cv2.connectedComponentsWithStats(mask.astype(np.uint8), connectivity=8)
+    return lab == 1 + st[1:, cv2.CC_STAT_AREA].argmax() if n > 1 else mask.astype(bool)
+
+
 def drawn_units(masks, vis_frac, body, ink, H, W, args):
     """Three-way decision per unit: drawn / undrawn / ignore. -> {name: info}
 
@@ -225,12 +251,23 @@ def main():
             if geom is not None and not geom.is_empty and geom.area > 0:
                 vis[name] = vis.get(name, 0.0) + geom.intersection(view).area / geom.area
         info_c = drawn_units(all_c, vis, body, ink, H, W, args)
+        manual_names, manual_how = MANUAL_DRAWN.get(stem, ([], None))
+        for n in manual_names:
+            info_c[n].update(state="drawn", how="manual", drawn=True)
 
         # Ground truth is the part of the unit the figure draws: a filled unit is
         # clipped to the map body (a county that is only half shown is scored on
         # that half); an outline-only unit keeps its full shape.
         body_closed = cv2.morphologyEx(body.astype(np.uint8), cv2.MORPH_CLOSE,
                                        np.ones((9, 9), np.uint8)).astype(bool)
+        if manual_how == "fill":
+            body_closed = largest(body_closed)
+        elif manual_how:
+            county, towns_in = manual_names[0], manual_how[1]
+            pick = sub_t[(sub_t["COUNTYNAME"] == county) & sub_t["TOWNNAME"].isin(towns_in)]
+            body_closed = np.zeros((H, W), dtype=bool)
+            for m in rasterise(pick, "TOWNNAME", tf, H, W).values():
+                body_closed |= m
         gt_c = {n: (m if info_c[n]["how"] == "outline" else m & body_closed)
                 for n, m in all_c.items() if info_c[n]["drawn"]}
         ignore_c = [n for n, v in info_c.items() if v["state"] == "ignore"]
@@ -242,7 +279,7 @@ def main():
             pstate = info_c[p]["state"] if p in info_c else "undrawn"
             if pstate == "undrawn":
                 continue                                   # predicting it is a false positive
-            c = float((m & body).sum()) / m.sum()
+            c = float((m & (body_closed if manual_how else body)).sum()) / m.sum()
             big = m.sum() >= args.min_area_frac * H * W
             if pstate == "drawn" and big and info_c[p]["how"] == "outline":
                 gt_t[n] = m

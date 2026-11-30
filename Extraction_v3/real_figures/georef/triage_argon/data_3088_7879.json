@@ -1,0 +1,14 @@
+{
+ "coordinate_grid": false,
+ "coordinate_ticks": false,
+ "frame_bars": false,
+ "coordinate_labels": [],
+ "usable": false,
+ "other_aids": [
+  "scale bar",
+  "administrative boundaries"
+ ],
+ "note": "Choropleth map with legend and scale bar only; no coordinate system or frame is shown.",
+ "image": "data_3088_7879",
+ "control": false
+}

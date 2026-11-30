@@ -1,0 +1,15 @@
+{
+ "coordinate_grid": false,
+ "coordinate_ticks": false,
+ "frame_bars": false,
+ "coordinate_labels": [],
+ "usable": false,
+ "other_aids": [
+  "Place names including 桃園, 中壢, 大園, 林口, 大溪, and 龍潭",
+  "Scale bar labeled 0, 5, 10 Km",
+  "Roads, railway lines, interchanges, and railway stations"
+ ],
+ "note": "No printed coordinates or coordinate frame are visible. Scale-bar numbers are distances, not coordinates.",
+ "image": "data_3081_23982",
+ "control": false
+}

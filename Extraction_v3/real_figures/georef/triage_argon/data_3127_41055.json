@@ -1,0 +1,16 @@
+{
+ "coordinate_grid": false,
+ "coordinate_ticks": false,
+ "frame_bars": false,
+ "coordinate_labels": [],
+ "usable": false,
+ "other_aids": [
+  "north arrow",
+  "scale bar",
+  "inset locator map",
+  "place names (districts of Taoyuan City, Taiwan)"
+ ],
+ "note": "No coordinate grid, ticks, or coordinate labels are present on the map. It can only be georeferenced by matching administrative boundaries of Taoyuan City districts.",
+ "image": "data_3127_41055",
+ "control": false
+}

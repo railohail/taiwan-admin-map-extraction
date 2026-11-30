@@ -1,0 +1,16 @@
+{
+ "coordinate_grid": false,
+ "coordinate_ticks": false,
+ "frame_bars": false,
+ "coordinate_labels": [],
+ "usable": false,
+ "other_aids": [
+  "place names",
+  "inset locator map",
+  "north arrow",
+  "administrative boundaries"
+ ],
+ "note": "The map shows the administrative districts of Kaohsiung City, Taiwan, with district names labeled in Chinese, an inset overview map with a compass rose, and a legend, but lacks any printed coordinates or scale bar.",
+ "image": "data_6794_37735",
+ "control": false
+}

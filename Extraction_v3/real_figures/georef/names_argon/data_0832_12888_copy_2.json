@@ -1,0 +1,10 @@
+{
+ "counties": [
+  "基隆市",
+  "新北市",
+  "桃園市",
+  "臺北市"
+ ],
+ "partial": true,
+ "note": "The map depicts the urban/northern parts of Taipei/New Taipei, Keelung, and Taoyuan, excluding their southern mountainous districts (e.g., Wulai, Fuxing)."
+}

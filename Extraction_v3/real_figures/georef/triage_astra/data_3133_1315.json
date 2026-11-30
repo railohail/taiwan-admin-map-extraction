@@ -1,0 +1,15 @@
+{
+ "coordinate_grid": false,
+ "coordinate_ticks": false,
+ "frame_bars": false,
+ "coordinate_labels": [],
+ "usable": false,
+ "other_aids": [
+  "Legend identifies Taoyuan City (桃園市範圍)",
+  "Scale bar labeled 0–15 Km",
+  "Compass rose / north arrow"
+ ],
+ "note": "No printed coordinate values are visible. The plain map border is not a graduated coordinate frame; scale-bar numbers are distances, not coordinates.",
+ "image": "data_3133_1315",
+ "control": false
+}

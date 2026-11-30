@@ -1,0 +1,12 @@
+{
+ "choice": "revise",
+ "counties": [
+  "嘉義縣",
+  "嘉義市",
+  "臺南市",
+  "高雄市",
+  "屏東縣",
+  "臺東縣"
+ ],
+ "why": "The main map shows southern Taiwan. Chiayi County is at the top, with the dense cluster for Chiayi City inside it. Below it are Tainan and Kaohsiung, then Pingtung in the south-centre and Taitung along the east coast. Option B's outlines fit the printed boundaries well, but it names only Tainan, Kaohsiung and Taitung, leaving out Chiayi County, Chiayi City and Pingtung. No option names the full set, so the county list needs revising."
+}

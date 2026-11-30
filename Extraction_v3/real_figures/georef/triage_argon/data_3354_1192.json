@@ -1,0 +1,16 @@
+{
+ "coordinate_grid": false,
+ "coordinate_ticks": false,
+ "frame_bars": false,
+ "coordinate_labels": [],
+ "usable": false,
+ "other_aids": [
+  "north arrow",
+  "scale bar",
+  "inset locator map",
+  "place names (竹北市, 竹東鎮, 寶山鄉, 竹南鎮, 臺灣海峽, and administrative village/li names in Hsinchu City)"
+ ],
+ "note": "Administrative boundary map of Hsinchu City showing village (li) boundaries, scale bar, north arrow, and Taiwan locator inset, but no coordinate grid, ticks, or labels.",
+ "image": "data_3354_1192",
+ "control": false
+}

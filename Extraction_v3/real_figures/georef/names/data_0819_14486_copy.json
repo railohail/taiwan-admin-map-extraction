@@ -1,0 +1,10 @@
+{
+ "counties": [
+  "桃園市",
+  "新北市",
+  "臺北市",
+  "基隆市"
+ ],
+ "partial": false,
+ "note": "The main map appears to show the northern Taiwan metropolitan area at township level (鄉鎮區): Taoyuan in the west, Taipei County (now New Taipei), Taipei City as the central hot-spot cluster, and Keelung in the northeast. The southern edge may be cropped, so the partial flag is uncertain."
+}

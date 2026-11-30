@@ -1,0 +1,11 @@
+{
+ "coordinate_grid": false,
+ "coordinate_ticks": false,
+ "frame_bars": false,
+ "coordinate_labels": [],
+ "usable": false,
+ "other_aids": [],
+ "note": "Choropleth/LISA cluster map showing administrative boundaries and a legend ('media_otal'), with no coordinate markings, grid, scale bar, north arrow, or place names.",
+ "image": "data_3932_5154",
+ "control": false
+}

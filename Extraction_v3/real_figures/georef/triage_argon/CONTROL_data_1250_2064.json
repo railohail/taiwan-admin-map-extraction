@@ -1,0 +1,28 @@
+{
+ "coordinate_grid": true,
+ "coordinate_ticks": false,
+ "frame_bars": false,
+ "coordinate_labels": [
+  "120.00E",
+  "120.10E",
+  "120.20E",
+  "120.30E",
+  "120.40E",
+  "120.50E",
+  "120.60E",
+  "23.40N",
+  "23.30N",
+  "23.20N",
+  "23.10N",
+  "23.00N",
+  "22.90N"
+ ],
+ "usable": true,
+ "other_aids": [
+  "scale bar",
+  "north arrow"
+ ],
+ "note": "Clear decimal degree coordinate grid covering the entire map of Tainan County/City area.",
+ "image": "CONTROL_data_1250_2064",
+ "control": true
+}

@@ -1,0 +1,17 @@
+{
+ "coordinate_grid": false,
+ "coordinate_ticks": false,
+ "frame_bars": false,
+ "coordinate_labels": [],
+ "usable": false,
+ "other_aids": [
+  "Place names: 新北市, 新竹縣, 宜蘭縣",
+  "Legend identifies 石門水庫集水區",
+  "Administrative boundaries",
+  "Scale bar labeled Kilometers",
+  "Compass rose with N, E, S, W"
+ ],
+ "note": "No printed coordinate values are visible. The diagonal and crosshatched lines are thematic patterns, not a coordinate grid; the outer border is not a graduated frame.",
+ "image": "data_1017_21338",
+ "control": false
+}

@@ -1,0 +1,30 @@
+{
+ "coordinate_grid": true,
+ "coordinate_ticks": false,
+ "frame_bars": false,
+ "coordinate_labels": [
+  "120.25E",
+  "120.50E",
+  "120.75E",
+  "121.00E",
+  "121.25E",
+  "24.75N",
+  "24.50N",
+  "24.25N",
+  "24.00N",
+  "23.75N",
+  "23.50N",
+  "23.25N",
+  "23.00N"
+ ],
+ "usable": true,
+ "other_aids": [
+  "inset locator map of Taiwan",
+  "scale bar (0-40 公里)",
+  "north arrow",
+  "county boundaries"
+ ],
+ "note": "A labeled graticule at 0.25° spacing covers the map, giving five longitude labels across the top and eight latitude labels down the left side. A partial longitude label (121) is cut off at the top right edge. Shown is central Taiwan.",
+ "image": "CONTROL_data_0492_32258_1",
+ "control": true
+}

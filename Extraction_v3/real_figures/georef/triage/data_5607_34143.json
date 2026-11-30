@@ -1,0 +1,16 @@
+{
+ "coordinate_grid": false,
+ "coordinate_ticks": false,
+ "frame_bars": false,
+ "coordinate_labels": [],
+ "usable": false,
+ "other_aids": [
+  "north arrow",
+  "scale bar (0-5 公里)",
+  "recognizable district boundaries of Taipei City and New Taipei",
+  "legend with point symbols"
+ ],
+ "note": "Map of the Taipei area showing district boundaries and point locations. No coordinates are printed. The only numbers are on the scale bar. A watermark (Hwa Kang Geographical Journal) is present.",
+ "image": "data_5607_34143",
+ "control": false
+}

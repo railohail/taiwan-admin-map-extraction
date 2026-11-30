@@ -1,0 +1,16 @@
+{
+ "coordinate_grid": false,
+ "coordinate_ticks": false,
+ "frame_bars": false,
+ "coordinate_labels": [],
+ "usable": false,
+ "other_aids": [
+  "scale bar (0-15 Km)",
+  "north arrow",
+  "legend naming 桃園市範圍 (Taoyuan City boundary)",
+  "recognizable Taoyuan City outline and coastline"
+ ],
+ "note": "The figure has no graticule, ticks or coordinate labels. It is a 2018 land-cover map of Taoyuan City, Taiwan, and could only be located from the outline, scale bar and north arrow.",
+ "image": "data_3133_1315",
+ "control": false
+}

@@ -1,0 +1,8 @@
+{
+ "counties": [
+  "臺北市",
+  "新北市"
+ ],
+ "partial": true,
+ "note": "The main map shows all of Taipei City inside the thick outer boundary, divided into its districts. It also shows several adjacent New Taipei districts to the west, south and east (likely Sanchong/Luzhou, Banqiao/Zhonghe/Yonghe, Xindian and Xizhi). New Taipei is therefore only partially drawn."
+}

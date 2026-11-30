@@ -1,0 +1,16 @@
+{
+ "coordinate_grid": false,
+ "coordinate_ticks": false,
+ "frame_bars": false,
+ "coordinate_labels": [],
+ "usable": false,
+ "other_aids": [
+  "place names (基隆市, 基隆港, 七堵, 六堵, 五堵南, 大武崙, 火車站, CBD, 基隆河谷地)",
+  "inset locator maps (台灣, 台北都會區 showing 基隆市, 台北市, 新北市)",
+  "scale bar (0, 200000, 400000 Miles)",
+  "north arrow"
+ ],
+ "note": "Map of Keelung City with no printed coordinates, graticule, or tick marks; georeferencing would need to rely on place names, river/road features, and the inset maps. The scale bar numbers are not coordinates.",
+ "image": "data_5664_8070",
+ "control": false
+}

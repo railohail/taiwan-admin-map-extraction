@@ -1,0 +1,4 @@
+{
+ "choice": "D",
+ "why": "The main map shows a single county at village level, and its shape matches 桃園市. Option D outlines 桃園市 along the northern coast and eastern edge, and has the smallest outline-to-ink distance. A and B split the map across several counties, and C (臺北市) is the wrong county. E's regions do not match county boundaries."
+}

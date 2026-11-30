@@ -1,0 +1,18 @@
+{
+ "coordinate_grid": false,
+ "coordinate_ticks": false,
+ "frame_bars": false,
+ "coordinate_labels": [],
+ "usable": false,
+ "other_aids": [
+  "place names (Taipei City districts: 北投區, 士林區, 內湖區, 中山區, 松山區, 大同區, 萬華區, 中正區, 大安區, 信義區, 南港區, 文山區)",
+  "scale bar (0-5-10 km)",
+  "north arrow",
+  "legend",
+  "rivers (基隆河)",
+  "study area rectangle"
+ ],
+ "note": "Map of Taipei City districts with study area box; no printed coordinates, grid, or ticks. Could be georeferenced only via recognizable district boundaries and rivers.",
+ "image": "data_2249_33739",
+ "control": false
+}

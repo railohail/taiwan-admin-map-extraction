@@ -1,0 +1,17 @@
+{
+ "coordinate_grid": false,
+ "coordinate_ticks": false,
+ "frame_bars": false,
+ "coordinate_labels": [],
+ "usable": false,
+ "other_aids": [
+  "north arrow",
+  "scale bar",
+  "inset locator map of Taiwan",
+  "township boundary lines and labels (三星鄉, 羅東鎮, 五結鄉, 冬山鄉, 蘇澳鎮)",
+  "Yilan County boundary"
+ ],
+ "note": "No coordinate grid, ticks, or coordinate labels are present on the map.",
+ "image": "data_2435_10647",
+ "control": false
+}

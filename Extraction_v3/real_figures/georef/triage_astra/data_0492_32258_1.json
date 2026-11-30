@@ -1,0 +1,15 @@
+{
+ "coordinate_grid": false,
+ "coordinate_ticks": false,
+ "frame_bars": false,
+ "coordinate_labels": [],
+ "usable": false,
+ "other_aids": [
+  "Inset locator map of Taiwan with administrative boundaries and a shaded region",
+  "Scale bar",
+  "North arrow"
+ ],
+ "note": "No printed coordinate values are visible. Numbers beside the color legend and scale bar are not coordinates.",
+ "image": "data_0492_32258_1",
+ "control": false
+}

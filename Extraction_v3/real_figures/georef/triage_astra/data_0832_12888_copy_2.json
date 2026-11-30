@@ -1,0 +1,13 @@
+{
+ "coordinate_grid": false,
+ "coordinate_ticks": false,
+ "frame_bars": false,
+ "coordinate_labels": [],
+ "usable": false,
+ "other_aids": [
+  "North arrow"
+ ],
+ "note": "No printed coordinate values or coordinate frame are visible. Internal boundary lines are not a coordinate grid.",
+ "image": "data_0832_12888_copy_2",
+ "control": false
+}

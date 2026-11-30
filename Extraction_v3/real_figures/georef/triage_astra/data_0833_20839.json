@@ -1,0 +1,14 @@
+{
+ "coordinate_grid": false,
+ "coordinate_ticks": false,
+ "frame_bars": false,
+ "coordinate_labels": [],
+ "usable": false,
+ "other_aids": [
+  "North arrow",
+  "Scale bar labeled in kilometers"
+ ],
+ "note": "No printed coordinates are visible. The scale-bar numbers are distances, not coordinates; the colored crosshatching is thematic symbology, not a coordinate grid.",
+ "image": "data_0833_20839",
+ "control": false
+}

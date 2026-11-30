@@ -1,0 +1,16 @@
+{
+ "coordinate_grid": false,
+ "coordinate_ticks": false,
+ "frame_bars": false,
+ "coordinate_labels": [],
+ "usable": false,
+ "other_aids": [
+  "north arrow",
+  "partial scale bar ('ters' visible at bottom left)",
+  "district boundaries",
+  "legend in Chinese (1987-1997年 門市增長之空間群聚, 統計單元：網格(1sq.km))"
+ ],
+ "note": "No coordinate grid, tick marks, or coordinate labels are visible. The map shows hexagonal grid clusters over administrative districts with no printed coordinates, so it cannot be georeferenced from coordinates on the figure.",
+ "image": "data_0820_39475_copy",
+ "control": false
+}

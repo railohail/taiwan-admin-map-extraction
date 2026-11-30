@@ -1,0 +1,10 @@
+{
+ "choice": "revise",
+ "counties": [
+  "基隆市",
+  "新北市",
+  "桃園市",
+  "臺北市"
+ ],
+ "why": "The map depicts the Taipei-Keelung-Taoyuan metropolitan area (excluding mountain districts like Fuxing, Wulai, Pinglin, Shiding, and Gongliao), which comprises 臺北市, 新北市, 基隆市, and 桃園市. None of the options include all four administrative divisions."
+}

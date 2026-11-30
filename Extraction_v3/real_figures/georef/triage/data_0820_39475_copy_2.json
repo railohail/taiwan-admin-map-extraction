@@ -1,0 +1,16 @@
+{
+ "coordinate_grid": false,
+ "coordinate_ticks": false,
+ "frame_bars": false,
+ "coordinate_labels": [],
+ "usable": false,
+ "other_aids": [
+  "north arrow",
+  "scale bar (kilometers, 0-5-10-20)",
+  "legend with title 1997年底 門市總數之空間群聚 (統計單元：網格 1 sq. km)",
+  "administrative boundary outlines"
+ ],
+ "note": "Cluster map of a region (likely in Taiwan), divided by administrative boundaries. No printed coordinates, grid, ticks, or graduated frame are visible. Only a north arrow and scale bar are present.",
+ "image": "data_0820_39475_copy_2",
+ "control": false
+}

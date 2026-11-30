@@ -1,0 +1,5 @@
+{
+ "choice": "B",
+ "counties": [],
+ "why": "The main map shows a single county at district/village level: a northwest-facing coast with a hatched mountainous no-data area in the southeast, consistent with 桃園市. B is the only option that names just 桃園市. Its outline follows the western and northern coast reasonably well but drifts off the eastern edge, so the alignment is only approximate. A, C, D and E add 新北市, 臺中市 or other counties and are badly placed. F traces the outer edge well, but its regions are labelled with wrong counties (苗栗縣, 臺中市, 高雄市 and others)."
+}

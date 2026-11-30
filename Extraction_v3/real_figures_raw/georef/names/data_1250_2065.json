@@ -1,0 +1,7 @@
+{
+ "counties": [
+  "臺南市"
+ ],
+ "partial": true,
+ "note": "This is a low-confidence guess. The map shows township-level population growth for 1955-1970 within one county. Its coastline, eastern hills and southern townships with high growth best fit former Tainan County (臺南縣, now 臺南市). The legend and labels do not name the county, so a former Kaohsiung County or Taichung County area is also possible. Partial is set because former Tainan County is only part of current 臺南市."
+}

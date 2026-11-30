@@ -1,0 +1,7 @@
+{
+ "choice": "revise",
+ "counties": [
+  "臺中市"
+ ],
+ "why": "The main map is explicitly labelled 台中市 (Taichung City). All options name incorrect counties, and their boundaries fail to follow the printed map outline; E also includes background and blank neighbouring areas."
+}

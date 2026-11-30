@@ -1,0 +1,17 @@
+{
+ "coordinate_grid": false,
+ "coordinate_ticks": false,
+ "frame_bars": false,
+ "coordinate_labels": [],
+ "usable": false,
+ "other_aids": [
+  "title naming the area (高屏地區, Kaohsiung-Pingtung region, Taiwan)",
+  "township/district boundaries",
+  "recognizable coastline",
+  "scale bar (0-20 Kilometers)",
+  "north arrow"
+ ],
+ "note": "This is a map of the Kaohsiung-Pingtung area showing confirmed dengue cases from September 2002. No coordinate grid, tick marks, or coordinate labels are printed. Georeferencing would have to rely on matching the coastline and township boundaries.",
+ "image": "data_2000_22273",
+ "control": false
+}

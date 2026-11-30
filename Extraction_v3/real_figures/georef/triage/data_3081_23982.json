@@ -1,0 +1,17 @@
+{
+ "coordinate_grid": false,
+ "coordinate_ticks": false,
+ "frame_bars": false,
+ "coordinate_labels": [],
+ "usable": false,
+ "other_aids": [
+  "place names (大園, 桃園, 林口, 內壢, 南桃園, 中壢, 幼獅, 楊梅, 埔心, 富岡, 大湳, 大溪, 龍潭)",
+  "interchange and railway station symbols",
+  "national highway and railway lines",
+  "scale bar (0-5-10 Km)",
+  "legend"
+ ],
+ "note": "Map of the Taoyuan area, Taiwan, showing highway interchanges and railway stations. No coordinate grid, ticks or labels are printed, so it cannot be georeferenced from coordinates. Place names and the road and rail network could be used for control points instead.",
+ "image": "data_3081_23982",
+ "control": false
+}

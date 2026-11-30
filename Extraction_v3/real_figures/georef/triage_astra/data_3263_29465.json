@@ -1,0 +1,16 @@
+{
+ "coordinate_grid": false,
+ "coordinate_ticks": false,
+ "frame_bars": false,
+ "coordinate_labels": [],
+ "usable": false,
+ "other_aids": [
+  "Chinese place-name labels, including 南投市, 埔里鎮, 仁愛鄉 and 信義鄉",
+  "Township boundaries",
+  "Scale bar labeled 0, 5, 10, 20 Kilometers",
+  "Compass rose with north indicated"
+ ],
+ "note": "No printed coordinates, coordinate grid, or graduated map frame are visible. The alternating black-and-white bar at bottom left is a distance scale, not a coordinate frame.",
+ "image": "data_3263_29465",
+ "control": false
+}

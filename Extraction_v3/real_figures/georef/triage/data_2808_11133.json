@@ -1,0 +1,16 @@
+{
+ "coordinate_grid": false,
+ "coordinate_ticks": false,
+ "frame_bars": false,
+ "coordinate_labels": [],
+ "usable": false,
+ "other_aids": [
+  "place names (台北市, 汐止市, 新店市, 淡水鎮, 三芝鄉, 石門鄉, 土城市, 樹林市, 鶯歌鎮, 中和市, 永和市, 板橋市, 新莊市, 三重市, 深坑鄉, 石碇鄉, etc.)",
+  "scale bar (0-25 Km)",
+  "north arrow",
+  "township boundaries of Taipei area"
+ ],
+ "note": "Map of Taipei City/County townships with no printed coordinates, grid, or ticks; could only be located via place names and boundary shapes.",
+ "image": "data_2808_11133",
+ "control": false
+}

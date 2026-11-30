@@ -1,0 +1,13 @@
+{
+ "counties": [
+  "苗栗縣",
+  "臺中市",
+  "彰化縣",
+  "南投縣",
+  "雲林縣",
+  "嘉義縣",
+  "嘉義市"
+ ],
+ "partial": false,
+ "note": "The main map shows central-western Taiwan. Miaoli, Taichung, Changhua, Nantou, Yunlin and Chiayi County appear as whole units, with Chiayi City as the small enclave inside Chiayi County. This matches the shaded area in the inset; the identifications are read from boundary shapes, as the map has no county labels."
+}

@@ -1,0 +1,15 @@
+{
+ "coordinate_grid": false,
+ "coordinate_ticks": false,
+ "frame_bars": false,
+ "coordinate_labels": [],
+ "usable": false,
+ "other_aids": [
+  "north arrow",
+  "scale bar",
+  "administrative boundaries"
+ ],
+ "note": "The map shows administrative township boundaries (Chiayi County and Chiayi City, Taiwan) with a scale bar and north arrow, but lacks any coordinate grid, ticks, or labels.",
+ "image": "data_1256_8304",
+ "control": false
+}

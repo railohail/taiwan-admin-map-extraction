@@ -1,0 +1,14 @@
+{
+ "coordinate_grid": false,
+ "coordinate_ticks": false,
+ "frame_bars": false,
+ "coordinate_labels": [],
+ "usable": false,
+ "other_aids": [
+  "Scale bar labeled Kilometers",
+  "Compass rose with N, E, S, W"
+ ],
+ "note": "No coordinate values are printed. The concentric circles are not a coordinate grid, and the alternating black-and-white bar is a scale bar, not a graduated map frame.",
+ "image": "data_1538_17627",
+ "control": false
+}

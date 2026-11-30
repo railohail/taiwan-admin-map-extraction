@@ -1,0 +1,5 @@
+{
+ "choice": "E",
+ "counties": [],
+ "why": "The main map shows a single county, and the detector identifies it as Yunlin (雲林縣). Option A's outline is shrunk and offset: it misses the western coast and the eastern tip, and it cuts across the legend. Option E's region follows the figure's printed outer boundary and coastline closely."
+}

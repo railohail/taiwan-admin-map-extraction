@@ -1,0 +1,8 @@
+{
+ "counties": [
+  "新北市",
+  "臺北市"
+ ],
+ "partial": false,
+ "note": "The main map draws the townships of former Taipei County (now 新北市), including 林口, 淡水, 三芝, 石門, 汐止, 新店, 三峽, 烏來, 坪林 and others, together with 臺北市, which is shaded as the regional centre (區域中心). 基隆市 does not appear to be drawn as a separate unit, but this is uncertain because it would sit in the northeast among unlabeled polygons."
+}

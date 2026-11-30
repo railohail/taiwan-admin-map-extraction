@@ -1,0 +1,16 @@
+{
+ "coordinate_grid": false,
+ "coordinate_ticks": false,
+ "frame_bars": false,
+ "coordinate_labels": [],
+ "usable": false,
+ "other_aids": [
+  "scale bar (10-0-10-20 Kilometers)",
+  "north arrow",
+  "district boundaries",
+  "concentric distance rings"
+ ],
+ "note": "Choropleth map of districts with concentric rings and no printed coordinates, graticule or ticks. Only a scale bar and north arrow are present; no place names or inset locator map.",
+ "image": "data_1538_17627",
+ "control": false
+}

@@ -1,0 +1,13 @@
+{
+ "counties": [
+  "苗栗縣",
+  "臺中市",
+  "彰化縣",
+  "南投縣",
+  "雲林縣",
+  "嘉義市",
+  "嘉義縣"
+ ],
+ "partial": false,
+ "note": "The main map covers central Taiwan, including Miaoli, Taichung, Changhua, Nantou, Yunlin, Chiayi City, and Chiayi County."
+}

@@ -1,0 +1,4 @@
+{
+ "choice": "B",
+ "why": "B correctly identifies 高雄市 and 屏東縣, with boundaries following the printed county division, coastline, and outer edges, including the offshore island. A omits 高雄市 and is misaligned; G merges the counties and omits the island."
+}

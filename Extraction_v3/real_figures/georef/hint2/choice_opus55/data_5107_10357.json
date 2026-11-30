@@ -1,0 +1,5 @@
+{
+ "choice": "A",
+ "counties": [],
+ "why": "The main map shows Miaoli (苗栗縣), Taichung (台中市 and 台中縣, now 臺中市), Changhua (彰化縣) and Nantou (南投縣). Option A names exactly these four, and its magenta outlines follow the printed coastline and county borders reasonably well. Option B names Yilan (宜蘭縣), which is wrong. Option F's detector regions are mislabelled (屏東縣, 臺東縣, 高雄市) and do not cover the counties correctly."
+}

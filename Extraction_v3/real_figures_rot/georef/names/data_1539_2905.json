@@ -1,0 +1,13 @@
+{
+ "counties": [
+  "臺北市",
+  "新北市",
+  "基隆市",
+  "桃園市",
+  "新竹縣",
+  "新竹市",
+  "宜蘭縣"
+ ],
+ "partial": false,
+ "note": "Township-level choropleth of northern Taiwan with concentric rings centred on Taipei. It appears to cover Taipei, New Taipei, Keelung, Taoyuan, Hsinchu City/County and Yilan; Guishan Island is shown off the Yilan coast. The southwestern extent is uncertain: Hsinchu County may be only partly drawn."
+}

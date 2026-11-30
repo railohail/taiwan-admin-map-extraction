@@ -171,12 +171,32 @@ def main():
     ap.add_argument("--no_rotation", action="store_true",
                     help="their best ablation setting (Table 3: rotation removed)")
     ap.add_argument("--seed", type=int, default=0)
+    ap.add_argument("--eval_only", action="store_true",
+                    help="load the saved model and re-score the real figures only (after a ground-truth change)")
     args = ap.parse_args()
     torch.manual_seed(args.seed)
     device = "cuda"
     classes = json.load(open(os.path.join(HB, "classes.json")))
     size = 299 if args.arch == "inception_v3" else 224
     tag = args.arch + ("_norot" if args.no_rotation else "")
+
+    if args.eval_only:
+        if args.arch == "resnet50":
+            model = torchvision.models.resnet50()
+        else:
+            # weights="IMAGENET1K_V1" at training time turns on transform_input; match it
+            model = torchvision.models.inception_v3(aux_logits=True, init_weights=False, transform_input=True)
+            model.AuxLogits.fc = nn.Linear(model.AuxLogits.fc.in_features, len(classes))
+        model.fc = nn.Linear(model.fc.in_features, len(classes))
+        model.load_state_dict(torch.load(os.path.join(HB, f"model_{tag}.pth"), map_location=device))
+        model = model.to(device)
+        rr = evaluate(model, load_real(classes), classes, size, device)
+        summary = json.load(open(os.path.join(HB, f"summary_{tag}.json")))
+        summary["real"] = report("real figures", rr)
+        json.dump(summary, open(os.path.join(HB, f"summary_{tag}.json"), "w"), indent=2)
+        with open(os.path.join(HB, f"pred_{tag}_real.csv"), "w", newline="") as f:
+            w = csv.DictWriter(f, fieldnames=list(rr[0])); w.writeheader(); w.writerows(rr)
+        return
 
     ds = HuGenerated(size, rotations=not args.no_rotation)
     dl = DataLoader(ds, batch_size=args.batch, shuffle=True, num_workers=24, drop_last=True,

@@ -1,0 +1,8 @@
+{
+ "counties": [
+  "臺北市",
+  "新北市"
+ ],
+ "partial": true,
+ "note": "The main map appears to show the Taipei metropolitan core at village level: Taipei City plus surrounding districts of New Taipei City. The Tamsui river mouth and coast are at the northwest. The identification is inferred from the outline and the 10 km scale bar. New Taipei City is only partially drawn. No inset is used."
+}

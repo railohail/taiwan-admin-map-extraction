@@ -1,0 +1,14 @@
+{
+ "coordinate_grid": false,
+ "coordinate_ticks": false,
+ "frame_bars": false,
+ "coordinate_labels": [],
+ "usable": false,
+ "other_aids": [
+  "North arrow",
+  "Scale bar labeled in kilometers"
+ ],
+ "note": "No printed coordinate values, coordinate ticks, or graticule are visible. The figure cannot be georeferenced from printed coordinates.",
+ "image": "data_0819_14486_copy_3",
+ "control": false
+}

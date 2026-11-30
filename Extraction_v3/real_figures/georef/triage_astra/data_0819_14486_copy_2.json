@@ -1,0 +1,15 @@
+{
+ "coordinate_grid": false,
+ "coordinate_ticks": false,
+ "frame_bars": false,
+ "coordinate_labels": [],
+ "usable": false,
+ "other_aids": [
+  "North arrow in the upper-left corner",
+  "Scale bar in the lower-left corner",
+  "Place name 鄞州区 in the legend text"
+ ],
+ "note": "No printed coordinate values or coordinate frame are visible. The faint internal lines are boundaries, not a coordinate grid.",
+ "image": "data_0819_14486_copy_2",
+ "control": false
+}

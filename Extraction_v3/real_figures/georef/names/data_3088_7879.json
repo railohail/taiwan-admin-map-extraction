@@ -1,0 +1,7 @@
+{
+ "counties": [
+  "桃園市"
+ ],
+ "partial": true,
+ "note": "The main map appears to show 桃園市 at village level, with a northwest-facing coastline and an urban core in the centre-east. This is inferred from the outline because no place names are labelled. The mountainous southeast, around 復興區, appears truncated or shown as no data, so coverage is likely partial."
+}

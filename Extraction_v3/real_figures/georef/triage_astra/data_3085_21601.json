@@ -1,0 +1,13 @@
+{
+ "coordinate_grid": false,
+ "coordinate_ticks": false,
+ "frame_bars": false,
+ "coordinate_labels": [],
+ "usable": false,
+ "other_aids": [
+  "Scale bar labeled 0, 5, 10 Km"
+ ],
+ "note": "No printed coordinates are visible. The internal lines mark mapped boundaries, not a coordinate grid.",
+ "image": "data_3085_21601",
+ "control": false
+}

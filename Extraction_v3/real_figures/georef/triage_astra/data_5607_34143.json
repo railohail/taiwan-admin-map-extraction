@@ -1,0 +1,16 @@
+{
+ "coordinate_grid": false,
+ "coordinate_ticks": false,
+ "frame_bars": false,
+ "coordinate_labels": [],
+ "usable": false,
+ "other_aids": [
+  "North arrow marked N",
+  "Scale bar labeled 0 and 5 公里",
+  "Legend names 紐維夫工作室, 能仁家商, and 內湖社區大學",
+  "Administrative boundary outlines"
+ ],
+ "note": "No printed coordinates are visible. The plain outer border is not a graduated map frame; the numbers belong to the scale bar.",
+ "image": "data_5607_34143",
+ "control": false
+}

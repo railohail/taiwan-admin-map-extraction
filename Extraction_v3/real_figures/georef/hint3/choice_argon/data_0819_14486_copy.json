@@ -1,0 +1,12 @@
+{
+ "choice": "revise",
+ "counties": [
+  "基隆市",
+  "新北市",
+  "新竹市",
+  "新竹縣",
+  "桃園市",
+  "臺北市"
+ ],
+ "why": "The map depicts the northern Taiwan region (北北基桃竹), including Keelung City, Taipei City, New Taipei City, Taoyuan City, Hsinchu County, and Hsinchu City, stretched horizontally. None of the options include Hsinchu City and Hsinchu County."
+}

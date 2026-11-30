@@ -1,0 +1,7 @@
+{
+ "choice": "revise",
+ "counties": [
+  "苗栗縣"
+ ],
+ "why": "The main map shows 三灣鄉 and its villages. Its neighbours 頭份鎮, 造橋鄉, 頭屋鄉, 獅潭鄉 and 南庄鄉 are all in 苗栗縣, while 新竹縣 (峨眉鄉) is only an unshaded neighbour. So the mapped county is 苗栗縣. Options A-D name unrelated counties: D's outline fits the shape but is labelled 嘉義縣. E's detector regions also carry the wrong labels."
+}

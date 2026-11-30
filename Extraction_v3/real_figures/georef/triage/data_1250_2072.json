@@ -1,0 +1,16 @@
+{
+ "coordinate_grid": false,
+ "coordinate_ticks": false,
+ "frame_bars": false,
+ "coordinate_labels": [],
+ "usable": false,
+ "other_aids": [
+  "scale bar (0-5-10 km)",
+  "north arrow",
+  "legend (population growth 1970-1990)",
+  "district boundaries"
+ ],
+ "note": "Choropleth map of townships showing population growth 1970-1990 and school locations; no printed coordinates, grid, or ticks. No place names or inset locator map.",
+ "image": "data_1250_2072",
+ "control": false
+}

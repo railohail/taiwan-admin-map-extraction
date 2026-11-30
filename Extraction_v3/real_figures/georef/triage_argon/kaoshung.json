@@ -1,0 +1,15 @@
+{
+ "coordinate_grid": false,
+ "coordinate_ticks": false,
+ "frame_bars": false,
+ "coordinate_labels": [],
+ "usable": false,
+ "other_aids": [
+  "administrative boundary outline (Kaohsiung, Taiwan)",
+  "coastline features",
+  "labeled points (1-7, A)"
+ ],
+ "note": "The figure has no frame, grid, ticks, or coordinate labels.",
+ "image": "kaoshung",
+ "control": false
+}

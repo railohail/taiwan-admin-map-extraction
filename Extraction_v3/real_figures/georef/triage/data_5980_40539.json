@@ -1,0 +1,17 @@
+{
+ "coordinate_grid": false,
+ "coordinate_ticks": false,
+ "frame_bars": false,
+ "coordinate_labels": [],
+ "usable": false,
+ "other_aids": [
+  "place names (臺南縣, 臺南市, 高雄縣, 高雄市, 屏東縣)",
+  "weather station labels (臺南測候站, 高雄測候站, 恆春測候站)",
+  "scale bar (0-25-50km)",
+  "north arrow",
+  "recognizable coastline of southwestern Taiwan"
+ ],
+ "note": "The map has a plain black frame with no ticks, grid lines, or printed coordinates, so it cannot be georeferenced from printed coordinates. It could still be located using the administrative boundaries, the station points, and the coastline.",
+ "image": "data_5980_40539",
+ "control": false
+}

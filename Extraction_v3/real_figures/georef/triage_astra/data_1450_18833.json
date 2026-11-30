@@ -1,0 +1,15 @@
+{
+ "coordinate_grid": false,
+ "coordinate_ticks": false,
+ "frame_bars": false,
+ "coordinate_labels": [],
+ "usable": false,
+ "other_aids": [
+  "Place name: 台中市 (Taichung City)",
+  "Scale bar",
+  "North arrow"
+ ],
+ "note": "No printed coordinate values or coordinate frame are visible. Lines within shaded areas are thematic patterns, not a coordinate grid.",
+ "image": "data_1450_18833",
+ "control": false
+}

@@ -1,0 +1,15 @@
+{
+ "coordinate_grid": false,
+ "coordinate_ticks": false,
+ "frame_bars": false,
+ "coordinate_labels": [],
+ "usable": false,
+ "other_aids": [
+  "north arrow (compass rose)",
+  "legend naming Taichung City administrative boundaries (臺中市行政區界)",
+  "recognizable district boundary shapes of Taichung City"
+ ],
+ "note": "Map of Taichung City showing urban open space and urban planning areas. It has no grid, tick marks, or printed coordinates, and no scale bar. The only locating aids are the legend text and the boundary shapes.",
+ "image": "data_2272_37672",
+ "control": false
+}

@@ -1,0 +1,26 @@
+{
+ "coordinate_grid": true,
+ "coordinate_ticks": false,
+ "frame_bars": false,
+ "coordinate_labels": [
+  "120.50E",
+  "120.75E",
+  "121.00E",
+  "121.25E",
+  "121.50E",
+  "24.25N",
+  "24.00N",
+  "23.75N",
+  "23.50N"
+ ],
+ "usable": true,
+ "other_aids": [
+  "inset locator map",
+  "scale bar",
+  "north arrow",
+  "place names (Nantou County townships in Chinese)"
+ ],
+ "note": "A digital coordinate grid with decimal degree labels has been overlaid onto the scanned map, though some labels along the top and left edges are slightly obscured by the thick black map frame.",
+ "image": "CONTROL_data_6868_31227",
+ "control": true
+}

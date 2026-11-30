@@ -1,0 +1,17 @@
+{
+ "coordinate_grid": false,
+ "coordinate_ticks": false,
+ "frame_bars": false,
+ "coordinate_labels": [],
+ "usable": false,
+ "other_aids": [
+  "inset locator map",
+  "north arrow",
+  "scale bar",
+  "place names",
+  "county boundary (Nantou County)"
+ ],
+ "note": "No coordinate grid, ticks, or coordinate labels are present on the map. Georeferencing would require matching the county boundary (Nantou County, Taiwan) or topographic/hydrological features.",
+ "image": "data_3251_11347",
+ "control": false
+}

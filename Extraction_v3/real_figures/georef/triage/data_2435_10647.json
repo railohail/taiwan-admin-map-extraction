@@ -1,0 +1,16 @@
+{
+ "coordinate_grid": false,
+ "coordinate_ticks": false,
+ "frame_bars": false,
+ "coordinate_labels": [],
+ "usable": false,
+ "other_aids": [
+  "place names (三星鄉, 羅東鎮, 五結鄉, 冬山鄉, 蘇澳鎮)",
+  "inset locator map of Taiwan highlighting Yilan County",
+  "scale bar (0-10-20 km)",
+  "north arrow (北)"
+ ],
+ "note": "Map of Yilan County, Taiwan, with five townships highlighted. No coordinate grid, ticks, or labels are printed, so it cannot be georeferenced from printed coordinates.",
+ "image": "data_2435_10647",
+ "control": false
+}

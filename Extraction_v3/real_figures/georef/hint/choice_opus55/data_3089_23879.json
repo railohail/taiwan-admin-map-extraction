@@ -1,0 +1,8 @@
+{
+ "choice": "revise",
+ "counties": [
+  "臺北市",
+  "新北市"
+ ],
+ "why": "This is a tentative call. The main map looks like a Taipei-basin study area at village level. The scale bar implies a width of roughly 25–30 km, with a dense white core and peripheral districts around it. That fits Taipei City plus adjacent New Taipei districts, not Taoyuan, Hsinchu or Taichung. None of A–D trace the printed outer edge. Options A and B include far-away Taichung and Hsinchu, C's New Taipei outline cuts across the map, and D's Taoyuan/New Taipei split does not follow the printed boundaries. E's labels are also wrong."
+}

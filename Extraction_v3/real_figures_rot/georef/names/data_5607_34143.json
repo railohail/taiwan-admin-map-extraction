@@ -1,0 +1,8 @@
+{
+ "counties": [
+  "臺北市",
+  "新北市"
+ ],
+ "partial": true,
+ "note": "Main map shows all of Taipei City (bold outline with its 12 districts) plus adjacent New Taipei City districts (west, southwest, south and east), so New Taipei is only partially drawn."
+}

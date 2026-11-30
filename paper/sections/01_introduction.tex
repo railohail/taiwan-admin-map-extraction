@@ -180,13 +180,13 @@ The contributions of this paper are as follows:
   such (Sections~\ref{sec:res:retrieval} and~\ref{sec:conclusion}).
   \item We \emph{measure the domain gap and compare against the method we
   extend}. On $80$ published figures, with ground truth obtained from their
-  georeferencing and no polygon drawing, county IoU falls from $0.74$ to $0.44$,
+  georeferencing and no polygon drawing, county IoU falls from $0.74$ to $0.43$,
   and the loss traces to one cause: figures that merge several counties into a
-  single fill. The same counties are recovered when drawn alone ($0.68$) and
+  single fill. The same counties are recovered when drawn alone ($0.62$) and
   lost when drawn together ($0.08$), so the failure is one of composition, and
   it prescribes what the training data should add. On the one question a classifier can also answer, which county a
-  map is mainly about, our pipeline is correct on $54\%$ of these figures and a
-  reimplementation of \citet{hu2022enriching} on $28\%$
+  map is mainly about, our pipeline is correct on $53\%$ of these figures and a
+  reimplementation of \citet{hu2022enriching} on $26\%$
   (Section~\ref{sec:res:real}).
   \item We show that the pipeline \emph{generalises across cartographic style}:
   evaluated on base map editions never seen in training, drawn from a corpus

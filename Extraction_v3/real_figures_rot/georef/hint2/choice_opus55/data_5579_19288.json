@@ -1,0 +1,7 @@
+{
+ "choice": "revise",
+ "counties": [
+  "臺北市"
+ ],
+ "why": "The main map shows only Taipei City's districts (北投, 士林, 內湖, 大同, 松山, 萬華, 文山, 南港); the surroundings are an unshaded basemap. A names only 新北市, which is wrong. C adds 新北市 and its 臺北市 outline sits well inside the shaded area. F is one blob covering the whole frame. B names 臺北市 correctly, but its outline is far larger than the printed city boundary and ignores the coastline and edges, so no option is both correct and aligned."
+}

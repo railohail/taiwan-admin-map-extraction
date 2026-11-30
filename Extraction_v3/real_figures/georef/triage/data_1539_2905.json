@@ -1,0 +1,16 @@
+{
+ "coordinate_grid": false,
+ "coordinate_ticks": false,
+ "frame_bars": false,
+ "coordinate_labels": [],
+ "usable": false,
+ "other_aids": [
+  "north arrow",
+  "scale bar (10 0 10 20 Kilometers)",
+  "administrative boundary shapes",
+  "concentric distance rings"
+ ],
+ "note": "No printed coordinates, grid, or ticks; only a north arrow, a scale bar and a choropleth legend. There are no place names, so the area could only be located by matching the boundary shapes.",
+ "image": "data_1539_2905",
+ "control": false
+}

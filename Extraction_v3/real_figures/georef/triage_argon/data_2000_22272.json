@@ -1,0 +1,16 @@
+{
+ "coordinate_grid": false,
+ "coordinate_ticks": false,
+ "frame_bars": false,
+ "coordinate_labels": [],
+ "usable": false,
+ "other_aids": [
+  "north arrow",
+  "scale bar",
+  "place name in title (高屏地區)",
+  "administrative boundaries"
+ ],
+ "note": "No coordinate system or labels are printed on the map; georeferencing would need to rely on matching the administrative boundaries of the Kaohsiung-Pingtung region in Taiwan.",
+ "image": "data_2000_22272",
+ "control": false
+}

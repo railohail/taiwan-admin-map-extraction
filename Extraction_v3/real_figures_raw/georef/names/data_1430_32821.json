@@ -1,0 +1,7 @@
+{
+ "counties": [
+  "臺北市"
+ ],
+ "partial": true,
+ "note": "The main map shows only part of Taipei City: Shilin District (yellow) with neighbouring districts such as Beitou, Neihu, Zhongshan and Datong (red, from the 北市區界圖 layer). Fire-station service buffers are overlaid. No other county is drawn."
+}

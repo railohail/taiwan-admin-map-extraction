@@ -1,0 +1,11 @@
+{
+ "counties": [
+  "臺北市",
+  "新北市",
+  "基隆市",
+  "桃園市",
+  "宜蘭縣"
+ ],
+ "partial": false,
+ "note": "The main map appears to show northern Taiwan centred on Taipei. Taipei, New Taipei and Keelung form the core. The western block of small districts is read as Taoyuan. The long eastern coast running south from the eastern cape (taken as Sandiao Cape), plus the offshore islet (likely Guishan Island), suggests Yilan is included. These identifications are inferred from shape and scale only; there are no labels. Hsinchu is not clearly drawn."
+}

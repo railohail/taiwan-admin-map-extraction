@@ -1,0 +1,4 @@
+{
+ "choice": "G",
+ "why": "The figure shows the non-mountainous townships of Taoyuan City (omitting Fuxing District), causing the full-county shapefile in Option A to be mis-scaled and misaligned. Option G's detector region accurately traces the map's actual outer boundary and correctly labels it as 桃園市."
+}

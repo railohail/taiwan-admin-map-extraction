@@ -1,0 +1,13 @@
+{
+ "coordinate_grid": false,
+ "coordinate_ticks": false,
+ "frame_bars": false,
+ "coordinate_labels": [],
+ "usable": false,
+ "other_aids": [
+  "coastline and administrative boundary outlines"
+ ],
+ "note": "The figure contains only coastline/boundary outlines and point locations, with no coordinates, labels, scale bar, or north arrow.",
+ "image": "data_1378_31271",
+ "control": false
+}

@@ -1,0 +1,16 @@
+{
+ "coordinate_grid": false,
+ "coordinate_ticks": false,
+ "frame_bars": false,
+ "coordinate_labels": [],
+ "usable": false,
+ "other_aids": [
+  "north arrow",
+  "scale bar",
+  "inset locator map",
+  "place names"
+ ],
+ "note": "Map of Taipei and New Taipei City area in Taiwan with station locations, elevation shading, scale bar, compass rose, and inset map of Taiwan, but no coordinate grid, ticks, or labels.",
+ "image": "data_3726_34955",
+ "control": false
+}

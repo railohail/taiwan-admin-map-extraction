@@ -1,0 +1,15 @@
+{
+ "coordinate_grid": false,
+ "coordinate_ticks": false,
+ "frame_bars": false,
+ "coordinate_labels": [],
+ "usable": false,
+ "other_aids": [
+  "place names (administrative districts of Taipei and New Taipei City in Chinese)",
+  "scale bar (0-25 Km)",
+  "north arrow"
+ ],
+ "note": "No coordinate grid, ticks, or coordinate labels are present on the map.",
+ "image": "data_2808_11133",
+ "control": false
+}

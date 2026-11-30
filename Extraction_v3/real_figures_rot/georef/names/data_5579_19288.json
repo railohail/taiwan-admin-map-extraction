@@ -1,0 +1,7 @@
+{
+ "counties": [
+  "臺北市"
+ ],
+ "partial": false,
+ "note": "The main map body shows all of Taipei City, with district labels such as 北投區, 士林區, 內湖區, 大同區, 中山區, 松山區, 萬華區, 大安區, 信義區, 南港區 and 文山區. The surrounding basemap of 新北市 and 基隆市 is unhighlighted background outside the study area, so it is excluded."
+}

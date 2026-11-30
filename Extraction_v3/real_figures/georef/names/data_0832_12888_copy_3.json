@@ -1,0 +1,9 @@
+{
+ "counties": [
+  "新北市",
+  "臺北市",
+  "基隆市"
+ ],
+ "partial": true,
+ "note": "Best-effort identification: the main map appears to show the Taipei metropolitan area, with dense urban cells in Taipei City and adjacent New Taipei and Keelung at the northeast. The southern mountainous parts of New Taipei seem to be excluded, so the coverage is marked partial."
+}

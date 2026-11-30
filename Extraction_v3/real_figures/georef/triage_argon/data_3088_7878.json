@@ -1,0 +1,14 @@
+{
+ "coordinate_grid": false,
+ "coordinate_ticks": false,
+ "frame_bars": false,
+ "coordinate_labels": [],
+ "usable": false,
+ "other_aids": [
+  "scale bar",
+  "administrative boundaries (Northern Taiwan / Taipei-Keelung-Taoyuan region)"
+ ],
+ "note": "No coordinate grid, ticks, frame, or coordinate labels are present on the map. Only a scale bar (0, 5, 10 Km) and data legend are shown.",
+ "image": "data_3088_7878",
+ "control": false
+}

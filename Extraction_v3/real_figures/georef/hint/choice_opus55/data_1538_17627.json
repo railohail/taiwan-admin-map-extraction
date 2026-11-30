@@ -1,0 +1,13 @@
+{
+ "choice": "revise",
+ "counties": [
+  "臺北市",
+  "新北市",
+  "基隆市",
+  "宜蘭縣",
+  "桃園市",
+  "新竹縣",
+  "新竹市"
+ ],
+ "why": "The main map covers all of northern Taiwan. Taipei, New Taipei, Keelung and Yilan sit in the east. West and southwest of them, the township-level units reach the northwest coast, which is Taoyuan and Hsinchu. Options B and D align well on the eastern counties but leave this whole western half uncovered. A and C are misaligned. E names only New Taipei and Keelung over the entire area, which is wrong."
+}

@@ -1,0 +1,15 @@
+{
+ "coordinate_grid": false,
+ "coordinate_ticks": false,
+ "frame_bars": false,
+ "coordinate_labels": [],
+ "usable": false,
+ "other_aids": [
+  "place names (Taipei City districts)",
+  "administrative boundaries",
+  "road and river network"
+ ],
+ "note": "Map of Taipei City districts with no coordinates, grid, ticks, scale bar, or north arrow.",
+ "image": "data_5578_33629",
+ "control": false
+}

@@ -1,0 +1,15 @@
+{
+ "coordinate_grid": false,
+ "coordinate_ticks": false,
+ "frame_bars": false,
+ "coordinate_labels": [],
+ "usable": false,
+ "other_aids": [
+  "place names (township boundaries of Yunlin County, Taiwan, e.g., 斗六市, 虎尾鎮, 麥寮鄉)",
+  "scale bar (0-15 km)",
+  "north arrow"
+ ],
+ "note": "No coordinate grid, frame, or labels are present. Georeferencing would require matching township boundaries to an external reference dataset.",
+ "image": "data_6928_17773",
+ "control": false
+}

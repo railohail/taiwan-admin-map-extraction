@@ -1,0 +1,10 @@
+{
+ "choice": "revise",
+ "counties": [
+  "桃園市",
+  "新北市",
+  "臺北市",
+  "基隆市"
+ ],
+ "why": "The main map shows northern Taiwan: Taipei at the large central urban cluster, the Taoyuan/Zhongli clusters to the west, the north cape, and the northeast tail toward Sandiao cape. Option B names these counties, but its outline is too small and misaligned with the figure's outer edges. Option A omits Taoyuan and is also misaligned. Options C, D and G name Yunlin and Tainan, which are wrong."
+}

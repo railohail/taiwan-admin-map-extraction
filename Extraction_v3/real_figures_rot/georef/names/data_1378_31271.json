@@ -1,0 +1,12 @@
+{
+ "counties": [
+  "嘉義縣",
+  "嘉義市",
+  "臺南市",
+  "高雄市",
+  "屏東縣",
+  "臺東縣"
+ ],
+ "partial": false,
+ "note": "The main map appears to show southern Taiwan as whole counties: Chiayi County with the Chiayi City enclave, Tainan County and City, Kaohsiung County and City, Pingtung, and Taitung, including Green Island, Orchid Island and Xiaoliuqiu. Two readings are uncertain. The large undotted eastern region is read as part of Taitung; it could instead be part of Hualien. The small top-left offshore outline is read as a coastal sandbar, not Penghu."
+}

@@ -1,0 +1,5 @@
+{
+ "choice": "A",
+ "counties": [],
+ "why": "The main map shows only Taipei City (臺北市) with its district subdivisions. Option A names 臺北市, and its magenta outline follows the printed outer boundary closely all the way around, including the northern tip, the western river edge and the eastern protrusion. Option E covers the same region but is not more accurate, so the shapefile overlay in A is preferred."
+}

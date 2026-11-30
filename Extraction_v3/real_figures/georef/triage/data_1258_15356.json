@@ -1,0 +1,17 @@
+{
+ "coordinate_grid": false,
+ "coordinate_ticks": false,
+ "frame_bars": false,
+ "coordinate_labels": [],
+ "usable": false,
+ "other_aids": [
+  "scale bar (0-5-10 km)",
+  "north arrow",
+  "district boundaries",
+  "school code labels",
+  "title 103學年"
+ ],
+ "note": "Map of districts with schools marked by numbered dots. No coordinate grid, ticks, or coordinate labels are printed. The numbers shown are school codes, not coordinates. The district boundary shapes suggest a Taiwanese county or city, but no place names are printed.",
+ "image": "data_1258_15356",
+ "control": false
+}

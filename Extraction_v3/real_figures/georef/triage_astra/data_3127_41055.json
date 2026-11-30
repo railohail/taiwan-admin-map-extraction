@@ -1,0 +1,16 @@
+{
+ "coordinate_grid": false,
+ "coordinate_ticks": false,
+ "frame_bars": false,
+ "coordinate_labels": [],
+ "usable": false,
+ "other_aids": [
+  "Chinese district place names",
+  "Inset locator map of Taiwan with a red rectangle",
+  "Scale bar labeled 0, 5, 10, 20, 30, 40 Km",
+  "Compass rose with north indicated"
+ ],
+ "note": "No printed coordinate values are visible. The alternating black-and-white bar is a distance scale, not a graduated map frame.",
+ "image": "data_3127_41055",
+ "control": false
+}

@@ -1,0 +1,5 @@
+{
+ "choice": "A",
+ "counties": [],
+ "why": "The main map shows a single county subdivided into villages, with a long curved coastline across the top and mountainous no-data areas in the southeast. That pattern fits 桃園市. Option A names only 桃園市, and its outline follows the northern coast, the western edge and the southeastern no-data area reasonably well, though imperfectly (5.99 px). Options B, D and E split the map among 臺北市, 新北市 or 臺南市, which is wrong for this single-county map. Option C (彰化縣) does not follow the outer edge. Option F labels several cities over what is one county."
+}

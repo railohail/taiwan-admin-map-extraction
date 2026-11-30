@@ -1,0 +1,14 @@
+{
+ "coordinate_grid": false,
+ "coordinate_ticks": false,
+ "frame_bars": false,
+ "coordinate_labels": [],
+ "usable": false,
+ "other_aids": [
+  "scale bar",
+  "administrative boundaries"
+ ],
+ "note": "Choropleth map showing population density change with a scale bar (0, 5, 10 Km) and administrative boundaries, but no coordinate grid, ticks, or labels.",
+ "image": "data_3081_23983",
+ "control": false
+}

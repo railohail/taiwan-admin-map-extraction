@@ -1,0 +1,10 @@
+{
+ "counties": [
+  "臺北市",
+  "新北市",
+  "基隆市",
+  "桃園市"
+ ],
+ "partial": false,
+ "note": "Main map appears to show the Taipei–Keelung–Taoyuan area: Taoyuan to the west, the Taipei basin in the centre, and the Keelung/northeast coast to the right. Identification is from map shape and urban clusters only, so it is uncertain. In particular, the southwestern tip may reach into Hsinchu, and the southern mountain areas of 新北市 may be cut off, so partial coverage cannot be ruled out."
+}

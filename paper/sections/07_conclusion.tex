@@ -61,18 +61,23 @@ information.
 This work has limitations that frame its scope and motivate future work. Most
 importantly, \emph{the system does not yet transfer to published figures in
 general}. On $80$ georeferenced figures from the literature
-(Section~\ref{sec:res:real}) detector county IoU falls from $0.74$ to $0.44$.
-The loss is specific: single-county figures score $0.69$, while figures that
+(Section~\ref{sec:res:real}) detector county IoU falls from $0.74$ to $0.43$.
+The loss is specific: single-county figures score $0.64$, while figures that
 fill several counties with one colour and omit the lines between them score
 $0.04$, because the detector reads the merged silhouette as one county. The
-same counties that are recovered alone ($0.68$) are lost in combination
+same counties that are recovered alone ($0.62$) are lost in combination
 ($0.08$): recognition of the parts does not compose. The VLM
 refinement removes half of the resulting spurious regions but cannot restore a
 boundary the detector never produced. A domain gap of this kind is consistent
 with that reported for shapefile-trained models by \citet{hu2022enriching}, whose
 method we outperform on the same figures but do not escape. The retrieval
 evaluation of Section~\ref{sec:res:retrieval} remains in-domain, and we have not
-measured how much of its ranking advantage survives this shift.
+measured how much of its ranking advantage survives this shift. An exploratory
+test of shapefile registration (Section~\ref{sec:res:georef}) reaches $0.64$ on
+these figures and $0.61$ on rotated and stretched copies, but its lead over the
+detector is not significant on the $40$ original images, which are mostly of
+one county; the design was fixed after seeing the figures, and ground truth
+comes from the same shapefile.
 
 Second, \emph{the generalisation claim concerns rendering, not geometry}. The
 edition-level split holds out cartographic style, but all $22$ county and $368$
@@ -138,7 +143,10 @@ training distribution at no annotation cost, since the labels still come from
 the shapefile. The $80$ published figures then serve as a fixed test of whether
 it works. This pursues, with a specific target, the direction
 \citet{hu2022enriching} identified of making generated maps more closely resemble
-real-world maps. \emph{Second}, the retrieval evaluation of
+real-world maps. In parallel, the registration route of
+Section~\ref{sec:res:georef} should be tested on figures that were never
+registered, with partial views handled, to establish whether it survives outside
+the conditions that favoured it here. \emph{Second}, the retrieval evaluation of
 Section~\ref{sec:res:retrieval} should be repeated on published figures, so that
 the ranking advantage is measured across the domain gap and not only within our
 cartographic domain. \emph{Third}, we are

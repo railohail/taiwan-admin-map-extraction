@@ -1,0 +1,16 @@
+{
+ "coordinate_grid": false,
+ "coordinate_ticks": false,
+ "frame_bars": false,
+ "coordinate_labels": [],
+ "usable": false,
+ "other_aids": [
+  "Township and city names, including 麥寮鄉, 西螺鎮, 虎尾鎮, 斗六市, and 古坑鄉",
+  "Administrative boundaries",
+  "Scale bar labeled 0, 5, 10, 15公里",
+  "North arrow labeled N"
+ ],
+ "note": "No printed coordinates or coordinate frame are visible. Legend percentages and scale-bar numbers are not coordinates.",
+ "image": "data_6928_17773",
+ "control": false
+}

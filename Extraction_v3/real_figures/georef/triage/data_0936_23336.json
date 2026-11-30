@@ -1,0 +1,17 @@
+{
+ "coordinate_grid": false,
+ "coordinate_ticks": false,
+ "frame_bars": false,
+ "coordinate_labels": [],
+ "usable": false,
+ "other_aids": [
+  "place names (海端鄉, 利稻村, 霧鹿村, 廣原村, 海端村, 崁頂村, 加拿村, 桃源鄉, 卓溪鄉, 池上鄉, 鹿野鄉, 延平鄉)",
+  "rain gauge station names (e.g. 向陽C0S75, 摩天C1S67, 池上C0S74, 紅葉山C0S68, 鹿野C0S71)",
+  "inset locator map of Taiwan",
+  "scale bar (0-20 Kilometers)",
+  "north arrow"
+ ],
+ "note": "No printed coordinates on the frame; the map is of Haiduan Township, Taitung, Taiwan, and can only be located via place names, station names and the inset map.",
+ "image": "data_0936_23336",
+ "control": false
+}

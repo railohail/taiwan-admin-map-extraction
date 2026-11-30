@@ -1,0 +1,15 @@
+{
+ "coordinate_grid": false,
+ "coordinate_ticks": false,
+ "frame_bars": false,
+ "coordinate_labels": [],
+ "usable": false,
+ "other_aids": [
+  "scale bar",
+  "north arrow",
+  "administrative boundaries"
+ ],
+ "note": "The map has a scale bar and north arrow, and shows recognizable township boundaries of former Tainan County, Taiwan, but lacks any printed coordinates, ticks, or graticule lines.",
+ "image": "data_1250_2072",
+ "control": false
+}

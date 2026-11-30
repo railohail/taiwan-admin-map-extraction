@@ -1,0 +1,10 @@
+{
+ "counties": [
+  "基隆市",
+  "新北市",
+  "桃園市",
+  "臺北市"
+ ],
+ "partial": true,
+ "note": "Includes Taipei City, Keelung City, and the northern/urbanized districts of New Taipei City and Taoyuan City (excluding southern mountainous districts like Wulai and Fuxing)."
+}

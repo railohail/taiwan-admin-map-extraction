@@ -1,0 +1,9 @@
+{
+ "counties": [
+  "臺南市",
+  "高雄市",
+  "屏東縣"
+ ],
+ "partial": false,
+ "note": "Main map shows the pre-2010 units 臺南縣, 臺南市, 高雄縣, 高雄市 and 屏東縣. The Tainan county and city merge into the current 臺南市, and the Kaohsiung county and city merge into the current 高雄市. All three current units appear to be drawn in full. Small islands off the coast (e.g., 小琉球) are also shown."
+}

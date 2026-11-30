@@ -1,0 +1,15 @@
+{
+ "coordinate_grid": false,
+ "coordinate_ticks": false,
+ "frame_bars": false,
+ "coordinate_labels": [],
+ "usable": false,
+ "other_aids": [
+  "Chinese district/place names",
+  "Scale bar at upper right",
+  "North arrow at upper right"
+ ],
+ "note": "No printed coordinate values or coordinate frame are visible. Numbers in the legend describe data classes, not coordinates.",
+ "image": "data_1448_9709",
+ "control": false
+}

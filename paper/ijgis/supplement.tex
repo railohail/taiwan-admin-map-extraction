@@ -709,7 +709,8 @@ $16$), gradient clipping $0.1$, EMA decay $0.993$. Two phases: $15$ epochs on th
 colour maps, then $3$ epochs on the merged colour+variant set with a
 reinitialised detection head. Reported weights are the EMA weights of the
 variant fine-tuned model. Dataset split seed $42$, assigned per base map
-edition. Training hardware: 4$\times$NVIDIA H200.
+edition. Training hardware: 4$\times$NVIDIA H200. Wall-clock training time was
+not recorded for either phase.
 
 \section{Evaluation protocol details}
 \label{app:protocol}
@@ -1076,7 +1077,11 @@ below $0.2\%$ of the image and slivers showing under a quarter of a county in
 under a tenth of the image. Filled units are clipped to the map body, so a
 county shown in part is scored on that part. A township is ground truth if its
 parent county is drawn and it lies on the map body. The rule is automatic; its
-output was reviewed for all $80$ figures.
+output was reviewed for all $80$ figures. Four partial views of one county, which
+the rule leaves ambiguous, were assigned by hand: for the three that draw the
+former Taichung City the drawn area is the union of its eight districts in the
+township shapefile, since their dashed outlines do not close; for the fourth it
+is the largest piece of the map body.
 
 \paragraph{Registration quality.}
 For each figure we take the unclipped shapefile outline of its fully drawn

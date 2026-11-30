@@ -1,0 +1,9 @@
+{
+ "counties": [
+  "新北市",
+  "臺北市",
+  "基隆市"
+ ],
+ "partial": false,
+ "note": "The main map appears to show the Taipei–Keelung metropolitan area, divided into townships and districts. The outline matches the former 臺北縣 (now 新北市), and the black high-cluster units sit around central Taipei. Keelung's inclusion in the northeast is likely but cannot be confirmed at this resolution, and the low resolution also makes the 'partial' judgement uncertain."
+}

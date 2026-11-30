@@ -1,0 +1,16 @@
+{
+ "coordinate_grid": false,
+ "coordinate_ticks": false,
+ "frame_bars": false,
+ "coordinate_labels": [],
+ "usable": false,
+ "other_aids": [
+  "place names (Taoyuan, Zhongli, Yangmei, Daxi, Longtan, Dayuan, Linkou, etc. in Chinese)",
+  "scale bar (0, 5, 10 Km)",
+  "administrative boundaries",
+  "highways and railway lines"
+ ],
+ "note": "No coordinate grid, ticks, or labels are present on the map. It shows part of Taoyuan City, Taiwan, with highways, train stations, and administrative boundaries.",
+ "image": "data_3081_23982",
+ "control": false
+}

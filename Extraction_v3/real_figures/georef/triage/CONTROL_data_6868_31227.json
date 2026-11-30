@@ -1,0 +1,26 @@
+{
+ "coordinate_grid": true,
+ "coordinate_ticks": false,
+ "frame_bars": false,
+ "coordinate_labels": [
+  "120.50E",
+  "120.75E",
+  "121.00E",
+  "121.25E",
+  "121.5",
+  "24.25N",
+  "24.00N",
+  "23.75N",
+  "23.50N"
+ ],
+ "usable": true,
+ "other_aids": [
+  "inset locator map of Taiwan",
+  "scale bar 0-30 km",
+  "north arrow",
+  "township place names (Nantou County: 仁愛鄉, 信義鄉, 埔里鎮, 南投市, 竹山鎮, etc.)"
+ ],
+ "note": "Graticule lines with decimal-degree labels along the top (longitude) and left (latitude) edges. Several labels are partly cut off or obscured by the frame, but the 0.25° spacing makes them inferable. At least two values per axis can be read and matched to grid lines.",
+ "image": "CONTROL_data_6868_31227",
+ "control": true
+}

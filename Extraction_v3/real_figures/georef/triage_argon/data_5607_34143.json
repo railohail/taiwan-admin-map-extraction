@@ -1,0 +1,15 @@
+{
+ "coordinate_grid": false,
+ "coordinate_ticks": false,
+ "frame_bars": false,
+ "coordinate_labels": [],
+ "usable": false,
+ "other_aids": [
+  "scale bar",
+  "north arrow",
+  "administrative boundaries (Taipei and surrounding districts)"
+ ],
+ "note": "No coordinates, grid, or tick marks are present. The map shows districts of Taipei City and part of New Taipei City, which could be georeferenced by matching administrative boundary polygons.",
+ "image": "data_5607_34143",
+ "control": false
+}

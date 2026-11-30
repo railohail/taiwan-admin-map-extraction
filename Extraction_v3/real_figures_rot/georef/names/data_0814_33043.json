@@ -1,0 +1,10 @@
+{
+ "counties": [
+  "桃園市",
+  "新北市",
+  "臺北市",
+  "基隆市"
+ ],
+ "partial": true,
+ "note": "My best interpretation is that the main map shows the Taipei–Keelung–Taoyuan metropolitan area. Taoyuan is in the southwest, Taipei and New Taipei are in the centre with dense colouring, and Keelung is the northeast tail. The southern mountainous parts of New Taipei, and possibly of Taoyuan, appear to be cut off, so the coverage is likely partial. These identifications are inferred from the outline and scale bar, not from any labels."
+}

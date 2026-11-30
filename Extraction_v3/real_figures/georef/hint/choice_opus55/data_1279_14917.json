@@ -1,0 +1,8 @@
+{
+ "choice": "revise",
+ "counties": [
+  "屏東縣",
+  "臺東縣"
+ ],
+ "why": "The main map shows the Paiwan distribution across Pingtung (labelled 屏東縣 to the west) and Taitung (labelled 台東縣 to the east). Any Kaohsiung area at the top edge is only a blank neighbour. No option fits. A names the right counties plus 高雄市, but its outlines are badly misaligned: they cut through the red Taitung-side area and miss the printed coast. B and C name the wrong county set and are also misaligned. E's regions do not cover the coloured map area correctly."
+}

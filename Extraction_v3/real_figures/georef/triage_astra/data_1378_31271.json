@@ -1,0 +1,13 @@
+{
+ "coordinate_grid": false,
+ "coordinate_ticks": false,
+ "frame_bars": false,
+ "coordinate_labels": [],
+ "usable": false,
+ "other_aids": [
+  "Unlabeled geographic outline and internal boundaries"
+ ],
+ "note": "No printed coordinates, place names, locator inset, scale bar, or north arrow are visible. The figure cannot be georeferenced from printed coordinates.",
+ "image": "data_1378_31271",
+ "control": false
+}

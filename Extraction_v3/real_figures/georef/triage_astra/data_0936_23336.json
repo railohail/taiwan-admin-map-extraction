@@ -1,0 +1,16 @@
+{
+ "coordinate_grid": false,
+ "coordinate_ticks": false,
+ "frame_bars": false,
+ "coordinate_labels": [],
+ "usable": false,
+ "other_aids": [
+  "Chinese place names, including 海端鄉, 池上鄉, 鹿野鄉, 延平鄉, 桃源鄉, and 卓溪鄉",
+  "Inset locator map of Taiwan highlighting the study area",
+  "Scale bar labeled 0, 2.5, 5, 10, 15, 20 Kilometers",
+  "North arrow"
+ ],
+ "note": "No printed coordinate values are visible. Scale-bar distances, elevation classes, and station identifiers are not coordinates.",
+ "image": "data_0936_23336",
+ "control": false
+}

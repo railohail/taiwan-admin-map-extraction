@@ -1,0 +1,13 @@
+{
+ "choice": "revise",
+ "counties": [
+  "苗栗縣",
+  "臺中市",
+  "彰化縣",
+  "南投縣",
+  "雲林縣",
+  "嘉義縣",
+  "嘉義市"
+ ],
+ "why": "The main map shows central-western Taiwan, from Miaoli through Taichung to Chiayi, with Nantou inland and the small Chiayi City enclave. Every option names incorrect counties. E follows the outer silhouette but mislabels its regions as Taipei City and Pingtung."
+}

@@ -1,0 +1,16 @@
+{
+ "coordinate_grid": false,
+ "coordinate_ticks": false,
+ "frame_bars": false,
+ "coordinate_labels": [],
+ "usable": false,
+ "other_aids": [
+  "place names (township labels: 仁愛鄉, 信義鄉, 埔里鎮, 國姓鄉, 草屯鎮, 南投市, 中寮鄉, 名間鄉, 集集鎮, 水里鄉, 魚池鄉, 鹿谷鄉, 竹山鎮)",
+  "scale bar (0-20 Kilometers)",
+  "north arrow",
+  "township boundaries of Nantou County, Taiwan"
+ ],
+ "note": "No coordinate grid, ticks, or labels are printed. The map shows Nantou County townships with landslide risk classes. It could only be located from the place names and boundary shapes.",
+ "image": "data_3263_29465",
+ "control": false
+}

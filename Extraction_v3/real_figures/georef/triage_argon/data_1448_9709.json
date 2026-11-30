@@ -1,0 +1,15 @@
+{
+ "coordinate_grid": false,
+ "coordinate_ticks": false,
+ "frame_bars": false,
+ "coordinate_labels": [],
+ "usable": false,
+ "other_aids": [
+  "place names (Taichung districts: 西屯區, 北屯區, 南屯區, 北區, 西區, 中區, 東區, 南區, 大坑風景區)",
+  "scale bar",
+  "north arrow"
+ ],
+ "note": "No coordinate grid, ticks, or labels are present. The map shows administrative districts of old Taichung City.",
+ "image": "data_1448_9709",
+ "control": false
+}

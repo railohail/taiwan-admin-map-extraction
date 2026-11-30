@@ -1,0 +1,9 @@
+{
+ "choice": "revise",
+ "counties": [
+  "臺南市",
+  "高雄市",
+  "屏東縣"
+ ],
+ "why": "The main map draws Tainan county and city, Kaohsiung county and city, and Pingtung, which correspond to 臺南市, 高雄市 and 屏東縣. Option B names these counties, but its outlines are clearly off: the Tainan outline runs past the printed northwest edge, and the Pingtung outline falls short of the printed east coast and southern tip. Option A wrongly includes 臺東縣. Option C names only 屏東縣 and is misaligned. Option F covers the land area correctly but labels it 屏東縣 and 臺東縣, which is wrong. No option is both correctly named and aligned, so the county list should be revised and refitted."
+}

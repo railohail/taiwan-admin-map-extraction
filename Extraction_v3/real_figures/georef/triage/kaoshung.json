@@ -1,0 +1,16 @@
+{
+ "coordinate_grid": false,
+ "coordinate_ticks": false,
+ "frame_bars": false,
+ "coordinate_labels": [],
+ "usable": false,
+ "other_aids": [
+  "numbered site markers 1-7",
+  "triangle marker labeled A",
+  "star marker",
+  "shaded elevation relief"
+ ],
+ "note": "The figure is a shaded-relief map of a region outline with numbered points. No graticule, tick marks, graduated frame, or printed coordinate values are visible, so it cannot be georeferenced from printed coordinates. There is also no place name, scale bar, north arrow or inset locator map; only the outline shape and the marked sites could help locate it.",
+ "image": "kaoshung",
+ "control": false
+}

@@ -1,0 +1,15 @@
+{
+ "coordinate_grid": false,
+ "coordinate_ticks": false,
+ "frame_bars": false,
+ "coordinate_labels": [],
+ "usable": false,
+ "other_aids": [
+  "scale bar (0-5-10 公里)",
+  "legend (缺圖區, 工業用地, 空置地, 農業用地)",
+  "recognizable administrative boundary outline (likely Taoyuan, Taiwan)"
+ ],
+ "note": "Land-use map with no graticule, ticks, or printed coordinates. It has only a scale bar and a legend in Chinese. There is no north arrow or inset map. It cannot be georeferenced from printed coordinates, but the boundary shape could be matched against known boundaries.",
+ "image": "data_3081_23980",
+ "control": false
+}

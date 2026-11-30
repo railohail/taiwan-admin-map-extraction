@@ -1,0 +1,14 @@
+{
+ "coordinate_grid": false,
+ "coordinate_ticks": false,
+ "frame_bars": false,
+ "coordinate_labels": [],
+ "usable": false,
+ "other_aids": [
+  "Chinese district names, including 北投區, 士林區, 內湖區, 南港區, and 文山區",
+  "District boundaries and background roads and rivers"
+ ],
+ "note": "No printed coordinate values are visible. The map has a plain border, not a graduated coordinate frame; it cannot be georeferenced from printed coordinates.",
+ "image": "data_5578_33629",
+ "control": false
+}

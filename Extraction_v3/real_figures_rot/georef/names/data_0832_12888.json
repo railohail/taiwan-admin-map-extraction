@@ -1,0 +1,9 @@
+{
+ "counties": [
+  "臺北市",
+  "新北市",
+  "基隆市"
+ ],
+ "partial": false,
+ "note": "Low-confidence identification: the map has no labels, so the counties were inferred from the outline and the dense urban patches. The central black and white urban core reads as Taipei City, surrounded by New Taipei, with a likely Keelung cluster to the north-east. The map appears somewhat rotated and distorted, which adds to the uncertainty."
+}

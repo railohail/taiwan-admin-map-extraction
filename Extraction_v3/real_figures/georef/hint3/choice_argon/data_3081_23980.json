@@ -1,0 +1,4 @@
+{
+ "choice": "G",
+ "why": "The map shows Taoyuan City excluding Fuxing District (with Taoyuan Airport visible in the north). Because Fuxing District is omitted, the full-county shapefile in Option B is misaligned, whereas Option G's detector region accurately traces the exact boundary of the drawn map."
+}

@@ -1,0 +1,16 @@
+{
+ "coordinate_grid": false,
+ "coordinate_ticks": false,
+ "frame_bars": false,
+ "coordinate_labels": [],
+ "usable": false,
+ "other_aids": [
+  "Chinese place names, including 虎尾, 斗六, 北港, 西螺, and 林內",
+  "Township boundaries and outer regional outline",
+  "Scale bar labeled 0–5 公里",
+  "North arrow labeled 北"
+ ],
+ "note": "No printed coordinate values are visible. The surrounding border is plain, not a graduated coordinate frame.",
+ "image": "data_6910_37350",
+ "control": false
+}

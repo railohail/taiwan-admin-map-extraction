@@ -1,0 +1,16 @@
+{
+ "coordinate_grid": false,
+ "coordinate_ticks": false,
+ "frame_bars": false,
+ "coordinate_labels": [],
+ "usable": false,
+ "other_aids": [
+  "north arrow",
+  "scale bar (0 4 mi)",
+  "place names in Chinese (Kaohsiung, Taiwan: 美濃, 燕巢, 橋頭, 楠梓, 仁武, 左營, 前金, 鳳山, 前鎮, 大寮, 林園, 汕尾)",
+  "administrative boundary outline of Kaohsiung"
+ ],
+ "note": "No coordinates, grid, or tick marks are present on the map; georeferencing would rely on matching the administrative boundary and station/place names.",
+ "image": "data_7179_21435",
+ "control": false
+}

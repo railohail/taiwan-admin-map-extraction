@@ -1,0 +1,7 @@
+{
+ "choice": "revise",
+ "counties": [
+  "桃園市"
+ ],
+ "why": "The main map appears to be Taoyuan alone. A long NW coastline runs SW–NE, a dense urban cluster sits in the northeast, and the black nodata area in the southeast looks like part of Fuxing. No option overlays 桃園市 alone onto the whole outline. B and D shrink Taoyuan into the left half and add New Taipei, C fits 臺北市, A and E use New Taipei, and F's regions are wrong."
+}

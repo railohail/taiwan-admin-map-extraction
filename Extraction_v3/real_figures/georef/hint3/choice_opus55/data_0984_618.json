@@ -1,0 +1,5 @@
+{
+ "choice": "B",
+ "counties": [],
+ "why": "The main map shows a single county shaped like Yilan: the Lanyang plain is green, the mountains lie to the south and west, and the coast runs northeast to Sandiao Cape. Option B's 宜蘭縣 outline follows the printed coastline and inland edges almost exactly (0.05 px). The other options either name counties that are not on this map (Tainan, Hualien, Taitung) or are badly misaligned. G merges several regions into one and gives wrong labels."
+}

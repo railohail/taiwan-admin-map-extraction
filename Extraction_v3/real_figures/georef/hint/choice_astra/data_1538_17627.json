@@ -1,0 +1,13 @@
+{
+ "choice": "revise",
+ "counties": [
+  "新北市",
+  "臺北市",
+  "基隆市",
+  "宜蘭縣",
+  "桃園市",
+  "新竹縣",
+  "新竹市"
+ ],
+ "why": "The main map also draws and shades Taoyuan, Hsinchu County, and Hsinchu City on the west. B follows the northeastern and Yilan boundaries well but omits those mapped counties; E incorrectly labels almost the entire map as New Taipei."
+}

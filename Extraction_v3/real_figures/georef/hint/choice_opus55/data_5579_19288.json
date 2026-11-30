@@ -1,0 +1,7 @@
+{
+ "choice": "revise",
+ "counties": [
+  "臺北市"
+ ],
+ "why": "The main map draws only Taipei City: its districts (北投, 士林, 內湖, 文山, etc.) are shaded, and the surrounding New Taipei area is unshaded basemap. Option C names the right county, but its outline is far too large and does not sit on the printed boundary. Options A and B include or substitute 新北市 and are also misaligned. Option E traces the Taipei outline well, but it also claims a 新北市 region covering the blank surroundings."
+}

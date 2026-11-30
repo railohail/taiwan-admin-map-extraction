@@ -1,0 +1,7 @@
+{
+ "choice": "revise",
+ "counties": [
+  "桃園市"
+ ],
+ "why": "The main map shows only Taoyuan: the northwest coastline, the village-level polygons and the roughly 40–50 km extent all fit Taoyuan alone. Option A wrongly adds Taipei and New Taipei. Option B names Taoyuan, but its outline is misaligned: it cuts off the west and east parts and does not follow the printed boundary. Option E's region covers the map well, but it labels most of it 臺北市, which is wrong."
+}

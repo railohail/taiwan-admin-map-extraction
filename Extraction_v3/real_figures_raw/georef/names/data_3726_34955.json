@@ -1,0 +1,8 @@
+{
+ "counties": [
+  "臺北市",
+  "新北市"
+ ],
+ "partial": false,
+ "note": "The main map draws Taipei City (inner boundary) and New Taipei City in full. Keelung City appears as a blank notch near 萬里/汐止 and is not drawn. The 宜蘭 label appears only on the inset."
+}

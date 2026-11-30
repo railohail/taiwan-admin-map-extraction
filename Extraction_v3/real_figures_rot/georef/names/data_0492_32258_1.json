@@ -1,0 +1,13 @@
+{
+ "counties": [
+  "苗栗縣",
+  "臺中市",
+  "彰化縣",
+  "南投縣",
+  "雲林縣",
+  "嘉義縣",
+  "嘉義市"
+ ],
+ "partial": false,
+ "note": "The main map appears to show central-western Taiwan from Miaoli south to Chiayi, with 嘉義市 as the small enclave inside 嘉義縣. County identities are inferred from the outline shapes and the inset's shaded area; the map has no county labels."
+}

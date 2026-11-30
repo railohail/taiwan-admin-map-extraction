@@ -1,0 +1,10 @@
+{
+ "counties": [
+  "桃園市",
+  "臺北市",
+  "新北市",
+  "基隆市"
+ ],
+ "partial": false,
+ "note": "The main map appears to show the northern Taiwan metropolitan area. Taoyuan is on the left, with dense black clusters around Taoyuan and Zhongli. Taipei City is the hatched core in the centre, New Taipei surrounds it, and Keelung is at the northeast tip. This identification is inferred from the outline shape and the 20 km scale bar. The southern mountain districts (such as Fuxing and Wulai) may be cut off, so partial coverage cannot be ruled out."
+}

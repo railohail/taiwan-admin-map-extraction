@@ -1,0 +1,16 @@
+{
+ "coordinate_grid": false,
+ "coordinate_ticks": false,
+ "frame_bars": false,
+ "coordinate_labels": [],
+ "usable": false,
+ "other_aids": [
+  "place names (三灣鄉, 頭份鎮, 新竹縣峨眉鄉, 造橋鄉, 頭屋鄉, 獅潭鄉, 南庄鄉, village names)",
+  "road numbers (省道3, 縣道124, 苗17, 苗20, 苗21 etc.)",
+  "scale bar (0-2公里)",
+  "legend"
+ ],
+ "note": "Plain frame with no graticule, ticks, or coordinate labels; the map shows Sanwan Township, Miaoli County, Taiwan. It can only be located through place names, road numbers, and boundaries.",
+ "image": "data_2228_3200",
+ "control": false
+}

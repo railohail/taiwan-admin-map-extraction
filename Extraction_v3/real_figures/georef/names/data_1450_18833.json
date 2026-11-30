@@ -1,0 +1,7 @@
+{
+ "counties": [
+  "臺中市"
+ ],
+ "partial": true,
+ "note": "The main map shows only 臺中市 (labelled 台中市). Its outline covers part of the city, apparently the former city core plus an eastern extension labelled 大坑風景區. It does not cover the whole merged municipality, so partial is set to true. The map marks detailed-plan units 一 through 十四 and draws no other counties."
+}

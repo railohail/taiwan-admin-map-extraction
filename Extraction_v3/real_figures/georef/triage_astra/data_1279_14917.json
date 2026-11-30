@@ -1,0 +1,16 @@
+{
+ "coordinate_grid": false,
+ "coordinate_ticks": false,
+ "frame_bars": false,
+ "coordinate_labels": [],
+ "usable": false,
+ "other_aids": [
+  "Place names: 台東縣 and 屏東縣",
+  "Scale bar labeled 0, 10, 20 kilometers",
+  "Compass rose indicating N, E, S, W",
+  "Coastline and administrative boundaries"
+ ],
+ "note": "No printed coordinate values are visible. The scale-bar and legend numbers are not coordinates.",
+ "image": "data_1279_14917",
+ "control": false
+}

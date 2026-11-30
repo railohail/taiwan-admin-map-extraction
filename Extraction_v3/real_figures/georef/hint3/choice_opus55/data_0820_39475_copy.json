@@ -1,0 +1,10 @@
+{
+ "choice": "revise",
+ "counties": [
+  "基隆市",
+  "新北市",
+  "桃園市",
+  "臺北市"
+ ],
+ "why": "The main map shows northern Taiwan. It runs from the Taoyuan coast in the west, past a northern cape bulge, to the Sandiao Cape tip in the east, with the main cluster over Taipei. Option D names the right counties (Taoyuan, Taipei, New Taipei, Keelung), but its outlines are too small and shifted, missing the figure's outer coastline to the east and west. Options A, B and C name Taichung or Chiayi, which is wrong. Option G covers the map shape but labels it Chiayi, and its regions spill into the legend."
+}

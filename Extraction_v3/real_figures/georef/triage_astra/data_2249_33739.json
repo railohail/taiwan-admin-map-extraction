@@ -1,0 +1,16 @@
+{
+ "coordinate_grid": false,
+ "coordinate_ticks": false,
+ "frame_bars": false,
+ "coordinate_labels": [],
+ "usable": false,
+ "other_aids": [
+  "Taipei district place names",
+  "Mapped district boundaries and river course",
+  "Scale bar labeled 0, 5, 10 km",
+  "Compass rose with north indicated"
+ ],
+ "note": "No printed coordinates are visible. The outer border is not a graduated coordinate frame; the red rectangle marks the study area.",
+ "image": "data_2249_33739",
+ "control": false
+}

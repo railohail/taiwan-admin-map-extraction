@@ -1,0 +1,16 @@
+{
+ "coordinate_grid": false,
+ "coordinate_ticks": false,
+ "frame_bars": false,
+ "coordinate_labels": [],
+ "usable": false,
+ "other_aids": [
+  "place names (台中市, 台中縣, 苗栗縣, 彰化縣, 南投縣, many township names such as 大甲鎮, 清水鎮, 彰化市, 員林鎮, 豐原市)",
+  "inset locator map of Taiwan with highlighted study area",
+  "administrative boundaries",
+  "coastline"
+ ],
+ "note": "No printed coordinates, ticks, grid or graduated frame are visible. The map could still be located from the township and county names, the administrative boundaries and the Taiwan inset map. There is no scale bar or north arrow.",
+ "image": "data_5107_10357",
+ "control": false
+}

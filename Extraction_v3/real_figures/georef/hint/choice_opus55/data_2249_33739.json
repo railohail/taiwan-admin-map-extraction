@@ -1,0 +1,7 @@
+{
+ "choice": "revise",
+ "counties": [
+  "臺北市"
+ ],
+ "why": "The main map draws only Taipei City's districts (legend: 台北市各區); the white surroundings are blank neighbours. Options A and B include 新北市 and are misaligned. Option C names only 臺北市, but its outline does not follow the printed Taipei boundary. Option E's 臺北市 region fits the map well, but it also labels the blank right side as 新北市. The correct set is 臺北市 alone."
+}

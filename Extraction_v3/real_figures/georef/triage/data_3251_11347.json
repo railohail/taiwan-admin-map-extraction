@@ -1,0 +1,18 @@
+{
+ "coordinate_grid": false,
+ "coordinate_ticks": false,
+ "frame_bars": false,
+ "coordinate_labels": [],
+ "usable": false,
+ "other_aids": [
+  "inset locator map of Taiwan with Nantou County highlighted",
+  "scale bar (0-20 Kilometers)",
+  "north arrow",
+  "place names (埔里盆地, 台中盆地, 八卦台地, 南投丘陵, 雪山山脈, 中央山脈, 玉山山脈, 阿里山山脈, 竹山丘陵)",
+  "river names (烏溪, 濁水溪)",
+  "county boundary shape (南投縣界)"
+ ],
+ "note": "Land-use map of Nantou County, Taiwan with no printed coordinates, grid, or ticks; it could only be georeferenced by matching the county boundary and features.",
+ "image": "data_3251_11347",
+ "control": false
+}

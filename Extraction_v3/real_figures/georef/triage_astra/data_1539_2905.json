@@ -1,0 +1,14 @@
+{
+ "coordinate_grid": false,
+ "coordinate_ticks": false,
+ "frame_bars": false,
+ "coordinate_labels": [],
+ "usable": false,
+ "other_aids": [
+  "Compass rose showing N, E, S, W",
+  "Scale bar labeled Kilometers"
+ ],
+ "note": "No printed coordinates are visible. The concentric circles are not a coordinate grid; numbers belong to the scale bar and percentage legend.",
+ "image": "data_1539_2905",
+ "control": false
+}

@@ -1,0 +1,4 @@
+{
+ "choice": "G",
+ "why": "G correctly identifies 嘉義市 and follows the main map’s full printed outer boundary, including the northern projection and eastern extension. The other overlays either name incorrect counties or fail to align with the map’s edges."
+}

@@ -1,0 +1,15 @@
+{
+ "coordinate_grid": false,
+ "coordinate_ticks": false,
+ "frame_bars": false,
+ "coordinate_labels": [],
+ "usable": false,
+ "other_aids": [
+  "North arrow",
+  "Scale bar labeled 0, 5, 10 km",
+  "Administrative boundary outlines"
+ ],
+ "note": "No printed coordinates are visible. Numbers beside colored points are school codes, not coordinates; the outer border is not a graduated map frame.",
+ "image": "data_1258_15356",
+ "control": false
+}

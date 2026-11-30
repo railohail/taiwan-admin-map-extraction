@@ -1,0 +1,16 @@
+{
+ "coordinate_grid": false,
+ "coordinate_ticks": false,
+ "frame_bars": false,
+ "coordinate_labels": [],
+ "usable": false,
+ "other_aids": [
+  "place names (屏東縣, 台東縣)",
+  "north arrow",
+  "scale bar (0, 10, 20 kilometers)",
+  "coastline and administrative boundaries of southern Taiwan"
+ ],
+ "note": "No coordinate grid, ticks, or coordinate labels are present on the figure. Georeferencing would have to rely on matching the coastline and administrative boundaries of Pingtung and Taitung counties.",
+ "image": "data_1279_14917",
+ "control": false
+}

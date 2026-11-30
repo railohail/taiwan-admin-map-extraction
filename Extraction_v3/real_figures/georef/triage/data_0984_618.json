@@ -1,0 +1,15 @@
+{
+ "coordinate_grid": false,
+ "coordinate_ticks": false,
+ "frame_bars": false,
+ "coordinate_labels": [],
+ "usable": false,
+ "other_aids": [
+  "north arrow",
+  "scale bar (0 5 10 20 30 km)",
+  "elevation shading"
+ ],
+ "note": "Small, low-resolution elevation map of a coastal region with a north arrow and scale bar. No graticule, ticks, or printed coordinate values are visible.",
+ "image": "data_0984_618",
+ "control": false
+}

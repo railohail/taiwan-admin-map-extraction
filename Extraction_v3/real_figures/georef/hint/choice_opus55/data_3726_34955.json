@@ -1,0 +1,8 @@
+{
+ "choice": "revise",
+ "counties": [
+  "新北市",
+  "臺北市"
+ ],
+ "why": "The main map draws New Taipei with Taipei City outlined inside it (the inner boundary around 士林, 中山, 松山 and 古亭). Keelung is left blank as the notch between 萬里 and 汐止. No option names exactly 新北市 and 臺北市: A and B add Keelung, which is not drawn, and C omits Taipei City."
+}

@@ -1,0 +1,16 @@
+{
+ "coordinate_grid": false,
+ "coordinate_ticks": false,
+ "frame_bars": false,
+ "coordinate_labels": [],
+ "usable": false,
+ "other_aids": [
+  "Chinese place names labeling administrative areas",
+  "Inset locator map of Taiwan",
+  "Scale bar labeled 0, 10, 20, 30 km",
+  "Compass rose with N, E, S, W"
+ ],
+ "note": "No printed coordinates are visible. The heavy outer border is not a graduated map frame; interior lines mark administrative boundaries.",
+ "image": "data_6868_31227",
+ "control": false
+}

@@ -1,0 +1,16 @@
+{
+ "coordinate_grid": false,
+ "coordinate_ticks": false,
+ "frame_bars": false,
+ "coordinate_labels": [],
+ "usable": false,
+ "other_aids": [
+  "district names (西屯區, 北屯區, 南屯區, 北區, 西區, 中區, 東區, 南區, 大坑風景區) - Taichung City",
+  "north arrow",
+  "scale bar",
+  "legend"
+ ],
+ "note": "No printed coordinates, graticule, or ticks are present. The map shows the Taichung City districts with standard-score classes for detailed plan areas. Georeferencing would have to rely on the district boundaries and place names.",
+ "image": "data_1448_9709",
+ "control": false
+}

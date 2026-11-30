@@ -1,0 +1,7 @@
+{
+ "choice": "revise",
+ "counties": [
+  "臺北市"
+ ],
+ "why": "The main map highlights the districts of Taipei City (臺北市), while the surrounding New Taipei City is just muted background context. Option B has the right county name (臺北市), but its boundary overlay is scaled far too large and misaligned. Option G includes New Taipei City as a region covering the background. Therefore, none of the options are properly aligned for just Taipei City."
+}

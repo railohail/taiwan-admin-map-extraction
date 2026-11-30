@@ -1,0 +1,4 @@
+{
+ "choice": "B",
+ "why": "The main map shows only Kaohsiung City (高雄市): districts from 那瑪夏, 桃源 and 茂林 down to 林園 and 旗津. Option B names only 高雄市 and has the lowest outline-to-ink distance (4.57 px). Its northern and eastern edges follow the printed boundary well, though its southwestern coastal portion sits somewhat inside the printed coast. Option A also names 臺南市 and is offset. Option E labels the blank area and the inset as 臺南市, which the main map does not draw."
+}

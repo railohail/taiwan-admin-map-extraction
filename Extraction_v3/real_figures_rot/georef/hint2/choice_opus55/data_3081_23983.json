@@ -1,0 +1,5 @@
+{
+ "choice": "B",
+ "counties": [],
+ "why": "The main map shows a single county, Taoyuan, with village-level subdivisions. The scale bar gives a width of about 45 km, which fits Taoyuan alone. A Taipei + New Taipei + Taoyuan extent would be far larger. Options A and F label Taipei and New Taipei as well, which is wrong. Option B is the only one naming the correct county (桃園市), and its outline follows the map's coastline and outer edge reasonably closely. Its alignment is imperfect (about 6.5 px off)."
+}

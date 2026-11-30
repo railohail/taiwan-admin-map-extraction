@@ -1,0 +1,13 @@
+{
+ "choice": "revise",
+ "counties": [
+  "苗栗縣",
+  "臺中市",
+  "彰化縣",
+  "南投縣",
+  "雲林縣",
+  "嘉義縣",
+  "嘉義市"
+ ],
+ "why": "The main map depicts central-western Taiwan, from 苗栗縣 south through 嘉義縣, with 南投縣 inland and 嘉義市 enclosed within 嘉義縣. None of the options names the correct set: 屏東縣 is not shown. E follows much of the outer edge but incorrectly labels the regions."
+}

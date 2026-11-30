@@ -1,0 +1,9 @@
+{
+ "counties": [
+  "新北市",
+  "臺北市",
+  "基隆市"
+ ],
+ "partial": false,
+ "note": "The main map draws the Taipei metropolitan area: New Taipei City (Tamsui, Linkou, Xinzhuang, Banqiao, Tucheng, Xindian, Xizhi, Wanli), Taipei City (Shilin, Zhongshan, Songshan, Wanhua, Guting, Yangmingshan), and the enclosed Keelung City area north of Xizhi. The Keelung identification is inferred from the boundary lines, since Keelung is not labelled. The inset locator map is ignored."
+}

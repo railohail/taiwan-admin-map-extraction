@@ -1,0 +1,10 @@
+{
+ "choice": "revise",
+ "counties": [
+  "基隆市",
+  "新北市",
+  "桃園市",
+  "臺北市"
+ ],
+ "why": "The figure shows the Taipei-Taoyuan-Keelung metropolitan area (excluding southern mountain districts like Wulai and Fuxing), causing full-county shapefile overlays in A-D to misalign, while G mislabels the combined region as Chiayi City."
+}

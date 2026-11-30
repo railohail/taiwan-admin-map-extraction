@@ -1,0 +1,12 @@
+{
+ "counties": [
+  "嘉義市",
+  "嘉義縣",
+  "屏東縣",
+  "臺南市",
+  "臺東縣",
+  "高雄市"
+ ],
+ "partial": false,
+ "note": "The map depicts southern and southeastern Taiwan, including Chiayi County, Chiayi City, Tainan City (shown with pre-2010 county/city borders), Kaohsiung City (shown with pre-2010 county/city borders), Pingtung County, and Taitung County."
+}

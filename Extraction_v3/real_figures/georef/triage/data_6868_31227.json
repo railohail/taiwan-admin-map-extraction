@@ -1,0 +1,16 @@
+{
+ "coordinate_grid": false,
+ "coordinate_ticks": false,
+ "frame_bars": false,
+ "coordinate_labels": [],
+ "usable": false,
+ "other_aids": [
+  "place names (Nantou County townships: 國姓鄉, 埔里鎮, 仁愛鄉, 草屯鎮, 南投市, 中寮鄉, 魚池鄉, 名間鄉, 集集鎮, 水里鄉, 鹿谷鄉, 竹山鎮, 信義鄉)",
+  "inset locator map of Taiwan with 南投縣 labeled",
+  "scale bar (0-30 km)",
+  "north arrow"
+ ],
+ "note": "No printed coordinates; the frame is a plain thick border, not a graduated frame. The figure shows the township boundaries of Nantou County, Taiwan, and could be located from these boundaries and the place names.",
+ "image": "data_6868_31227",
+ "control": false
+}

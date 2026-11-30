@@ -1,0 +1,10 @@
+{
+ "counties": [
+  "基隆市",
+  "新北市",
+  "桃園市",
+  "臺北市"
+ ],
+ "partial": true,
+ "note": "Shows Keelung City, Taipei City, New Taipei City, and Taoyuan City (excluding Fuxing District) at the village/township level."
+}

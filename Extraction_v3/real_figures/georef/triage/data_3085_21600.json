@@ -1,0 +1,15 @@
+{
+ "coordinate_grid": false,
+ "coordinate_ticks": false,
+ "frame_bars": false,
+ "coordinate_labels": [],
+ "usable": false,
+ "other_aids": [
+  "scale bar (0-5-10 Km)",
+  "administrative boundary outline",
+  "legend (Chinese: built-up land change 1995-2006)"
+ ],
+ "note": "Map of built-up land change with no printed coordinates, grid, or ticks; only a scale bar and legend. No place names, inset locator map, or north arrow are shown.",
+ "image": "data_3085_21600",
+ "control": false
+}

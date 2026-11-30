@@ -1,0 +1,16 @@
+{
+ "coordinate_grid": false,
+ "coordinate_ticks": false,
+ "frame_bars": false,
+ "coordinate_labels": [],
+ "usable": false,
+ "other_aids": [
+  "Place names including 基隆市, 基隆港, 大武崙, 七堵, 六堵, 五堵南, 台北市 and 新北市",
+  "Inset locator maps of Taiwan and the Taipei metropolitan area",
+  "Scale bar",
+  "Compass rose / north arrow"
+ ],
+ "note": "No printed coordinate values are visible. The numbers at the bottom right belong to the scale bar, not coordinates; the outer border is not a graduated map frame.",
+ "image": "data_5664_8070",
+ "control": false
+}

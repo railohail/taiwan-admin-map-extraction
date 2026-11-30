@@ -1,0 +1,5 @@
+{
+ "choice": "E",
+ "counties": [],
+ "why": "The main map shows Taoyuan as a single county. Option A has the right county but is misaligned: its magenta outline is shifted and does not follow the printed coastline or the western and southern edges. The detector region in Option E covers the whole drawn county and follows its outer boundary closely."
+}

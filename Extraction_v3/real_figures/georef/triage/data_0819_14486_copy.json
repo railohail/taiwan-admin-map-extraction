@@ -1,0 +1,16 @@
+{
+ "coordinate_grid": false,
+ "coordinate_ticks": false,
+ "frame_bars": false,
+ "coordinate_labels": [],
+ "usable": false,
+ "other_aids": [
+  "north arrow",
+  "partial scale bar (Kilometers)",
+  "legend with title 1987-1997年 門市增長之空間群聚 (township-level units)",
+  "administrative district boundaries"
+ ],
+ "note": "Choropleth map of township districts (likely in Taiwan) with no printed coordinates, grid, or ticks; only a north arrow, a cut-off scale bar, and a legend.",
+ "image": "data_0819_14486_copy",
+ "control": false
+}

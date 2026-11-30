@@ -1,0 +1,11 @@
+{
+ "coordinate_grid": false,
+ "coordinate_ticks": false,
+ "frame_bars": false,
+ "coordinate_labels": [],
+ "usable": false,
+ "other_aids": [],
+ "note": "LISA cluster map of 13 administrative districts with a legend (media_otal: Not Significant, High-High, Low-Low, Low-High, High-Low) only. No graticule, ticks, coordinate labels, place names, scale bar, north arrow or inset locator map. District outlines are the only clue to location.",
+ "image": "data_3932_5154",
+ "control": false
+}

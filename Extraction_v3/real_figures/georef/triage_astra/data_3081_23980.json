@@ -1,0 +1,13 @@
+{
+ "coordinate_grid": false,
+ "coordinate_ticks": false,
+ "frame_bars": false,
+ "coordinate_labels": [],
+ "usable": false,
+ "other_aids": [
+  "Scale bar labeled 0, 5, 10 公里"
+ ],
+ "note": "No printed coordinates are visible. The diagonal hatching denotes a legend category, not a coordinate grid.",
+ "image": "data_3081_23980",
+ "control": false
+}

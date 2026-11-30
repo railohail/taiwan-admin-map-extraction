@@ -1,0 +1,14 @@
+{
+ "coordinate_grid": false,
+ "coordinate_ticks": false,
+ "frame_bars": false,
+ "coordinate_labels": [],
+ "usable": false,
+ "other_aids": [
+  "scale bar",
+  "administrative boundaries"
+ ],
+ "note": "No coordinate grid, frame, ticks, or coordinate labels are present. Only a scale bar (0, 5, 10 Km) and administrative boundaries (northern Taiwan) are shown.",
+ "image": "data_3089_23879",
+ "control": false
+}

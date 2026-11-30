@@ -1,0 +1,14 @@
+{
+ "coordinate_grid": false,
+ "coordinate_ticks": false,
+ "frame_bars": false,
+ "coordinate_labels": [],
+ "usable": false,
+ "other_aids": [
+  "Scale bar at lower left",
+  "North arrow at upper left"
+ ],
+ "note": "No printed coordinate values or coordinate frame are visible. Faint internal boundary lines are not a coordinate grid; scale-bar and legend numbers are not coordinates.",
+ "image": "data_0820_39475_copy_2",
+ "control": false
+}

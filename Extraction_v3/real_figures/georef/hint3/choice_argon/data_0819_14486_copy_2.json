@@ -1,0 +1,10 @@
+{
+ "choice": "revise",
+ "counties": [
+  "基隆市",
+  "新北市",
+  "桃園市",
+  "臺北市"
+ ],
+ "why": "The map shows Taoyuan, New Taipei, Taipei, and Keelung (桃園市、新北市、臺北市、基隆市), with the Taipei Basin districts highlighted in black. Although Option B lists the correct counties, it is severely misaligned (scaled down into the western half of the map), and Option G only segments Taoyuan while mislabelling it as Chiayi City."
+}

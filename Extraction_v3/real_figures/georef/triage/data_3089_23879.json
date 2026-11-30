@@ -1,0 +1,15 @@
+{
+ "coordinate_grid": false,
+ "coordinate_ticks": false,
+ "frame_bars": false,
+ "coordinate_labels": [],
+ "usable": false,
+ "other_aids": [
+  "scale bar (0-5-10 Km)",
+  "administrative boundary shapes (village/district polygons)",
+  "legend in Chinese (與火車站距離, distance to train station)"
+ ],
+ "note": "Choropleth map of administrative units with no graticule, ticks, or printed coordinates; only a scale bar and legend are present, so it cannot be georeferenced from printed coordinates.",
+ "image": "data_3089_23879",
+ "control": false
+}

@@ -1,0 +1,16 @@
+{
+ "coordinate_grid": false,
+ "coordinate_ticks": false,
+ "frame_bars": false,
+ "coordinate_labels": [],
+ "usable": false,
+ "other_aids": [
+  "north arrow",
+  "partial scale bar (Kilometers)",
+  "legend in Chinese (1997年底 門市總數之空間群聚, 統計單元：村里)",
+  "village boundary outlines"
+ ],
+ "note": "Cluster map of a region (likely Taiwan county) by village units; no graticule, ticks, or printed coordinate values are visible.",
+ "image": "data_0819_14486_copy_3",
+ "control": false
+}

@@ -1,0 +1,14 @@
+{
+ "coordinate_grid": false,
+ "coordinate_ticks": false,
+ "frame_bars": false,
+ "coordinate_labels": [],
+ "usable": false,
+ "other_aids": [
+  "North arrow labeled N",
+  "Scale bar at the bottom"
+ ],
+ "note": "No printed coordinate values or coordinate frame are visible.",
+ "image": "data_0984_618",
+ "control": false
+}

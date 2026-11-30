@@ -1,0 +1,5 @@
+{
+ "choice": "A",
+ "counties": [],
+ "why": "The figure shows only Nantou County (南投縣) with its townships. Option A outlines just 南投縣, and its outline sits on the printed outer boundary (0.51 px). B misplaces 南投縣 and wrongly adds 高雄市 and 臺南市. C adds a stray 高雄市 near the scale bar and frame. G's detector regions spill across the whole frame and carry wrong labels."
+}

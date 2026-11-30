@@ -1,0 +1,17 @@
+{
+ "coordinate_grid": false,
+ "coordinate_ticks": false,
+ "frame_bars": false,
+ "coordinate_labels": [],
+ "usable": false,
+ "other_aids": [
+  "place names (Taipei districts)",
+  "scale bar",
+  "north arrow",
+  "district boundaries",
+  "river features"
+ ],
+ "note": "No coordinates are printed on the map; georeferencing would require matching the Taipei City district boundaries or river geometry.",
+ "image": "data_2249_33739",
+ "control": false
+}

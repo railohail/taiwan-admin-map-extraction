@@ -1,0 +1,14 @@
+{
+ "coordinate_grid": false,
+ "coordinate_ticks": false,
+ "frame_bars": false,
+ "coordinate_labels": [],
+ "usable": false,
+ "other_aids": [
+  "scale bar",
+  "boundary outline (Taoyuan, Taiwan)"
+ ],
+ "note": "No coordinate grid, frame, or labels are present; only a scale bar and legend are shown.",
+ "image": "data_3085_21600",
+ "control": false
+}

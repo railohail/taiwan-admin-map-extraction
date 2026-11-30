@@ -1,0 +1,17 @@
+{
+ "coordinate_grid": false,
+ "coordinate_ticks": false,
+ "frame_bars": false,
+ "coordinate_labels": [],
+ "usable": false,
+ "other_aids": [
+  "Place names, including 竹北市, 竹東鎮, 寶山鄉, 竹南鎮, and 臺灣海峽",
+  "Taiwan inset locator map with a highlighted location",
+  "Scale bar labeled 0, 1, 2, 3 km",
+  "North arrow labeled N",
+  "Administrative boundaries and neighborhood names"
+ ],
+ "note": "No printed coordinate values are visible. The outer border is not a graduated coordinate frame; the numbered neighborhood key and scale-bar values are not coordinates.",
+ "image": "data_3354_1192",
+ "control": false
+}

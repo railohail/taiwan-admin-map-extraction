@@ -1,0 +1,4 @@
+{
+ "choice": "A",
+ "why": "The 桃園市 outline in A follows the figure's printed outer boundary: the northwest coastline, the western edge, the southern edge and the eastern edge. The southeastern mountainous area (the Nodata block) sits inside it as expected. B's outline is smaller than the mapped area and cuts through the legend, despite its low distance score. C and D split the area into the wrong counties. F's regions are inconsistent with a single-county map."
+}

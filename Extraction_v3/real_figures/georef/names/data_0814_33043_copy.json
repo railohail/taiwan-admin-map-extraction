@@ -1,0 +1,10 @@
+{
+ "counties": [
+  "桃園市",
+  "新北市",
+  "臺北市",
+  "基隆市"
+ ],
+ "partial": true,
+ "note": "The main map appears to cover northern Taiwan from the Taoyuan coast in the west to the northeast cape (Sandiao area) in the east. The dense central cluster is read as Taipei City, the left cluster as Taoyuan and Zhongli, and the right cluster as Keelung. The mountainous southern parts of Taoyuan (Fuxing) and New Taipei (Wulai) look cut off, based on the map's width-to-height ratio, so the map is likely partial. This reading is an inference from the outline; the map has no labels."
+}

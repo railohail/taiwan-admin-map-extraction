@@ -1,0 +1,10 @@
+{
+ "choice": "revise",
+ "counties": [
+  "基隆市",
+  "新北市",
+  "桃園市",
+  "臺北市"
+ ],
+ "why": "The map shows the Taipei-Keelung-Taoyuan metropolitan area (臺北市, 新北市, 基隆市, 桃園市) at the sub-district/village level, omitting the southern mountain districts of Fuxing (桃園市) and Wulai (新北市). Option B has the correct county names, but because the official shapefile includes those omitted mountain districts, the overlay is severely scaled down and misaligned. Option G is also inaccurately segmented and includes the legend."
+}

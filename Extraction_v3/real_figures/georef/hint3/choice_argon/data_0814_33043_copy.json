@@ -1,0 +1,10 @@
+{
+ "choice": "revise",
+ "counties": [
+  "基隆市",
+  "新北市",
+  "臺北市",
+  "桃園市"
+ ],
+ "why": "The map shows a subset of districts/townships across Taoyuan City, New Taipei City, Taipei City, and Keelung City (omitting southern mountain districts like Fuxing and Wulai). Option B has the correct four counties, but because the figure omits the southern districts, the full-county shapefile alignment is severely scaled and misaligned; Option G has wrong county labels and leaks into the background."
+}

@@ -1,0 +1,14 @@
+{
+ "coordinate_grid": false,
+ "coordinate_ticks": false,
+ "frame_bars": false,
+ "coordinate_labels": [],
+ "usable": false,
+ "other_aids": [
+  "north arrow",
+  "administrative boundary of Taichung City (臺中市行政區界)"
+ ],
+ "note": "No coordinate grid, ticks, frame, or coordinate labels are present. Only the administrative boundaries of Taichung City and a north arrow are shown.",
+ "image": "data_2272_37672",
+ "control": false
+}

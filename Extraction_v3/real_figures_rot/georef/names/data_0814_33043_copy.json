@@ -1,0 +1,10 @@
+{
+ "counties": [
+  "桃園市",
+  "新北市",
+  "臺北市",
+  "基隆市"
+ ],
+ "partial": true,
+ "note": "Main map appears to show northern Taiwan: Taoyuan in the west, Taipei and New Taipei in the centre, and Keelung at the northeast tip. The mountainous southern districts, such as Taoyuan's Fuxing and New Taipei's Wulai, seem to be cut off, so coverage is likely partial."
+}

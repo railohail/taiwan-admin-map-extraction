@@ -1,0 +1,7 @@
+{
+ "choice": "revise",
+ "counties": [
+  "臺東縣"
+ ],
+ "why": "The main map shows a single mountain township in Taitung County. Its villages are labelled 利稻, 霧鹿, 廣原, 崁頂 and 加拿, and its neighbours are 延平鄉, 鹿野鄉 and 池上鄉, so the only county is 臺東縣. Options A, B and C name the wrong counties (高雄市, 臺北市, 新竹市). D names 臺東縣, but its outline runs across the interior of the map instead of along the printed township edge, so it is misaligned. G splits the area into several wrong counties."
+}

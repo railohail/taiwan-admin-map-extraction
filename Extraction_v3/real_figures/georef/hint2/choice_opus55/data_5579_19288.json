@@ -1,0 +1,4 @@
+{
+ "choice": "F",
+ "why": "The main map draws only Taipei City (北投, 士林, 內湖, 南港, 文山 and the other districts); New Taipei is just the blank basemap around it. Option B names 臺北市, but its outline runs well outside the shaded city and is misaligned. Options A and C trace New Taipei's outer boundary, which is not drawn as a mapped unit, and C's Taipei outline is badly misplaced. The detector's Taipei region in F follows the printed city boundary closely, so F is the best match."
+}

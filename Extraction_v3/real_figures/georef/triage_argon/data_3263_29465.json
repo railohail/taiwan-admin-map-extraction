@@ -1,0 +1,16 @@
+{
+ "coordinate_grid": false,
+ "coordinate_ticks": false,
+ "frame_bars": false,
+ "coordinate_labels": [],
+ "usable": false,
+ "other_aids": [
+  "place names (townships of Nantou County in Chinese, e.g., 仁愛鄉, 信義鄉, 埔里鎮, 南投市)",
+  "township boundaries",
+  "scale bar",
+  "north arrow"
+ ],
+ "note": "No coordinate grid, ticks, or labels are present. However, the map shows clear administrative boundaries and names of townships in Nantou County, Taiwan, along with a scale bar and north arrow.",
+ "image": "data_3263_29465",
+ "control": false
+}

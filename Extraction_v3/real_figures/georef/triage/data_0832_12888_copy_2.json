@@ -1,0 +1,16 @@
+{
+ "coordinate_grid": false,
+ "coordinate_ticks": false,
+ "frame_bars": false,
+ "coordinate_labels": [],
+ "usable": false,
+ "other_aids": [
+  "north arrow",
+  "partial scale bar (\"ometers\" text at bottom left)",
+  "district boundaries",
+  "legend in Chinese (1997 convenience store chain coexistence)"
+ ],
+ "note": "Thematic map of a Taiwanese administrative area showing store locations. No graticule, ticks, or printed coordinates are visible. Only a north arrow, a cropped scale bar label and internal boundaries are present.",
+ "image": "data_0832_12888_copy_2",
+ "control": false
+}

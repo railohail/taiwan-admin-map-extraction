@@ -1,0 +1,16 @@
+{
+ "coordinate_grid": false,
+ "coordinate_ticks": false,
+ "frame_bars": false,
+ "coordinate_labels": [],
+ "usable": false,
+ "other_aids": [
+  "Labeled places and stations, including 淡水, 陽明山, 萬里, 林口, 士林, 新莊, 板橋, 土城, 新店, 中山, 松山, 萬華, 古亭, 菜寮, and 汐止",
+  "Inset locator map of Taiwan with a northeastern area highlighted and 宜蘭 labeled",
+  "Scale bar in kilometers",
+  "Compass rose indicating north, east, south, and west"
+ ],
+ "note": "No printed coordinate values are visible. The outer border is plain, not a graduated frame; numbers in the elevation legend and on the scale bar are not coordinates.",
+ "image": "data_3726_34955",
+ "control": false
+}

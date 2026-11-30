@@ -1,0 +1,16 @@
+{
+ "coordinate_grid": false,
+ "coordinate_ticks": false,
+ "frame_bars": false,
+ "coordinate_labels": [],
+ "usable": false,
+ "other_aids": [
+  "place names (Yunlin County townships: 麥寮鄉, 崙背鄉, 二崙鄉, 西螺鎮, 莿桐鄉, 林內鄉, 臺西鄉, 褒忠鄉, 虎尾鎮, 斗六市, 東勢鄉, 土庫鎮, 斗南鎮, 古坑鄉, 四湖鄉, 元長鄉, 大埤鄉, 口湖鄉, 水林鄉, 北港鄉)",
+  "scale bar (0-15 公里)",
+  "north arrow",
+  "township boundaries"
+ ],
+ "note": "Slope classification map of Yunlin County, Taiwan with no printed coordinates; could only be georeferenced via township boundaries and place names.",
+ "image": "data_6928_17773",
+ "control": false
+}

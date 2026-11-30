@@ -1,0 +1,7 @@
+{
+ "choice": "revise",
+ "counties": [
+  "桃園市"
+ ],
+ "why": "The main map is a single municipality: Taoyuan, with its NW coastline and its SE hill area marked as Nodata. B names 桃園市 but its outline cuts across the map interior rather than tracing the outer edge. A, C, D and E name extra counties and their outlines run through the interior. G's single region roughly matches the map extent, but it is labelled with several wrong counties."
+}

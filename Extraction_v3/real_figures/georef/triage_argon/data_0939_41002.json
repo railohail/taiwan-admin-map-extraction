@@ -1,0 +1,17 @@
+{
+ "coordinate_grid": false,
+ "coordinate_ticks": false,
+ "frame_bars": false,
+ "coordinate_labels": [],
+ "usable": false,
+ "other_aids": [
+  "place names",
+  "inset locator map",
+  "scale bar",
+  "north arrow",
+  "administrative boundaries"
+ ],
+ "note": "No coordinate grid, ticks, or labels are printed on the figure. The map can only be georeferenced using the administrative boundaries and place names (Haiduan Township in Taitung, Taiwan).",
+ "image": "data_0939_41002",
+ "control": false
+}

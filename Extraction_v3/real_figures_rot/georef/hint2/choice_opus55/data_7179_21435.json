@@ -1,0 +1,5 @@
+{
+ "choice": "A",
+ "counties": [],
+ "why": "The main map shows only Kaohsiung (old Kaohsiung County plus city), so 高雄市 is the correct county, and both options name it. Neither is clean. Option F's region floods the empty frame and legend area to the east and southwest, so it does not cover the map correctly. Option A uses the right county outline but is loosely fitted (about 20 px from the ink) and does not sit on the printed boundaries. A is chosen as the closer correct-county georeference, but its fit is poor."
+}

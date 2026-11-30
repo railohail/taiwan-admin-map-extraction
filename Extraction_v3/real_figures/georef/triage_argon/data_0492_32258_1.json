@@ -1,0 +1,16 @@
+{
+ "coordinate_grid": false,
+ "coordinate_ticks": false,
+ "frame_bars": false,
+ "coordinate_labels": [],
+ "usable": false,
+ "other_aids": [
+  "inset locator map (Taiwan with central counties highlighted)",
+  "scale bar (0-40 km)",
+  "north arrow",
+  "county/city boundary lines"
+ ],
+ "note": "No coordinate grid, ticks, or coordinate labels are printed on the figure.",
+ "image": "data_0492_32258_1",
+ "control": false
+}

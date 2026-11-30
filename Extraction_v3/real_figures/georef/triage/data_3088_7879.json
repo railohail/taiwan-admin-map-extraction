@@ -1,0 +1,14 @@
+{
+ "coordinate_grid": false,
+ "coordinate_ticks": false,
+ "frame_bars": false,
+ "coordinate_labels": [],
+ "usable": false,
+ "other_aids": [
+  "scale bar (0-5-10 Km)",
+  "administrative boundary shapes"
+ ],
+ "note": "Choropleth map of local regression results (industrial land use ratio) with no printed coordinates, grid, or ticks. There are no place names, no inset locator map, and no north arrow.",
+ "image": "data_3088_7879",
+ "control": false
+}

@@ -1,0 +1,5 @@
+{
+ "choice": "A",
+ "counties": [],
+ "why": "The main map shows 三灣鄉 and part of 南庄鄉 (Miaoli County), so the only county drawn is 苗栗縣. Option A names only 苗栗縣, and its outline follows the shaded area's printed boundary closely (2.9 px) along the north, west and south edges. Its eastern edge cuts inside the 南庄 portion, which is acceptable for a county-level match. Options B through E name counties that are wrong for this area. The detector's regions in G carry incorrect labels."
+}

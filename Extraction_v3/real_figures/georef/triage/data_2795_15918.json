@@ -1,0 +1,16 @@
+{
+ "coordinate_grid": false,
+ "coordinate_ticks": false,
+ "frame_bars": false,
+ "coordinate_labels": [],
+ "usable": false,
+ "other_aids": [
+  "place names (Taipei County townships: 台北市, 汐止市, 新店市, 淡水鎮, 三峽鎮, 烏來鄉, etc.)",
+  "scale bar (0-25 Km)",
+  "north arrow",
+  "legend"
+ ],
+ "note": "Administrative boundary map of Taipei County/City with no printed coordinates; locatable only via township names and boundary shapes.",
+ "image": "data_2795_15918",
+ "control": false
+}

@@ -1,0 +1,16 @@
+{
+ "coordinate_grid": false,
+ "coordinate_ticks": false,
+ "frame_bars": false,
+ "coordinate_labels": [],
+ "usable": false,
+ "other_aids": [
+  "north arrow",
+  "scale bar (0-20 kilometers)",
+  "administrative district boundaries",
+  "legend in Chinese (2017 store coexistence types)"
+ ],
+ "note": "No printed coordinates appear anywhere on the figure. It is a thematic map of a Taiwan region, likely Taoyuan or the Taipei area, with a north arrow, a scale bar and district boundaries only.",
+ "image": "data_0833_20839",
+ "control": false
+}

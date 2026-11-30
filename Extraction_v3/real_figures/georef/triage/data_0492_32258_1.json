@@ -1,0 +1,16 @@
+{
+ "coordinate_grid": false,
+ "coordinate_ticks": false,
+ "frame_bars": false,
+ "coordinate_labels": [],
+ "usable": false,
+ "other_aids": [
+  "inset locator map of Taiwan",
+  "scale bar (0-40 公里)",
+  "north arrow",
+  "county boundaries"
+ ],
+ "note": "Map of central-western Taiwan (panel b) showing occurrence frequency classes. No coordinate grid, ticks, or labels are printed. Location is identifiable only from the inset locator map and the county outlines.",
+ "image": "data_0492_32258_1",
+ "control": false
+}

@@ -1,0 +1,16 @@
+{
+ "coordinate_grid": false,
+ "coordinate_ticks": false,
+ "frame_bars": false,
+ "coordinate_labels": [],
+ "usable": false,
+ "other_aids": [
+  "north arrow",
+  "scale bar (meters, partially cut off)",
+  "legend (2007年底通路並存型態)",
+  "district boundaries"
+ ],
+ "note": "No printed coordinates are visible, so the map cannot be georeferenced from coordinates. It shows convenience store coexistence patterns (統一, 全家, 萊爾富, 來來) in a Taiwanese administrative area. Only a north arrow, a truncated scale bar and a legend are present.",
+ "image": "data_0832_12888_copy_3",
+ "control": false
+}

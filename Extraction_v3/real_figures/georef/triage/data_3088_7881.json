@@ -1,0 +1,14 @@
+{
+ "coordinate_grid": false,
+ "coordinate_ticks": false,
+ "frame_bars": false,
+ "coordinate_labels": [],
+ "usable": false,
+ "other_aids": [
+  "scale bar (0-5-10 Km)",
+  "administrative boundary shapes"
+ ],
+ "note": "Choropleth map of a region (likely Tainan, Taiwan) showing tertiary-industry employment growth classes. No graticule, ticks, or printed coordinates; the only numbers belong to the legend and scale bar.",
+ "image": "data_3088_7881",
+ "control": false
+}

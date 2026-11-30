@@ -1,0 +1,5 @@
+{
+ "choice": "E",
+ "counties": [],
+ "why": "The main map shows one county with a west coast and a narrowing arm to the northeast, which matches 雲林縣. Option A names the right county, but its outline is too small and does not follow the printed coastline or outer edges. Option B names 臺南市, which is wrong, and is also misaligned. The detector's region in E covers the whole map shape correctly."
+}

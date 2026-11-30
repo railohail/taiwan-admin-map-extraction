@@ -1,0 +1,7 @@
+{
+ "choice": "revise",
+ "counties": [
+  "臺北市"
+ ],
+ "why": "The main map draws only Taipei City and its 12 districts (北投, 士林, 內湖, 南港, 文山, 大安, etc.). The surrounding New Taipei area is just an unoutlined basemap neighbour. Options A and B are misaligned: their outlines do not follow the printed Taipei boundary. A and E also include 新北市, and B names only 新北市. E's Taipei outline fits the printed boundary well, but no option names only 臺北市."
+}

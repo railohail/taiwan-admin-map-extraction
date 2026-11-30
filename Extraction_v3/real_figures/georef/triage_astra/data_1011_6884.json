@@ -1,0 +1,18 @@
+{
+ "coordinate_grid": false,
+ "coordinate_ticks": false,
+ "frame_bars": false,
+ "coordinate_labels": [],
+ "usable": false,
+ "other_aids": [
+  "Place names: 新北市, 新竹縣, 宜蘭縣",
+  "Inset locator map",
+  "Scale bar labeled Kilometers",
+  "Compass rose with N, E, S, W",
+  "County/city boundaries",
+  "Legend identifies 石門水庫集水區"
+ ],
+ "note": "No printed coordinate values are visible. The numbered scale bar is not a coordinate axis, and the map border is not a graduated frame.",
+ "image": "data_1011_6884",
+ "control": false
+}

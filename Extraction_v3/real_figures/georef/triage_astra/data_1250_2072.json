@@ -1,0 +1,14 @@
+{
+ "coordinate_grid": false,
+ "coordinate_ticks": false,
+ "frame_bars": false,
+ "coordinate_labels": [],
+ "usable": false,
+ "other_aids": [
+  "Scale bar labeled 0, 5, 10 km",
+  "North arrow"
+ ],
+ "note": "No printed coordinates are visible. The dates and population-growth legend values are not coordinates; the map cannot be georeferenced from printed coordinates.",
+ "image": "data_1250_2072",
+ "control": false
+}

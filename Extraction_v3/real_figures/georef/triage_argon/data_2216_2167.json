@@ -1,0 +1,16 @@
+{
+ "coordinate_grid": false,
+ "coordinate_ticks": false,
+ "frame_bars": false,
+ "coordinate_labels": [],
+ "usable": false,
+ "other_aids": [
+  "place names (三灣鄉, 南庄鄉, 頭份鎮, 新竹縣, 峨眉鄉, 造橋鄉, 頭屋鄉, 獅潭鄉, and village names)",
+  "administrative boundaries (county, township, village)",
+  "road network with highway numbers (Provincial Highway 3, County Route 124, township roads)",
+  "scale bar (0 to 2 km)"
+ ],
+ "note": "No coordinates, grid, or tick marks are present on the map.",
+ "image": "data_2216_2167",
+ "control": false
+}

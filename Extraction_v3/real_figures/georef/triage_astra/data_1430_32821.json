@@ -1,0 +1,15 @@
+{
+ "coordinate_grid": false,
+ "coordinate_ticks": false,
+ "frame_bars": false,
+ "coordinate_labels": [],
+ "usable": false,
+ "other_aids": [
+  "Compass rose labeled N, E, S, W",
+  "Legend references 士林區 and 台北市",
+  "Road network and administrative boundaries"
+ ],
+ "note": "No printed coordinate values are visible. The background has regularly spaced dots, but no coordinate grid lines. Legend numbers are data classes, not coordinates.",
+ "image": "data_1430_32821",
+ "control": false
+}

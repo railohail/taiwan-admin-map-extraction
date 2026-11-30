@@ -1,0 +1,15 @@
+{
+ "coordinate_grid": false,
+ "coordinate_ticks": false,
+ "frame_bars": false,
+ "coordinate_labels": [],
+ "usable": false,
+ "other_aids": [
+  "scale bar",
+  "place names",
+  "administrative boundaries"
+ ],
+ "note": "Map of urban planning and industrial areas in northern Taoyuan, Taiwan. No coordinate system or frame is shown, only a 0-10 Km scale bar and administrative district boundaries with Chinese labels.",
+ "image": "data_3081_23981",
+ "control": false
+}

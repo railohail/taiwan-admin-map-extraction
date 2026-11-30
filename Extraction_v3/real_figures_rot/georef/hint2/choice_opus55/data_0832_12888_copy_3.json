@@ -1,0 +1,9 @@
+{
+ "choice": "revise",
+ "counties": [
+  "新北市",
+  "臺北市",
+  "基隆市"
+ ],
+ "why": "From the outline, the main map appears to be the greater Taipei area. The west tip matches the Linkou coast, the southwest edge runs along the Taoyuan border, the north-central bump matches Yangmingshan/Jinshan, the northeast lobe matches Keelung, and the dense central cluster fits the Taipei basin. The legend probably covers the southeastern hills. Options A–E name Yunlin, Chiayi, Tainan, Taichung or Taoyuan, and their outlines cover only part of the figure. Option F covers the map shape but is labelled with the wrong counties."
+}

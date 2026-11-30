@@ -1,0 +1,17 @@
+{
+ "coordinate_grid": false,
+ "coordinate_ticks": false,
+ "frame_bars": false,
+ "coordinate_labels": [],
+ "usable": false,
+ "other_aids": [
+  "district names of Taoyuan City (大園區, 蘆竹區, 龜山區, 觀音區, 中壢區, 桃園區, 新屋區, 八德區, 楊梅區, 平鎮區, 大溪區, 龍潭區, 復興區)",
+  "inset locator map of Taiwan with red box",
+  "scale bar (0-40 Km)",
+  "north arrow",
+  "legend (桃園區界圖)"
+ ],
+ "note": "Map of Taoyuan City districts, Taiwan, with no printed coordinates; it could only be located from the district boundaries, place names and the inset map.",
+ "image": "data_3127_41055",
+ "control": false
+}

@@ -1,0 +1,16 @@
+{
+ "coordinate_grid": false,
+ "coordinate_ticks": false,
+ "frame_bars": false,
+ "coordinate_labels": [],
+ "usable": false,
+ "other_aids": [
+  "place name in title (高屏地區 / Kaohsiung-Pingtung area)",
+  "administrative boundaries",
+  "scale bar",
+  "north arrow"
+ ],
+ "note": "The map contains no coordinate grid, tick marks, or coordinate labels. It can only be georeferenced by matching the township administrative boundaries of the Kaohsiung-Pingtung region in Taiwan.",
+ "image": "data_2000_22273",
+ "control": false
+}

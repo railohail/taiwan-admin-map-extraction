@@ -1,0 +1,15 @@
+{
+ "coordinate_grid": false,
+ "coordinate_ticks": false,
+ "frame_bars": false,
+ "coordinate_labels": [],
+ "usable": false,
+ "other_aids": [
+  "Chinese district place names, including 桃源區, 茂林區, 甲仙區, 美濃區, and 林園區",
+  "Inset locator map at upper left",
+  "Compass rose in inset"
+ ],
+ "note": "No coordinate values, graticule, or graduated coordinate frame are visible. The outer border is a plain line, not coordinate ticks or alternating frame bars.",
+ "image": "data_6794_37735",
+ "control": false
+}

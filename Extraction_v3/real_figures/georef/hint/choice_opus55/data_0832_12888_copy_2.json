@@ -1,0 +1,9 @@
+{
+ "choice": "revise",
+ "counties": [
+  "新北市",
+  "臺北市",
+  "基隆市"
+ ],
+ "why": "Option A's Tainan outline and option B's Yunlin outline both fail to follow the figure's printed coast and outer edge. Option E's second region is just the legend box. The main map's silhouette instead looks like greater Taipei: a pointed southwest tip, a northern peak at the north cape, and a northeast extension past Keelung. The dense black urban cluster in the centre fits Taipei City. So the drawn counties are most likely New Taipei, Taipei and Keelung. Keelung is the least certain, included because it would sit inside this continuous silhouette."
+}

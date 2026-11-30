@@ -1,0 +1,5 @@
+{
+ "choice": "C",
+ "counties": [],
+ "why": "The main map shows only Taichung City (臺中市), matching the legend '臺中市行政區界'. Option C names just 臺中市, and its outline sits on the printed outer boundary (0.25 px). Options A, B and D add counties that are not drawn (臺南市, 南投縣), and B and D are misaligned. Option E wrongly labels part of the area as 臺南市."
+}

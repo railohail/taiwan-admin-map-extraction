@@ -1,0 +1,4 @@
+{
+ "choice": "D",
+ "why": "The main map is a single area: present-day Tainan (former Tainan County plus Tainan City). Option D's 臺南市 outline follows the printed coastline and outer edges closely (1.29 px). Option A splits the map into Chiayi and Tainan. Option C adds Chiayi and Kaohsiung. Both are misaligned. Option B names the wrong counties (Taoyuan, Hsinchu, Miaoli). Option F's detector regions spill into empty space beyond the map."
+}

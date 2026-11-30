@@ -1,0 +1,17 @@
+{
+ "coordinate_grid": false,
+ "coordinate_ticks": false,
+ "frame_bars": false,
+ "coordinate_labels": [],
+ "usable": false,
+ "other_aids": [
+  "scale bar (0-5-10 km)",
+  "north arrow",
+  "administrative district boundaries",
+  "title year 1970年",
+  "legend (population classes, school establishment)"
+ ],
+ "note": "Choropleth map of township populations in 1970 with school locations. No coordinate grid, ticks, or printed coordinate values, and no place names are labeled. It cannot be georeferenced from printed coordinates. The district outlines, likely a Taiwan county, could be matched to a reference map.",
+ "image": "data_1250_2066",
+ "control": false
+}

@@ -1,0 +1,13 @@
+{
+ "coordinate_grid": false,
+ "coordinate_ticks": false,
+ "frame_bars": false,
+ "coordinate_labels": [],
+ "usable": false,
+ "other_aids": [
+  "scale bar"
+ ],
+ "note": "Map shows administrative boundaries with black point clusters. It has no grid, ticks or printed coordinates, and no place names. The only aid is a partial scale bar labeled 0 and 5.",
+ "image": "data_0814_33043_copy",
+ "control": false
+}

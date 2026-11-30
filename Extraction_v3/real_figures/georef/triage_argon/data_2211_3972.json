@@ -1,0 +1,15 @@
+{
+ "coordinate_grid": false,
+ "coordinate_ticks": false,
+ "frame_bars": false,
+ "coordinate_labels": [],
+ "usable": false,
+ "other_aids": [
+  "place names (新屋區, 觀音區, 大園區, 蘆竹區, 桃園國際機場, etc.)",
+  "scale bar (0-10公里)",
+  "inset locator map of Taoyuan City"
+ ],
+ "note": "The map contains administrative boundaries, rivers, industrial zones, an inset map, and a scale bar, but no coordinate grid, ticks, or coordinate labels.",
+ "image": "data_2211_3972",
+ "control": false
+}

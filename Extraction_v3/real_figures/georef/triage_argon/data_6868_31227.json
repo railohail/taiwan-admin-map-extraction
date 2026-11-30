@@ -1,0 +1,16 @@
+{
+ "coordinate_grid": false,
+ "coordinate_ticks": false,
+ "frame_bars": false,
+ "coordinate_labels": [],
+ "usable": false,
+ "other_aids": [
+  "inset locator map (Taiwan with Nantou County)",
+  "place names (townships of Nantou County: 仁愛鄉, 信義鄉, 埔里鎮, 南投市, 竹山鎮, etc.)",
+  "scale bar (0-30 km)",
+  "north arrow / compass rose"
+ ],
+ "note": "No coordinates, grid, or tick marks are present; only administrative boundaries, township labels, a scale bar, a compass rose, and an inset map are shown.",
+ "image": "data_6868_31227",
+ "control": false
+}

@@ -1,0 +1,10 @@
+{
+ "choice": "revise",
+ "counties": [
+  "宜蘭縣",
+  "新北市",
+  "新竹縣",
+  "桃園市"
+ ],
+ "why": "The figure shows the Shihmen Reservoir catchment area (spanning parts of Taoyuan City, Hsinchu County, Yilan County, and New Taipei City) at a sub-county scale. Options A-F incorrectly fit entire county outlines to the catchment boundary at the wrong scale, and Option G mislabels the segmented regions."
+}

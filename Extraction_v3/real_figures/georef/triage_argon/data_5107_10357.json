@@ -1,0 +1,14 @@
+{
+ "coordinate_grid": false,
+ "coordinate_ticks": false,
+ "frame_bars": false,
+ "coordinate_labels": [],
+ "usable": false,
+ "other_aids": [
+  "inset locator map",
+  "place names (Chinese administrative divisions of central Taiwan: 苗栗縣, 台中縣, 台中市, 彰化縣, 南投縣, etc.)"
+ ],
+ "note": "No coordinate grid, ticks, or labels are present. The map can only be georeferenced using the administrative boundary polygons and coastline of central Taiwan.",
+ "image": "data_5107_10357",
+ "control": false
+}

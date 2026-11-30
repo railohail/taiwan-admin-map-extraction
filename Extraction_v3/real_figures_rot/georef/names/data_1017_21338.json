@@ -1,0 +1,8 @@
+{
+ "counties": [
+  "桃園市",
+  "新竹縣"
+ ],
+ "partial": true,
+ "note": "The main map shows the Shimen Reservoir catchment, mainly Taoyuan (Fuxing/Daxi area). The southern part is assumed to extend into Hsinchu County's Jianshi area, but that county's label is placed outside the study area, so including 新竹縣 is uncertain. 新竹縣, 新北市 and 宜蘭縣 are labelled as surrounding blank neighbours. Only parts of the counties are drawn."
+}

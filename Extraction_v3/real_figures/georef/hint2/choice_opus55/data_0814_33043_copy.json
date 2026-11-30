@@ -1,0 +1,5 @@
+{
+ "choice": "B",
+ "counties": [],
+ "why": "Option B names a plausible set for northern Taiwan: Taoyuan, Taipei, New Taipei and Keelung, with a dense urban cluster at Taipei. It also has the lowest outline-to-ink distance (4.69 px). Its alignment is imperfect: the printed map extends further west and east than the magenta outlines, so the figure may include neighbouring areas or the fit is off in scale. Options A, C and D wrongly include Chiayi County or omit counties and fit worse. F is one undivided blob with the wrong labels, so it is not usable."
+}

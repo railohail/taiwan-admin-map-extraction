@@ -1,0 +1,14 @@
+{
+ "coordinate_grid": false,
+ "coordinate_ticks": false,
+ "frame_bars": false,
+ "coordinate_labels": [],
+ "usable": false,
+ "other_aids": [
+  "scale bar (0-5-10 Km)",
+  "administrative boundary polygons"
+ ],
+ "note": "Choropleth map of Local R^2 values with a legend and a scale bar. No graticule, ticks, or printed coordinates. No place names, north arrow, or inset locator map.",
+ "image": "data_3086_30567",
+ "control": false
+}

@@ -1,0 +1,7 @@
+{
+ "choice": "revise",
+ "counties": [
+  "臺中市"
+ ],
+ "why": "The main map’s elongated outline and narrow eastern extension match 臺中市. The 新北市 and 臺南市 overlays miss substantial outer edges; E follows the silhouette but labels it as the wrong county."
+}

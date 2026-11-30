@@ -1,0 +1,18 @@
+{
+ "coordinate_grid": false,
+ "coordinate_ticks": false,
+ "frame_bars": false,
+ "coordinate_labels": [],
+ "usable": false,
+ "other_aids": [
+  "inset locator map of Taiwan (臺灣) with study area highlighted",
+  "north arrow",
+  "scale bar (0-5-10 Kilometers)",
+  "place names: 卓溪鄉, 池上鄉, 延平鄉, 鹿野鄉, 利稻村, 霧鹿村, 廣原村, 海端村, 崁頂村, 加拿村",
+  "village/settlement labels: 新武, 崁頂, 山平, 中石, 錦屏, 大埔",
+  "village boundary lines"
+ ],
+ "note": "Map of Haiduan Township, Taitung, Taiwan showing landslide susceptibility before 2005. No coordinate grid, ticks, or printed coordinate values are present, so the figure cannot be georeferenced from printed coordinates. Location can only be inferred from place names and the inset map.",
+ "image": "data_0939_41002",
+ "control": false
+}

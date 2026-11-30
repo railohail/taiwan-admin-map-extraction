@@ -1,0 +1,13 @@
+{
+ "coordinate_grid": false,
+ "coordinate_ticks": false,
+ "frame_bars": false,
+ "coordinate_labels": [],
+ "usable": false,
+ "other_aids": [
+  "scale bar"
+ ],
+ "note": "The map has no coordinate grid, ticks, frame, or coordinate labels. It only has a legend and a scale bar (0, 5, 10 km). The boundary outline appears to be a county/city in Taiwan (likely Taoyuan), which could be georeferenced by matching the boundary polygon, not from printed coordinates.",
+ "image": "data_3081_23980",
+ "control": false
+}

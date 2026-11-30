@@ -1,0 +1,15 @@
+{
+ "coordinate_grid": false,
+ "coordinate_ticks": false,
+ "frame_bars": false,
+ "coordinate_labels": [],
+ "usable": false,
+ "other_aids": [
+  "north arrow",
+  "scale bar",
+  "place names (桃園市範圍 - Taoyuan City boundary)"
+ ],
+ "note": "No coordinate grid, ticks, or labels are present. The map can only be georeferenced using the administrative boundary of Taoyuan City.",
+ "image": "data_3133_1315",
+ "control": false
+}

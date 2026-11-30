@@ -1,0 +1,13 @@
+{
+ "coordinate_grid": false,
+ "coordinate_ticks": false,
+ "frame_bars": false,
+ "coordinate_labels": [],
+ "usable": false,
+ "other_aids": [
+  "Partially visible scale bar labeled 0 and 5"
+ ],
+ "note": "No printed coordinates are visible. The numbers 0 and 5 belong to the scale bar, not coordinate axes.",
+ "image": "data_0814_33043",
+ "control": false
+}

@@ -1,0 +1,10 @@
+{
+ "counties": [
+  "基隆市",
+  "新北市",
+  "桃園市",
+  "臺北市"
+ ],
+ "partial": false,
+ "note": "The map depicts the Northern Taiwan region comprising Keelung City, Taipei City, New Taipei City, and Taoyuan City."
+}

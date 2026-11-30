@@ -1,0 +1,8 @@
+{
+ "counties": [
+  "新北市",
+  "臺北市"
+ ],
+ "partial": false,
+ "note": "The main map shows all townships of the former 臺北縣 (now 新北市), including 林口, 淡水, 三芝, 石門, 汐止, 新店, 烏來, 三峽 and 鶯歌. 臺北市 is drawn as the shaded regional center. 基隆市 is not drawn as a unit; it appears only as an enclosed gap in the northeast."
+}

@@ -1,0 +1,17 @@
+{
+ "coordinate_grid": false,
+ "coordinate_ticks": false,
+ "frame_bars": false,
+ "coordinate_labels": [],
+ "usable": false,
+ "other_aids": [
+  "north arrow",
+  "scale bar",
+  "inset locator map",
+  "place names (新北市, 新竹縣, 宜蘭縣, 石門水庫集水區)",
+  "administrative boundaries"
+ ],
+ "note": "No coordinate grid, ticks, or labels are printed on the figure. The map shows the Shihmen Reservoir watershed in northern Taiwan and can be located via administrative boundaries, place names, and the inset map.",
+ "image": "data_1011_6884",
+ "control": false
+}

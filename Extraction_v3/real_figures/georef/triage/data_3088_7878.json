@@ -1,0 +1,15 @@
+{
+ "coordinate_grid": false,
+ "coordinate_ticks": false,
+ "frame_bars": false,
+ "coordinate_labels": [],
+ "usable": false,
+ "other_aids": [
+  "scale bar (0-5-10 Km)",
+  "legend with Chinese text (secondary industry employee growth)",
+  "administrative boundary outlines (village/district level)"
+ ],
+ "note": "Choropleth map of administrative units with a legend and scale bar only. No coordinate grid, tick marks, or coordinate labels are visible. No place names or north arrow appear on the map, so it cannot be georeferenced from printed coordinates.",
+ "image": "data_3088_7878",
+ "control": false
+}

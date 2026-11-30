@@ -1,0 +1,16 @@
+{
+ "coordinate_grid": false,
+ "coordinate_ticks": false,
+ "frame_bars": false,
+ "coordinate_labels": [],
+ "usable": false,
+ "other_aids": [
+  "Chinese place names, including 台北市, 淡水鎮, 三芝鄉, 石門鄉, 新店市, and 烏來鄉",
+  "Administrative boundaries and coastline",
+  "Scale bar labeled 0–25 Km",
+  "North arrow labeled N"
+ ],
+ "note": "No printed coordinates or coordinate frame are visible. The alternating black-and-white bar is a distance scale, not a graduated map frame.",
+ "image": "data_2795_15918",
+ "control": false
+}

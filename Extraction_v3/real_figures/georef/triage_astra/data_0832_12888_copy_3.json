@@ -1,0 +1,14 @@
+{
+ "coordinate_grid": false,
+ "coordinate_ticks": false,
+ "frame_bars": false,
+ "coordinate_labels": [],
+ "usable": false,
+ "other_aids": [
+  "North arrow",
+  "Scale bar at bottom left"
+ ],
+ "note": "No printed coordinate values, coordinate ticks, or graticule are visible. The scale bar is partially clipped.",
+ "image": "data_0832_12888_copy_3",
+ "control": false
+}
