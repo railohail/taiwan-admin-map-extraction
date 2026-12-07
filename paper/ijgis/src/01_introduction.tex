@@ -65,7 +65,11 @@ pipeline, including where it fails. Its contributions are:
   drawing, county IoU falls from $0.74$ to $0.43$. The same counties are
   recovered when drawn alone ($0.62$) and lost when drawn together ($0.08$):
   the failure is one of composition, and it prescribes what generated training
-  data should add. On the one question a classifier can also answer, which
+  data should add. Adding it, as connected groups of townships and counties
+  rendered from the shapefile, raises county IoU by $0.18$ and township IoU by
+  $0.14$ against an equal-steps control on maps, and by $0.10$ and $0.15$ on
+  the figures that did not inform the generator's design
+  (Section~\ref{sec:res:compose}). On the one question a classifier can also answer, which
   county a map is mainly about, our pipeline is correct on $53\%$ of these
   figures and a reimplementation of \citet{hu2022enriching} on $26\%$
   (Section~\ref{sec:res:real}).

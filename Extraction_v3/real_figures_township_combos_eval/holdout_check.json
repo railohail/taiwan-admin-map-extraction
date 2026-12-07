@@ -1,0 +1,282 @@
+{
+ "all 80": {
+  "figures": 80,
+  "sources": 57,
+  "strata": {
+   "1": 45,
+   "2-3": 19,
+   "4+": 16
+  },
+  "det_cty_iou": {
+   "previous": 0.431,
+   "maps_only": 0.435,
+   "maps_shapes": 0.616,
+   "diff": 0.181,
+   "ci": [
+    0.109,
+    0.255
+   ]
+  },
+  "det_twn_iou": {
+   "previous": 0.307,
+   "maps_only": 0.292,
+   "maps_shapes": 0.435,
+   "diff": 0.143,
+   "ci": [
+    0.086,
+    0.2
+   ]
+  },
+  "det_cty_fp": {
+   "previous": 1.55,
+   "maps_only": 1.6,
+   "maps_shapes": 1.112,
+   "diff": -0.488,
+   "ci": [
+    -0.888,
+    -0.068
+   ]
+  },
+  "det_top1": {
+   "previous": 0.475,
+   "maps_only": 0.45,
+   "maps_shapes": 0.725,
+   "diff": 0.275,
+   "ci": [
+    0.111,
+    0.43
+   ]
+  },
+  "cty_iou_1": {
+   "diff": 0.144,
+   "ci": [
+    0.054,
+    0.25
+   ]
+  },
+  "cty_iou_2-3": {
+   "diff": 0.207,
+   "ci": [
+    0.09,
+    0.33
+   ]
+  },
+  "cty_iou_4+": {
+   "diff": 0.255,
+   "ci": [
+    0.079,
+    0.376
+   ]
+  }
+ },
+ "drop T1": {
+  "figures": 58,
+  "sources": 47,
+  "strata": {
+   "1": 35,
+   "2-3": 12,
+   "4+": 11
+  },
+  "det_cty_iou": {
+   "previous": 0.491,
+   "maps_only": 0.5,
+   "maps_shapes": 0.616,
+   "diff": 0.116,
+   "ci": [
+    0.057,
+    0.185
+   ]
+  },
+  "det_twn_iou": {
+   "previous": 0.352,
+   "maps_only": 0.339,
+   "maps_shapes": 0.486,
+   "diff": 0.146,
+   "ci": [
+    0.093,
+    0.209
+   ]
+  },
+  "det_cty_fp": {
+   "previous": 1.397,
+   "maps_only": 1.328,
+   "maps_shapes": 0.983,
+   "diff": -0.345,
+   "ci": [
+    -0.672,
+    0.0
+   ]
+  },
+  "det_top1": {
+   "previous": 0.586,
+   "maps_only": 0.552,
+   "maps_shapes": 0.672,
+   "diff": 0.121,
+   "ci": [
+    -0.016,
+    0.262
+   ]
+  },
+  "cty_iou_1": {
+   "diff": 0.09,
+   "ci": [
+    0.027,
+    0.177
+   ]
+  },
+  "cty_iou_2-3": {
+   "diff": 0.149,
+   "ci": [
+    0.018,
+    0.319
+   ]
+  },
+  "cty_iou_4+": {
+   "diff": 0.163,
+   "ci": [
+    0.019,
+    0.308
+   ]
+  }
+ },
+ "drop T1+T2": {
+  "figures": 49,
+  "sources": 41,
+  "strata": {
+   "1": 27,
+   "2-3": 11,
+   "4+": 11
+  },
+  "det_cty_iou": {
+   "previous": 0.471,
+   "maps_only": 0.486,
+   "maps_shapes": 0.596,
+   "diff": 0.11,
+   "ci": [
+    0.048,
+    0.181
+   ]
+  },
+  "det_twn_iou": {
+   "previous": 0.354,
+   "maps_only": 0.339,
+   "maps_shapes": 0.492,
+   "diff": 0.153,
+   "ci": [
+    0.094,
+    0.219
+   ]
+  },
+  "det_cty_fp": {
+   "previous": 1.347,
+   "maps_only": 1.306,
+   "maps_shapes": 1.041,
+   "diff": -0.265,
+   "ci": [
+    -0.622,
+    0.085
+   ]
+  },
+  "det_top1": {
+   "previous": 0.571,
+   "maps_only": 0.551,
+   "maps_shapes": 0.633,
+   "diff": 0.082,
+   "ci": [
+    -0.064,
+    0.24
+   ]
+  },
+  "cty_iou_1": {
+   "diff": 0.077,
+   "ci": [
+    0.019,
+    0.152
+   ]
+  },
+  "cty_iou_2-3": {
+   "diff": 0.138,
+   "ci": [
+    0.005,
+    0.32
+   ]
+  },
+  "cty_iou_4+": {
+   "diff": 0.163,
+   "ci": [
+    0.019,
+    0.312
+   ]
+  }
+ },
+ "drop T1+T2+T3": {
+  "figures": 44,
+  "sources": 39,
+  "strata": {
+   "1": 27,
+   "2-3": 10,
+   "4+": 7
+  },
+  "det_cty_iou": {
+   "previous": 0.523,
+   "maps_only": 0.536,
+   "maps_shapes": 0.631,
+   "diff": 0.095,
+   "ci": [
+    0.042,
+    0.156
+   ]
+  },
+  "det_twn_iou": {
+   "previous": 0.394,
+   "maps_only": 0.378,
+   "maps_shapes": 0.525,
+   "diff": 0.147,
+   "ci": [
+    0.089,
+    0.216
+   ]
+  },
+  "det_cty_fp": {
+   "previous": 1.25,
+   "maps_only": 1.25,
+   "maps_shapes": 1.068,
+   "diff": -0.182,
+   "ci": [
+    -0.537,
+    0.146
+   ]
+  },
+  "det_top1": {
+   "previous": 0.636,
+   "maps_only": 0.614,
+   "maps_shapes": 0.636,
+   "diff": 0.023,
+   "ci": [
+    -0.091,
+    0.146
+   ]
+  },
+  "cty_iou_1": {
+   "diff": 0.077,
+   "ci": [
+    0.019,
+    0.154
+   ]
+  },
+  "cty_iou_2-3": {
+   "diff": 0.102,
+   "ci": [
+    -0.023,
+    0.282
+   ]
+  },
+  "cty_iou_4+": {
+   "diff": 0.156,
+   "ci": [
+    0.02,
+    0.285
+   ]
+  }
+ }
+}

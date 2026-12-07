@@ -57,3 +57,6 @@ Extraction_v3/real_figures*/**/*.png
 Extraction_v3/real_figures*/**/*.jpg
 Extraction_v3/real_figures*/**/*.jpeg
 !Extraction_v3/real_figures/pred/*.png
+
+# Overlay renders of published figures in eval dirs (keep CSV/JSON only)
+Extraction_v3/real_figures_township_combos_eval/**/*.png

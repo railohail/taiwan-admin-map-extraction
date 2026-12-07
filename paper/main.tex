@@ -73,7 +73,10 @@ with an oracle namer reaches $0.338$: its proposals do not follow
 administrative boundaries. On $80$ georeferenced published figures the detector
 transfers to maps of one county ($0.64$) but not to maps that merge several
 under one fill ($0.04$): counties recognised alone are not recognised in
-combination, which specifies what generated training data must add.
+combination. Generating that composition from the shapefile and training on
+it, against an equal-steps control on maps, raises county IoU on these figures
+by $0.18$ and township IoU by $0.14$, and by $0.10$ and $0.15$ on the figures
+not inspected while the generator was designed.
 \end{abstract}
 
 \vspace{1em}

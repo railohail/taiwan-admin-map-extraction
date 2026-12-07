@@ -123,10 +123,11 @@ whose appearance differs markedly from our training maps, are the onward
 application, and we measure how far the present system is from it. On $80$
 georeferenced published figures it transfers to figures of a single county and
 fails on figures that merge several counties into one fill
-(Section~\ref{sec:res:real}). Closing that gap, by enriching the training
-distribution with figure-like elements such as merged fills, legends, and
-partial views, is the subject of ongoing work
-(Section~\ref{sec:conclusion}). The pipeline likewise transfers to other
+(Section~\ref{sec:res:real}). Generating the missing compositions from the
+shapefile and adding them to training narrows that gap: against the same number
+of further steps on maps alone, county IoU on these figures rises from $0.44$ to
+$0.62$, and by $0.10$ on the figures that did not inform the generator's design
+(Section~\ref{sec:res:compose}). The pipeline likewise transfers to other
 countries by retraining the detector on country-specific shapes, most valuable
 precisely for the underrepresented geographies where VLM-only approaches fail
 worst.
@@ -184,7 +185,14 @@ The contributions of this paper are as follows:
   and the loss traces to one cause: figures that merge several counties into a
   single fill. The same counties are recovered when drawn alone ($0.62$) and
   lost when drawn together ($0.08$), so the failure is one of composition, and
-  it prescribes what the training data should add. On the one question a classifier can also answer, which county a
+  it prescribes what the training data should add. We then add it: connected
+  groups of townships and counties rendered from the shapefile, compared with
+  an equal number of further steps on maps, raise county IoU from $0.44$ to
+  $0.62$ and township IoU from $0.29$ to $0.44$, at a cost of $0.01$ in-domain
+  mask mAP. On the figures not inspected during the generator's design the
+  gains are $+0.10$ and $+0.15$: about half of the county gain is specific to
+  the figures it was refined on, none of the township gain is
+  (Section~\ref{sec:res:compose}). On the one question a classifier can also answer, which county a
   map is mainly about, our pipeline is correct on $53\%$ of these figures and a
   reimplementation of \citet{hu2022enriching} on $26\%$
   (Section~\ref{sec:res:real}).

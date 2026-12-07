@@ -66,7 +66,14 @@ The loss is specific: single-county figures score $0.64$, while figures that
 fill several counties with one colour and omit the lines between them score
 $0.04$, because the detector reads the merged silhouette as one county. The
 same counties that are recovered alone ($0.62$) are lost in combination
-($0.08$): recognition of the parts does not compose. The VLM
+($0.08$): recognition of the parts does not compose. Training on generated
+compositions narrows this, to $0.25$ for the combined instances and from $0.44$
+to $0.62$ county IoU overall against an equal-steps control, but does not close
+it. Because the generator was refined while examining these figures, part of
+that gain is specific to them: on the figures that did not inform its design
+the county gain is $+0.10$ rather than $+0.18$, while the township gain is
+unchanged at $+0.15$. Figures collected after the generator was fixed remain
+the decisive test. The VLM
 refinement removes half of the resulting spurious regions but cannot restore a
 boundary the detector never produced. A domain gap of this kind is consistent
 with that reported for shapefile-trained models by \citet{hu2022enriching}, whose
@@ -134,14 +141,16 @@ detector-level structural objectives did not improve over the plain joint
 detector, so we leave learned containment to future work.
 
 We see several directions for future work. \emph{First}, and most pressing, is
-to close the gap measured in Section~\ref{sec:res:real}, and that section says
-how: not with more maps of the kind we have, but with the compositions they
-lack. Generating connected groups of adjacent counties as study areas, merging
-them under a single fill with the internal lines suppressed, and colouring by
-layers that cut across administrative units would put the failing case into the
-training distribution at no annotation cost, since the labels still come from
-the shapefile. The $80$ published figures then serve as a fixed test of whether
-it works. This pursues, with a specific target, the direction
+to finish closing the gap measured in Section~\ref{sec:res:real}.
+Section~\ref{sec:res:compose} shows that the direction is right: compositions of
+adjacent units, rendered from the shapefile at no annotation cost, raise county
+IoU on the published figures by $0.18$ against an equal amount of further
+training on maps, and by $0.10$ on the figures that did not inform the
+generator's design. Placing the shapefile from the composition arm's detections lifts county IoU further, to $0.73$ ($0.70$ on the held-out figures), without a VLM. What remains is to join counties across regional boundaries,
+where a county such as 雲林縣 is still never seen beside its neighbours; to
+render legend boxes that cover part of the map; to repeat the comparison over
+several seeds; and to confirm it on figures collected after the generator was
+fixed. This pursues, with a specific target, the direction
 \citet{hu2022enriching} identified of making generated maps more closely resemble
 real-world maps. In parallel, the registration route of
 Section~\ref{sec:res:georef} should be tested on figures that were never

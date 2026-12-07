@@ -17,13 +17,19 @@ restores it exactly at no cost. On published figures the system transfers to
 maps of a single county and fails on maps that merge several under one fill:
 the same counties score $0.62$ alone and $0.08$ in combination. Recognition of
 the parts does not compose, a failure that held-out editions, which test each
-county in the company it was trained in, could not have revealed.
+county in the company it was trained in, could not have revealed. Training on
+generated compositions narrows the gap: against an equal number of further
+steps on maps, county IoU on these figures rises by $0.18$ and township IoU by
+$0.14$, and by $0.10$ and $0.15$ on those that did not inform the generator's
+design.
 
 \paragraph{Limitations.}
 First, the system does not yet transfer to published figures in general
 (Section~\ref{sec:res:real}); the VLM stage halves the spurious regions there
 but cannot restore a boundary the detector never produced, and the retrieval
-evaluation remains in-domain. An exploratory test of shapefile registration
+evaluation remains in-domain. Composition training narrows the gap without
+closing it, about half of its county gain is specific to the figures the
+generator was refined on, and it rests on one seed. An exploratory test of shapefile registration
 reaches $0.64$ county IoU (Section~\ref{sec:res:georef}), and $0.61$ on rotated
 and stretched copies, but its lead is not significant on $40$ original images
 and the design was fixed after seeing these figures. Second, the in-domain generalisation claim
@@ -37,13 +43,13 @@ the foundation-model comparison uses SAM3 off the shelf; a variant fine-tuned
 on administrative maps would be a stronger competitor, as would mask-capable multimodal models, and we tested neither; nor did we test an open-weight VLM as the reasoning backend, which a related map pipeline has shown to be feasible~\citep{wu2026georeferencing}. Finally, two of the four VLM deployments used here have since been withdrawn; their outputs are archived (Supplement~\ref{app:snapshots}).
 
 \paragraph{Future work.}
-The most pressing direction is to close the gap of Section~\ref{sec:res:real},
-and that section says how: not with more maps of the kind we have, but with the
-compositions they lack. Generating connected groups of adjacent counties as
-study areas, merging them under one fill with internal lines suppressed, and
-colouring by layers that cut across administrative units would put the failing
-case into the training distribution at no annotation cost. The $80$ published
-figures are a fixed test of whether it works. The registration route of
+The most pressing direction is to finish closing the gap of
+Section~\ref{sec:res:real}. Section~\ref{sec:res:compose} shows that generated
+compositions help, and that placing the shapefile from the resulting detections helps further; what remains is to join counties across regional
+boundaries, where a county such as 雲林縣 is never yet seen beside its
+neighbours, to render legend boxes over part of the map, to repeat the
+comparison over several seeds, and to confirm it on figures collected after
+the generator was fixed. The registration route of
 Section~\ref{sec:res:georef} should also be tested on figures that were never
 registered.
 Second, the retrieval evaluation

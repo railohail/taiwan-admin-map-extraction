@@ -387,9 +387,8 @@ the same shapefiles:
   township-level choropleth, so that colour stops being evidence of where a
   county ends.
 \end{itemize}
-We have not yet trained on these, so the claim that they close the gap is a
-hypothesis; the $80$ figures above are the fixed test on which it can be
-checked.
+Section~\ref{sec:res:compose} trains on them and tests the claim on these
+figures.
 
 \paragraph{Against shapefile-trained classification.}
 \citet{hu2022enriching} train a classifier on silhouettes generated from
@@ -439,12 +438,205 @@ with four or more counties both approaches fail and the difference between them
 is one or two figures. Beyond this one question the classifier has no answer to
 give: it cannot report a second county, a township, or an area.
 
+
+\subsection{Training on Compositions: A Controlled Test}
+\label{sec:res:compose}
+Section~\ref{sec:res:real} attributes the domain gap to composition and
+predicts that generating compositions will narrow it. A gain after further
+training would not by itself support that prediction, because any further
+training might help. We therefore compare two continuations of the same
+detector that differ only in what half of their training images show.
+
+\paragraph{Generated compositions.}
+The unit of composition is a connected group of whole townships, taken from the
+township shapefile; two townships are neighbours when they share more than
+$50$\,m of border, and distant islets are dropped. Three kinds of group are
+generated: groups inside one county (every single township, pair and triple,
+a sample of larger groups, and the whole county), for all $22$ counties; whole
+counties joined within three regional groupings (臺北市, 新北市, 基隆市 and 桃園市;
+新竹縣 and 新竹市; 嘉義縣 and 嘉義市); and such a group with $1$ to $15$
+townships removed from its edge, preferring sparsely populated ones, as
+published study areas often stop short of a county's rural fringe. Each group
+is drawn in eight styles that implement the three additions listed in
+Section~\ref{sec:res:real}. Merged fills: a solid silhouette, or its outline
+alone. Lines that survive or do not: township lines in black on white, in white
+on grey, or only a few grey levels from the fill. Drawing imperfection: outlines
+simplified or drawn at low resolution and enlarged. Fills that ignore the
+hierarchy: dots, land-use speckle, heat-map blotches and hatching inside the
+outline. Each image is drawn upright and in four rotations. The labels are the
+shapefile regions themselves, whatever the style. The set holds $11{,}034$
+compositions in $371{,}728$ images.
+Figure~\ref{fig:styles} shows the eight styles on one group.
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=\textwidth]{figures/fig6_composition_styles.png}
+\caption{One generated composition of northern counties, joined, in the
+eight styles. The label is the same shapefile region in every style, whether
+its township lines are drawn, faint, simplified or absent.}
+\label{fig:styles}
+\end{figure}
+
+\paragraph{Design.}
+Both arms start from the detector of Table~\ref{tab:real} and train for
+$8{,}000$ further steps at a batch of $32$ ($256{,}000$ images), with the same
+schedule, learning rate and seed. The maps arm draws its images at random from
+the detector's own training set. The composition arm takes the first half of
+the same draw and fills the other half with $128{,}000$ compositions. The arms
+therefore see the same number of images and steps, and the composition arm sees
+half as many maps.
+
+\begin{table}[t]
+\centering
+\caption{Equal-steps comparison on the published figures ($80$ figures, $57$
+sources) and on the validation split of the generated maps. Both arms continue
+the detector of Table~\ref{tab:real} for $8{,}000$ steps; they differ only in
+whether half of their training images are generated compositions. Intervals
+are $95\%$ bootstrap intervals resampling sources, for the difference between
+the arms. In-domain is mask mAP@[.5:.95] over all $391$ classes.}
+\label{tab:compose}
+\small
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lcccccccc}
+\toprule
+ & & & & & & \multicolumn{3}{c}{Cty IoU by counties drawn} \\
+\cmidrule(lr){7-9}
+ & Cty IoU & Cty FP/img & Exact set & Top-1 & Twn IoU & 1 & 2--3 & 4+ \\
+\midrule
+Detector (Table~\ref{tab:real}) & 0.431 & 1.55 & 0.20 & 0.48 & 0.307 & 0.644 & 0.253 & 0.041 \\
+\quad + maps                    & 0.435 & 1.60 & 0.23 & 0.45 & 0.292 & 0.642 & 0.264 & 0.057 \\
+\quad + maps and compositions   & \textbf{0.616} & \textbf{1.11} & \textbf{0.35} & \textbf{0.73} & \textbf{0.435} & \textbf{0.786} & \textbf{0.471} & \textbf{0.312} \\
+\midrule
+Difference                      & $+0.181$ & $-0.49$ & $+0.13$ & $+0.28$ & $+0.143$ & $+0.144$ & $+0.207$ & $+0.255$ \\
+\quad $95\%$ CI & [0.11, 0.26] & [$-0.89$, $-0.07$] & [0.00, 0.24] & [0.11, 0.43] & [0.09, 0.20] & [0.05, 0.25] & [0.09, 0.33] & [0.08, 0.38] \\
+\midrule
+\multicolumn{9}{l}{\emph{In-domain mask mAP: detector $0.671$, + maps $0.674$, + maps and compositions $0.664$}} \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\paragraph{Results.}
+Further training on maps changes nothing on the published figures: county IoU
+moves from $0.431$ to $0.435$ and township IoU from $0.307$ to $0.292$
+(Table~\ref{tab:compose}). Replacing half of those maps with compositions
+raises county IoU to $0.616$ ($+0.181$ over the maps arm, CI $[+0.11,+0.26]$)
+and township IoU to $0.435$ ($+0.143$, CI $[+0.09,+0.20]$). The gain grows with the number of counties
+drawn, from $+0.14$ on single-county figures to $+0.26$ on figures with four or
+more, which is where the prediction placed it. It also removes nearly a third of the spurious counties and identifies the
+main county in $73\%$ of figures against $45\%$, but neither of these two gains
+survives the hold-out check below.
+
+The composition analysis of Section~\ref{sec:res:real} moves the same way. Over
+the same twelve counties, IoU in combination rises from $0.09$ in the maps arm
+to $0.25$, and recovery at $\mathrm{IoU}\geq0.5$ from $9\%$ to $38\%$; alone,
+from $0.62$ to $0.72$. 桃園市 in combination goes from $0.06$ to $0.67$. The gap
+narrows but does not close, and where it stays open it follows the generator:
+counties are joined only inside the three regional groupings, so a county such
+as 雲林縣 is never drawn beside its neighbours, and it still scores $0.00$ in
+combination.
+
+\paragraph{Cost and caveats.}
+The in-domain cost is small: mask mAP on the validation split of the generated
+maps is $0.664$ for the composition arm against $0.674$ for the maps arm, after
+seeing half as many maps. Spurious townships are not reduced ($3.41$ against
+$3.59$ per image, CI $[-1.27,+1.00]$). The comparison is one seed per arm. Most importantly, it controls training but not design. The generator's styles
+and its rule for removing edge townships were refined while examining failures
+on these $80$ figures, and such choices could favour the composition arm on
+exactly these figures.
+
+\paragraph{Hold-out check.}
+We therefore repeated the comparison without the figures that informed the
+design, identified from the development record and removed by whole source,
+since figures from one source resemble each other. Removing the $10$ sources
+whose figures were inspected individually or prompted a change to the generator
+leaves $58$ figures from $47$ sources: the county gain falls from $+0.181$ to
+$+0.116$ (CI $[+0.06,+0.19]$) and the township gain is unchanged at $+0.146$
+(CI $[+0.09,+0.21]$). Removing as well every source that was named or shown
+during development leaves $44$ figures from $39$ sources, with gains of
+$+0.095$ (CI $[+0.04,+0.16]$) for counties and $+0.147$ (CI $[+0.09,+0.22]$)
+for townships, still largest on figures with four or more counties ($+0.16$,
+CI $[+0.02,+0.29]$, $n=7$). The gains in top-1 identification and in spurious
+counties do not survive: on those $44$ figures they are $+0.02$ (CI
+$[-0.09,+0.15]$) and $-0.18$ per image (CI $[-0.54,+0.15]$). About half of the
+county gain on the full set therefore comes from the figures the generator was
+refined on, while the township gain does not depend on them. Figures that were
+never inspected individually still entered the averages used to choose among
+styles, so even this estimate is not blind; figures collected after the
+generator was fixed remain the decisive test.
+
+\paragraph{Placing the shapefile from detections.}
+A detector that finds the right townships in roughly the right places already
+fixes where the shapefile lies in the figure, even when its masks are poor. We
+exploit this without a VLM. The figure is reduced to its outer outline, which
+discards legends, frames and fill patterns, and the detector is run on that
+silhouette and on the original. Each detected township pairs its mask centroid
+with the centroid of the same township in the shapefile, and a robust fit over
+these pairs gives one affine placement, so that a minority of wrong detections
+is outvoted. The placed township outlines replace the masks, those falling
+outside the drawn silhouette are dropped, and counties are the unions of their
+townships. The result is kept only if the placed outline reproduces at least
+$80\%$ of the drawn outline; otherwise the detector's own output stands
+(Figure~\ref{fig:placement}).
+
+Applied to the composition arm, placement is used on $55$ of the $80$ figures
+and raises county IoU from $0.616$ to $0.728$ and township IoU from $0.435$ to
+$0.568$; by number of counties drawn, county IoU is $0.84$, $0.64$ and $0.52$.
+Applied to the maps arm it gives only $0.515$ and $0.406$, because without
+compositions the detector rarely names the right townships on multi-county
+figures and the gate rejects the placement. The two steps are therefore
+complementary rather than alternatives: compositions make the detections
+correct enough to place, and placement turns correct but blurred detections
+into exact boundaries (Figure~\ref{fig:compex}). On the $44$ held-out figures
+county and township IoU are $0.536$ and $0.378$ for the maps arm, $0.631$ and
+$0.525$ with compositions, and $0.702$ and $0.587$ after placement. The caveats
+of Section~\ref{sec:res:georef} apply in full: placement was designed on these
+figures, and ground truth derived from the same shapefile rewards a correct
+placement by construction. Placement fails where the outline check fails
+(Figure~\ref{fig:compfail}).
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=\textwidth]{figures/fig7_composition_examples.png}
+\caption{Three published figures outside every hold-out tier, with county and
+township IoU under each panel. Columns: the figure; the maps arm; the
+composition arm; the composition arm followed by shapefile placement.
+\textbf{Top}, four northern counties in one grey fill with a legend over the
+map: the maps arm finds no county (b), the composition arm finds all four with
+rough borders (c), and placement gives their boundaries (d). \textbf{Middle},
+a black-and-white choropleth of three counties: compositions recover the two
+cities missed in (f). \textbf{Bottom}, a case map of two counties: compositions
+alone barely help (k), but the outline is clean, and placement reaches $0.95$
+(l).}
+\label{fig:compex}
+\end{figure}
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=\textwidth]{figures/fig8_shapefile_placement.png}
+\caption{Shapefile placement on the top figure of Figure~\ref{fig:compex}.
+(a) Input. (b) Outer outline, on which the detector is run a second time.
+(c) Township outlines placed by a robust affine fit to detected and shapefile
+centroids, kept where they fall on the drawn map. (d) Counties as unions of
+their placed townships.}
+\label{fig:placement}
+\end{figure}
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=0.85\textwidth]{figures/fig9_composition_failure.png}
+\caption{A failure outside every hold-out tier. (a) Seven counties from 宜蘭縣
+to 新竹縣 with distance rings and a frame drawn over the map. (b) Final output,
+county IoU $0.24$. The counties span three regional groupings that the
+generator never joins, and the rings break the outline check, so placement is
+rejected and the detector output stands.}
+\label{fig:compfail}
+\end{figure}
+
 \subsection{Registering Figures to the Shapefile: An Exploratory Test}
 \label{sec:res:georef}
 A figure that can be registered to geographic coordinates needs no learned
 boundary: the shapefile supplies it, even where the figure prints none. We
-therefore asked whether registration could be automated on these figures. This
-test was designed after the results above, on the same $80$ figures, and is
+therefore asked whether registration could be automated on these figures. This test was designed after the results of Section~\ref{sec:res:real}, on the same $80$ figures, and is
 exploratory. Models saw only pixels; each figure's stored transform was used for
 scoring, never as input.
 
